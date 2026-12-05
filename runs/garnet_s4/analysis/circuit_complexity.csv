@@ -1,0 +1,8 @@
+,depth,twoq,ops
+sent:0,1,0,"{'measure': 6, 'barrier': 1}"
+sent:1,2,0,"{'r': 6, 'measure': 6, 'barrier': 1}"
+sent:2,2,0,"{'measure': 6, 'r': 3, 'barrier': 1}"
+sent:3,2,0,"{'measure': 6, 'r': 3, 'barrier': 1}"
+prod:0,2,0,"{'r': 6, 'measure': 6, 'barrier': 1}"
+prod:1,2,0,"{'r': 6, 'measure': 6, 'barrier': 1}"
+bell,4,3,"{'r': 9, 'measure': 6, 'cz': 3, 'barrier': 1}"

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "SENTINEL-REM: drift-aware readout error mitigation with sequential calibration control"
+authors:
+  - family-names: "H"
+    given-names: "Rama Krishna Prasadh"
+    affiliation: "BMS Institute of Technology and Management, Bengaluru, India"
+  - family-names: "R"
+    given-names: "Raman"
+    affiliation: "BMS Institute of Technology and Management, Bengaluru, India"
+version: "1.0.0"
+date-released: "2026-12-05"
+license: MIT
+repository-code: "https://github.com/RamaOp/sentinel-rem"
+keywords:
+  - quantum computing
+  - readout error mitigation
+  - drift detection
+  - e-values
+  - IQM Garnet
+  - Qiskit

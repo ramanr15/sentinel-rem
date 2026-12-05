@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+
+# Scratch and dry runs
+results/sim/
+results/quick/
+runs/*/
+!runs/dry_fake_garnet/
+# Hardware sessions reported in the paper are kept
+!runs/garnet_s1/
+!runs/garnet_s2/
+!runs/garnet_s3/
+!runs/garnet_s4/
+!runs/injection_check/
+
+# Per-session simulation records are large and regenerable from the configs
+results/*/runs/
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+paper/*.bbl
+paper/*.fls
+paper/*.fdb_latexmk
+paper/response*
+
+# Manuscript is not part of the code archive
+paper/

@@ -1,0 +1,8 @@
+qiskit>=2.0
+qiskit-aer>=0.15
+iqm-client[qiskit]>=30
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+pytest>=8

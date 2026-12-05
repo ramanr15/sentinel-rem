@@ -1,0 +1,55 @@
+{
+  "_comment": "IQM Garnet session used for S1: 6 qubits, 12 batches of 4 sentinels, 2 product-state probes and 1 Bell circuit at 200 shots, calibration block of 4 x 2800 shots, hidden 4 us pre-measurement delay from a seeded change batch in 5..8.",
+  "hardware": {
+    "quantum_computer": "garnet",
+    "url": "https://resonance.meetiqm.com",
+    "layout": [
+      2,
+      7,
+      12,
+      3,
+      8,
+      13
+    ],
+    "start_qubit": null,
+    "avoid_qubits": [],
+    "calibration_set_id": null,
+    "pack": true,
+    "max_circuits_per_job": 100
+  },
+  "design": {
+    "n": 6,
+    "T": 12,
+    "shots": 200,
+    "n_product": 2,
+    "mirror_depths": [],
+    "n_mirror": 0,
+    "ghz": false,
+    "twirl_masks": 0,
+    "twirl_cal_shots": 0,
+    "c0_blocks": 2,
+    "seed": 20261201,
+    "inject": {
+      "enabled": true,
+      "mode": "delay",
+      "delay_us": 4.0,
+      "change_batch": null
+    },
+    "bell": true
+  },
+  "policy": {
+    "lambdas": [
+      1.0,
+      0.9,
+      0.7,
+      0.4
+    ],
+    "share": 0.05,
+    "alpha": 0.002,
+    "warmup": 2,
+    "window": 3,
+    "period": 4,
+    "fixed_lambda": 0.8,
+    "model": "local"
+  }
+}

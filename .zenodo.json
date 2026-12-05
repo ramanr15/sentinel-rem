@@ -1,0 +1,12 @@
+{
+  "title": "SENTINEL-REM: drift-aware readout error mitigation with sequential calibration control (code and IQM Garnet data)",
+  "upload_type": "software",
+  "description": "Code, configurations, raw hardware counts, job identifiers, layout rankings and sealed change batches for the paper 'SENTINEL: drift-aware readout error mitigation with sequential calibration control'. Four sessions on IQM Garnet (5 December 2026), simulation configurations and analysis scripts.",
+  "creators": [
+    {"name": "H, Rama Krishna Prasadh", "affiliation": "BMS Institute of Technology and Management"},
+    {"name": "R, Raman", "affiliation": "BMS Institute of Technology and Management"}
+  ],
+  "license": "MIT",
+  "keywords": ["quantum computing", "readout error mitigation", "drift detection", "e-values", "IQM Garnet", "Qiskit"],
+  "access_right": "open"
+}

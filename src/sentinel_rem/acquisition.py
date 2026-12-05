@@ -1,0 +1,175 @@
+"""Session design and data acquisition (identical for simulation and hardware).
+
+One session = an initial calibration block followed by T batches. Each batch is a
+single submission containing the sentinel block and the target workloads, so the
+sentinels and targets see the same device state. Raw counts are written one JSON
+line per batch, which makes a hardware session resumable after an interruption.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+from .circuits import (bell_circuit, ghz_circuit, mirror_circuit, product_circuit, sentinel_circuit)
+from .sentinels import check_cover, covering_sentinels, disjoint_matching
+
+
+@dataclass
+class Design:
+    n: int
+    edges: list
+    T: int = 16
+    shots: int = 400
+    n_product: int = 4
+    mirror_depths: list = field(default_factory=lambda: [2])
+    n_mirror: int = 1
+    ghz: bool = True
+    bell: bool = False
+    sentinel_shots: int | None = None   # shots per sentinel circuit per batch (default: shots)
+    twirl_masks: int = 0
+    twirl_cal_shots: int = 0
+    c0_blocks: int = 2
+    seed: int = 1234
+    inject: dict = field(default_factory=lambda: {"enabled": False})
+    layout: list | None = None
+    # filled by build()
+    pairs: list = field(default_factory=list)
+    sentinels: list = field(default_factory=list)
+    thetas: list = field(default_factory=list)
+    twirl: list = field(default_factory=list)
+
+    def build(self):
+        if self.sentinel_shots is None:
+            self.sentinel_shots = self.shots
+        rng = np.random.default_rng(self.seed)
+        self.edges = [tuple(map(int, e)) for e in self.edges]
+        self.pairs = disjoint_matching(self.edges, self.n)
+        S = covering_sentinels(self.n, self.edges, seed=self.seed)
+        assert check_cover(S, self.edges)
+        self.sentinels = S.tolist()
+        self.thetas = rng.uniform(0.15 * np.pi, 0.85 * np.pi, (self.n_product, self.n)).tolist()
+        if self.twirl_masks:
+            self.twirl = rng.integers(0, 2, (self.twirl_masks, self.n)).tolist()
+            if self.twirl_cal_shots <= 0:  # budget-matched TREX calibration
+                self.twirl_cal_shots = self.n_sent * self.t0_shots_per_sentinel
+        return self
+
+    # ------------------------------------------------------------------
+    @property
+    def n_sent(self):
+        return len(self.sentinels)
+
+    @property
+    def per_batch_cal_shots(self):
+        return self.n_sent * self.sentinel_shots
+
+    @property
+    def t0_shots_per_sentinel(self):
+        return self.sentinel_shots * (self.c0_blocks + self.T)
+
+    def mirror_specs(self):
+        rng = np.random.default_rng(self.seed + 7)
+        specs = []
+        for d in self.mirror_depths:
+            for k in range(self.n_mirror):
+                specs.append((d, k, int(rng.integers(2**31))))
+        return specs
+
+    def batch_jobs(self, inject_on: bool):
+        inj = dict(self.inject, on=inject_on) if self.inject.get("enabled") else None
+        jobs = []
+        for r, s in enumerate(self.sentinels):
+            jobs.append((f"sent:{r}", sentinel_circuit(s, inj, name=f"sent{r}"), self.sentinel_shots))
+        for k, th in enumerate(self.thetas):
+            jobs.append((f"prod:{k}", product_circuit(th, inj, name=f"prod{k}"), self.shots))
+            for m, mask in enumerate(self.twirl):
+                jobs.append((f"prodtw:{k}:{m}", product_circuit(th, inj, mask=mask, name=f"prodtw{k}_{m}"),
+                             max(1, self.shots // len(self.twirl))))
+        for d, k, sd in self.mirror_specs():
+            qc, _ = mirror_circuit(self.n, self.edges, d, np.random.default_rng(sd), inj, name=f"mirror{d}_{k}")
+            jobs.append((f"mirror:{d}:{k}", qc, self.shots))
+        if self.ghz:
+            jobs.append(("ghz", ghz_circuit(self.n, self.edges, inj), self.shots))
+        if self.bell:
+            jobs.append(("bell", bell_circuit(self.n, self.pairs, inj), self.shots))
+        return jobs
+
+    def mirror_targets(self):
+        out = {}
+        for d, k, sd in self.mirror_specs():
+            _, tgt = mirror_circuit(self.n, self.edges, d, np.random.default_rng(sd), None)
+            out[f"mirror:{d}:{k}"] = tgt.tolist()
+        return out
+
+    def t0_jobs(self):
+        jobs = [(f"sent:{r}", sentinel_circuit(s, name=f"t0sent{r}"), self.t0_shots_per_sentinel)
+                for r, s in enumerate(self.sentinels)]
+        for m, mask in enumerate(self.twirl):
+            jobs.append((f"twcal:{m}", product_circuit([0.0] * self.n, mask=mask, name=f"twcal{m}"),
+                         max(1, self.twirl_cal_shots // len(self.twirl))))
+        return jobs
+
+    def shot_budget(self) -> dict:
+        t0 = sum(s for _, _, s in self.t0_jobs())
+        per = sum(s for _, _, s in self.batch_jobs(False))
+        return {"sentinel_strings": self.n_sent, "circuits_per_batch": len(self.batch_jobs(False)),
+                "t0_shots": t0, "shots_per_batch": per, "total_shots": t0 + self.T * per,
+                "calibration_shots_per_policy": self.n_sent * self.t0_shots_per_sentinel}
+
+    def to_json(self):
+        d = asdict(self)
+        d["mirror_targets"] = self.mirror_targets()
+        return d
+
+
+def hidden_change_batch(design: Design) -> int | None:
+    inj = design.inject
+    if not inj.get("enabled"):
+        return None
+    if inj.get("change_batch") is not None:
+        return int(inj["change_batch"])
+    rng = np.random.default_rng(design.seed + 99)
+    return int(rng.integers(design.T // 3 + 1, 2 * design.T // 3 + 1))
+
+
+def run_session(design: Design, adapter, out_dir, resume=True, verbose=True):
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "design.json").write_text(json.dumps(design.to_json(), indent=1))
+    tau = hidden_change_batch(design)
+    if tau is not None:
+        # The change batch is stored apart from the data; the policies never read it.
+        (out / "injection_sealed.json").write_text(json.dumps(
+            {"change_batch": tau, "sha256": hashlib.sha256(str(tau).encode()).hexdigest()}))
+    rec_path = out / "records.jsonl"
+    done = set()
+    if resume and rec_path.exists():
+        done = {json.loads(l)["t"] for l in rec_path.read_text().splitlines() if l.strip()}
+    with rec_path.open("a") as fh:
+        for t in range(0, design.T + 1):
+            if t in done:
+                continue
+            on = tau is not None and t >= tau
+            jobs = design.t0_jobs() if t == 0 else design.batch_jobs(on)
+            t_start = time.time()
+            counts, meta = adapter.run(jobs, t)
+            rec = {"t": t, "inject_on": bool(on), "time_start": t_start, "time_end": time.time(),
+                   "counts": counts, "meta": meta}
+            fh.write(json.dumps(rec) + "\n")
+            fh.flush()
+            if verbose:
+                print(f"[{design.n}q] batch {t}/{design.T} done ({sum(sum(c.values()) for c in counts.values())} shots)")
+    return out
+
+
+def load_records(run_dir):
+    run_dir = Path(run_dir)
+    recs = [json.loads(l) for l in (run_dir / "records.jsonl").read_text().splitlines() if l.strip()]
+    recs.sort(key=lambda r: r["t"])
+    design = json.loads((run_dir / "design.json").read_text())
+    return design, recs

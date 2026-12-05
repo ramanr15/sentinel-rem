@@ -1,0 +1,97 @@
+n,scenario,seed,detector,alarms,false_alarm,delay
+16,step_one,0,sr,[9],False,0
+16,step_one,0,exact,[9],False,0
+16,step_one,1,sr,[9],False,0
+16,step_one,1,exact,[9],False,0
+16,step_one,10,sr,[8],False,0
+16,step_one,10,exact,[8],False,0
+16,step_one,11,sr,[8],False,0
+16,step_one,11,exact,[8],False,0
+16,step_one,2,sr,[9],False,0
+16,step_one,2,exact,[10],False,1
+16,step_one,3,sr,[5],False,0
+16,step_one,3,exact,[6],False,1
+16,step_one,4,sr,[7],False,0
+16,step_one,4,exact,[8],False,1
+16,step_one,5,sr,[10],False,0
+16,step_one,5,exact,[11],False,1
+16,step_one,6,sr,[7],False,0
+16,step_one,6,exact,[7],False,0
+16,step_one,7,sr,[10],False,0
+16,step_one,7,exact,[10],False,0
+16,step_one,8,sr,[6],False,0
+16,step_one,8,exact,[7],False,1
+16,step_one,9,sr,[6],False,0
+16,step_one,9,exact,[7],False,1
+16,step_ramp,0,sr,"[10, 12]",False,1
+16,step_ramp,0,exact,"[10, 16]",False,1
+16,step_ramp,1,sr,"[10, 13]",False,1
+16,step_ramp,1,exact,[12],False,3
+16,step_ramp,10,sr,"[9, 12]",False,1
+16,step_ramp,10,exact,[11],False,3
+16,step_ramp,11,sr,"[9, 14]",False,1
+16,step_ramp,11,exact,"[10, 16]",False,2
+16,step_ramp,2,sr,"[10, 14]",False,1
+16,step_ramp,2,exact,[12],False,3
+16,step_ramp,3,sr,"[7, 15]",False,2
+16,step_ramp,3,exact,"[8, 16]",False,3
+16,step_ramp,4,sr,"[9, 14]",False,2
+16,step_ramp,4,exact,[10],False,3
+16,step_ramp,5,sr,"[11, 14, 16]",False,1
+16,step_ramp,5,exact,[12],False,2
+16,step_ramp,6,sr,"[9, 14]",False,2
+16,step_ramp,6,exact,"[9, 15]",False,2
+16,step_ramp,7,sr,"[11, 14, 16]",False,1
+16,step_ramp,7,exact,[12],False,2
+16,step_ramp,8,sr,"[8, 13]",False,2
+16,step_ramp,8,exact,"[9, 15]",False,3
+16,step_ramp,9,sr,"[9, 14]",False,3
+16,step_ramp,9,exact,[10],False,4
+8,step_one,0,sr,[10],False,0
+8,step_one,0,exact,[11],False,1
+8,step_one,1,sr,[8],False,0
+8,step_one,1,exact,[9],False,1
+8,step_one,10,sr,[8],False,0
+8,step_one,10,exact,[9],False,1
+8,step_one,11,sr,[9],False,1
+8,step_one,11,exact,[10],False,2
+8,step_one,2,sr,[5],False,0
+8,step_one,2,exact,[5],False,0
+8,step_one,3,sr,[9],False,0
+8,step_one,3,exact,[10],False,1
+8,step_one,4,sr,[7],False,0
+8,step_one,4,exact,[8],False,1
+8,step_one,5,sr,[9],False,0
+8,step_one,5,exact,[11],False,2
+8,step_one,6,sr,[10],False,1
+8,step_one,6,exact,[12],False,3
+8,step_one,7,sr,[10],False,0
+8,step_one,7,exact,[11],False,1
+8,step_one,8,sr,[10],False,0
+8,step_one,8,exact,[11],False,1
+8,step_one,9,sr,[5],False,0
+8,step_one,9,exact,[6],False,1
+8,step_ramp,0,sr,"[12, 16]",False,2
+8,step_ramp,0,exact,[12],False,2
+8,step_ramp,1,sr,[11],False,3
+8,step_ramp,1,exact,[13],False,5
+8,step_ramp,10,sr,"[9, 14, 16]",False,1
+8,step_ramp,10,exact,[10],False,2
+8,step_ramp,11,sr,"[9, 12]",False,1
+8,step_ramp,11,exact,[10],False,2
+8,step_ramp,2,sr,[9],False,4
+8,step_ramp,2,exact,[10],False,5
+8,step_ramp,3,sr,"[10, 14]",False,1
+8,step_ramp,3,exact,[12],False,3
+8,step_ramp,4,sr,[9],False,2
+8,step_ramp,4,exact,[10],False,3
+8,step_ramp,5,sr,"[10, 14]",False,1
+8,step_ramp,5,exact,[11],False,2
+8,step_ramp,6,sr,[12],False,3
+8,step_ramp,6,exact,[13],False,4
+8,step_ramp,7,sr,[12],False,2
+8,step_ramp,7,exact,[13],False,3
+8,step_ramp,8,sr,"[11, 15]",False,1
+8,step_ramp,8,exact,[13],False,3
+8,step_ramp,9,sr,"[8, 15]",False,3
+8,step_ramp,9,exact,[10],False,5

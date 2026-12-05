@@ -1,0 +1,11 @@
+graph,qubits,edges,sentinels,full_basis_calibration,local_calibration
+square 2x2,4,4,4,2^4,2
+square 2x3,6,7,4,2^6,2
+square 2x4,8,10,4,2^8,2
+square 3x4,12,17,6,2^12,2
+square 4x4,16,24,6,2^16,2
+square 4x5,20,31,6,2^20,2
+square 5x6,30,49,6,2^30,2
+square 6x8,48,82,8,2^48,2
+square 6x9,54,93,8,2^54,2
+IQM Garnet (full chip),20,30,6,2^20,2

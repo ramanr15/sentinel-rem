@@ -1,0 +1,4 @@
+run,alarms,change_batch,false_alarms,delay
+garnet_s1,[6],6,[],0
+garnet_s2,[8],8,[],0
+garnet_s3,[6],6,[],0

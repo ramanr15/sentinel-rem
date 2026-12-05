@@ -1,0 +1,8 @@
+baseline,k_post,mean_diff,p_exact_one_sided,role,p_adjusted
+forget0.8,7,4.0122148501449805e-05,0.359375,secondary,1.0
+periodic4,7,-0.0007114047667894145,0.9296875,secondary,1.0
+sentinel_noreset,7,0.0,1.0,secondary,1.0
+sentinel_pair,7,0.00035967834979731925,0.2421875,secondary,1.0
+static,7,0.00010213315704231892,0.375,primary,0.375
+unmitigated,7,-0.0027520268612757476,0.8671875,secondary,1.0
+window3,7,0.0006604615007035977,0.1328125,secondary,0.796875

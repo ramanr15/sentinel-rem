@@ -1,0 +1,55 @@
+{
+  "_comment": "Session S3: as S1 on a second 2x3 block (QB8, QB9, QB10, QB13, QB14, QB15), new seed.",
+  "hardware": {
+    "quantum_computer": "garnet",
+    "url": "https://resonance.meetiqm.com",
+    "layout": [
+      7,
+      8,
+      9,
+      12,
+      13,
+      14
+    ],
+    "start_qubit": null,
+    "avoid_qubits": [],
+    "calibration_set_id": null,
+    "pack": true,
+    "max_circuits_per_job": 100
+  },
+  "design": {
+    "n": 6,
+    "T": 12,
+    "shots": 200,
+    "n_product": 2,
+    "mirror_depths": [],
+    "n_mirror": 0,
+    "ghz": false,
+    "twirl_masks": 0,
+    "twirl_cal_shots": 0,
+    "c0_blocks": 2,
+    "seed": 20261203,
+    "inject": {
+      "enabled": true,
+      "mode": "delay",
+      "delay_us": 4.0,
+      "change_batch": null
+    },
+    "bell": true
+  },
+  "policy": {
+    "lambdas": [
+      1.0,
+      0.9,
+      0.7,
+      0.4
+    ],
+    "share": 0.05,
+    "alpha": 0.002,
+    "warmup": 2,
+    "window": 3,
+    "period": 4,
+    "fixed_lambda": 0.8,
+    "model": "local"
+  }
+}
