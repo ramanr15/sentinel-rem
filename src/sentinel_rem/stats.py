@@ -85,7 +85,10 @@ def exact_signflip_p(diff, alternative="greater"):
     k = len(x)
     if k == 0:
         return np.nan
-    signs = 1 - 2 * ((np.arange(2 ** k)[:, None] >> np.arange(k)) & 1)
+    if k <= 20:
+        signs = 1 - 2 * ((np.arange(2 ** k)[:, None] >> np.arange(k)) & 1)
+    else:  # Monte Carlo over 2^18 random sign patterns for long series
+        signs = 1 - 2 * np.random.default_rng(0).integers(0, 2, size=(2 ** 18, k))
     null = (signs * np.abs(x)).mean(1)
     obs = x.mean()
     if alternative == "greater":

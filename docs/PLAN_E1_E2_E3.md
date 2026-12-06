@@ -75,3 +75,23 @@ to the next round; the plan itself does not change.
 
 All sessions submitted are reported, including failed or incomplete ones. Deviations
 from this plan are listed in a section appended to this file after the sessions.
+
+## Deviations and outcome (rounds 1 and 2, 6 December 2026)
+
+Deviations from the plan above:
+
+1. All eight E1 sessions ran on one day (6 December), in two rounds about 20 minutes
+   apart, not on two different days. To keep some independence between the rounds,
+   round 2 excluded the round 1 block (`pick_layout.py --exclude-block`, an option added
+   for this purpose before round 2 was submitted). Round 1 (s01, s02, s05, s06; E2 s01)
+   used QB9, QB10, QB11, QB14, QB15, QB16. Round 2 (s03, s04, s07, s08; E2 s02) used
+   QB9, QB14, QB18, QB10, QB15, QB19. Garnet has no 2x3 block disjoint from the first.
+2. E2 s02 ran in round 2 rather than round 4. E2 s03 and both E3 runs are still to run.
+3. `injection_sealed.json` holds the SHA-256 of the change batch alone, so it is not a
+   hiding commitment. The change batch and the hidden qubit are fixed by the seed in each
+   config, and the configs were on GitHub before each session was submitted; that is the
+   commitment.
+
+Outcome of the confirmatory test (product-probe endpoint, static minus SENTINEL, eight
+session means): all eight differences positive, exact one-sided sign-flip p = 1/256 =
+0.0039. Results are in `results/e1/`.
