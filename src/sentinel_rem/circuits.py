@@ -31,8 +31,9 @@ def _finish(qc: QuantumCircuit, n: int, inject: dict | None, mask=None):
     if inject and inject.get("on"):
         mode = inject.get("mode", "delay")
         if mode == "delay":
-            for q in range(n):
-                qc.delay(float(inject.get("delay_us", 4.0)), q, unit="us")
+            qs = inject.get("qubits") or list(range(n))
+            for q in qs:
+                qc.delay(float(inject.get("delay_us", 4.0)), int(q), unit="us")
         elif mode == "xx":
             for _ in range(int(inject.get("pairs", 8))):
                 qc.x(range(n))

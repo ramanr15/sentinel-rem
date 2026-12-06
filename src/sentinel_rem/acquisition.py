@@ -80,8 +80,35 @@ class Design:
                 specs.append((d, k, int(rng.integers(2**31))))
         return specs
 
-    def batch_jobs(self, inject_on: bool):
-        inj = dict(self.inject, on=inject_on) if self.inject.get("enabled") else None
+    def inject_state(self, t: int, tau):
+        """Injection settings for batch t (False when off).
+
+        Supports the original all-qubit step and two variants:
+        inject.qubits = "hidden_one": delay on one qubit drawn from the seed (sealed);
+        inject.ramp = true: delay grows linearly from batch tau to the last batch,
+        reaching delay_us at batch T (rounded to 0.1 us).
+        """
+        if tau is None or t < tau or not self.inject.get("enabled"):
+            return False
+        st = {}
+        if self.inject.get("qubits") == "hidden_one":
+            st["qubits"] = [hidden_qubit(self)]
+        elif isinstance(self.inject.get("qubits"), list):
+            st["qubits"] = list(self.inject["qubits"])
+        if self.inject.get("ramp"):
+            frac = (t - tau + 1) / (self.T - tau + 1)
+            st["delay_us"] = round(float(self.inject.get("delay_us", 4.0)) * frac, 1)
+        return st or True
+
+    def batch_jobs(self, inject_on):
+        if not self.inject.get("enabled") or not inject_on:
+            inj = None
+        else:
+            inj = dict(self.inject, on=True)
+            if isinstance(inject_on, dict):
+                inj.update(inject_on)
+            if not isinstance(inj.get("qubits"), list):
+                inj.pop("qubits", None)
         jobs = []
         for r, s in enumerate(self.sentinels):
             jobs.append((f"sent:{r}", sentinel_circuit(s, inj, name=f"sent{r}"), self.sentinel_shots))
@@ -137,6 +164,20 @@ def hidden_change_batch(design: Design) -> int | None:
     return int(rng.integers(design.T // 3 + 1, 2 * design.T // 3 + 1))
 
 
+def hidden_qubit(design: Design) -> int:
+    """Logical qubit that receives a localized injection; drawn from the seed and sealed."""
+    return int(np.random.default_rng(design.seed + 101).integers(design.n))
+
+
+def sealed_record(design: Design, tau) -> dict:
+    rec = {"change_batch": tau, "sha256": hashlib.sha256(str(tau).encode()).hexdigest()}
+    if design.inject.get("qubits") == "hidden_one":
+        rec["qubit"] = hidden_qubit(design)
+    if design.inject.get("ramp"):
+        rec["delays_us"] = {t: design.inject_state(t, tau).get("delay_us") for t in range(tau, design.T + 1)}
+    return rec
+
+
 def run_session(design: Design, adapter, out_dir, resume=True, verbose=True):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -144,8 +185,7 @@ def run_session(design: Design, adapter, out_dir, resume=True, verbose=True):
     tau = hidden_change_batch(design)
     if tau is not None:
         # The change batch is stored apart from the data; the policies never read it.
-        (out / "injection_sealed.json").write_text(json.dumps(
-            {"change_batch": tau, "sha256": hashlib.sha256(str(tau).encode()).hexdigest()}))
+        (out / "injection_sealed.json").write_text(json.dumps(sealed_record(design, tau)))
     rec_path = out / "records.jsonl"
     done = set()
     if resume and rec_path.exists():
@@ -154,7 +194,7 @@ def run_session(design: Design, adapter, out_dir, resume=True, verbose=True):
         for t in range(0, design.T + 1):
             if t in done:
                 continue
-            on = tau is not None and t >= tau
+            on = design.inject_state(t, tau)
             jobs = design.t0_jobs() if t == 0 else design.batch_jobs(on)
             t_start = time.time()
             counts, meta = adapter.run(jobs, t)

@@ -39,11 +39,20 @@ def main():
     det.to_csv(out / "detector.csv", index=False)
 
     sealed = run / "injection_sealed.json"
-    tau = json.loads(sealed.read_text())["change_batch"] if sealed.exists() else None
+    sealed_d = json.loads(sealed.read_text()) if sealed.exists() else {}
+    tau = sealed_d.get("change_batch")
+
+    frames = [(k, df[df.kind == k]) for k in ["product", "bell", "mirror", "ghz"]]
+    if "qubit" in sealed_d:
+        # Localized injection (S5): the pre-specified primary endpoint uses only the
+        # observables whose support contains the injected qubit.
+        q = int(sealed_d["qubit"])
+        import ast
+        touches = df.S.apply(lambda s: q in (ast.literal_eval(s) if isinstance(s, str) else tuple(s)))
+        frames = [(f"{k}_affected", df[(df.kind == k) & touches]) for k in ["product", "bell"]] + frames
 
     summary = {}
-    for kind in ["product", "bell", "mirror", "ghz"]:
-        sub = df[df.kind == kind]
+    for kind, sub in frames:
         if sub.empty:
             continue
         per_batch = sub.groupby(["t", "policy"]).abs_err.mean().unstack()
@@ -93,7 +102,7 @@ def main():
 
     d = det[det.policy == "sentinel"]
     alarms = d.t[d.alarm.astype(bool)].tolist()
-    summary["detector"] = {"alarms": alarms, "change_batch": tau,
+    summary["detector"] = {"alarms": alarms, "change_batch": tau, "sealed": sealed_d,
                            "false_alarms": [x for x in alarms if tau is None or x < tau],
                            "delay": (min([x for x in alarms if x >= tau]) - tau)
                            if tau is not None and any(x >= tau for x in alarms) else None}

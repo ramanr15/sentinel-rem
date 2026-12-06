@@ -32,7 +32,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from sentinel_rem.acquisition import Design, hidden_change_batch, run_session  # noqa: E402
+from sentinel_rem.acquisition import Design, hidden_change_batch, run_session, sealed_record  # noqa: E402
 from sentinel_rem.circuits import logical_edges, pick_layout  # noqa: E402
 from sentinel_rem.credits import estimate_credits  # noqa: E402
 
@@ -109,8 +109,7 @@ def do_submit(cfg, adapter, out: Path, resubmit_failed: bool = False):
     tau = hidden_change_batch(design)
     sealed = out / "injection_sealed.json"
     if tau is not None and not sealed.exists():
-        sealed.write_text(json.dumps({"change_batch": tau,
-                                      "sha256": hashlib.sha256(str(tau).encode()).hexdigest()}))
+        sealed.write_text(json.dumps(sealed_record(design, tau)))
     entries = load_jobs(out)
     if resubmit_failed:
         keep = []
@@ -127,7 +126,7 @@ def do_submit(cfg, adapter, out: Path, resubmit_failed: bool = False):
     for t in range(design.T + 1):
         if t in have:
             continue
-        on = tau is not None and t >= tau
+        on = design.inject_state(t, tau)
         jobs = design.t0_jobs() if t == 0 else design.batch_jobs(on)
         new = adapter.submit(jobs, t)
         for e in new:
@@ -150,7 +149,7 @@ def packed_chunks(design, tau, max_circuits=100):
     chunks = [[(f"t00|{lab}", qc, sh) for lab, qc, sh in design.t0_jobs()]]
     cur = []
     for t in range(1, design.T + 1):
-        on = tau is not None and t >= tau
+        on = design.inject_state(t, tau)
         batch = [(f"t{t:02d}|{lab}", qc, sh) for lab, qc, sh in design.batch_jobs(on)]
         if len(batch) > max_circuits:
             raise ValueError("one batch has more circuits than the device allows per job")
@@ -179,8 +178,7 @@ def do_submit_packed(cfg, adapter, out: Path, max_circuits: int = 100, resubmit_
     tau = hidden_change_batch(design)
     sealed = out / "injection_sealed.json"
     if tau is not None and not sealed.exists():
-        sealed.write_text(json.dumps({"change_batch": tau,
-                                      "sha256": hashlib.sha256(str(tau).encode()).hexdigest()}))
+        sealed.write_text(json.dumps(sealed_record(design, tau)))
     entries = load_jobs(out)
     if resubmit_failed and entries:
         keep = []
