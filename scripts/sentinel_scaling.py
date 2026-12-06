@@ -15,7 +15,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from sentinel_rem.sentinels import check_cover, covering_sentinels  # noqa: E402
+from sentinel_rem.sentinels import (check_cover, coloring_sentinels, covering_sentinels,  # noqa: E402
+                                   greedy_coloring, ks_rows)
 
 
 def grid(r, c):
@@ -30,23 +31,25 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
+    def row(name, n, e, greedy=True):
+        Sc = coloring_sentinels(n, e)
+        assert check_cover(Sc, e)
+        g = min(len(covering_sentinels(n, e, seed=s)) for s in range(5)) if greedy else None
+        return {"graph": name, "qubits": n, "edges": len(e), "sentinels": g,
+                "sentinels_colouring": len(Sc), "colours": int(greedy_coloring(n, e).max()) + 1,
+                "all_pairs_bound": ks_rows(n), "full_basis_calibration": f"2^{n}", "local_calibration": 2}
+
     for r, c in [(2, 2), (2, 3), (2, 4), (3, 4), (4, 4), (4, 5), (5, 6), (6, 8), (6, 9)]:
-        e = grid(r, c)
-        best = min(len(covering_sentinels(r * c, e, seed=s)) for s in range(5))
-        S = covering_sentinels(r * c, e, seed=0)
-        assert check_cover(S, e)
-        rows.append({"graph": f"square {r}x{c}", "qubits": r * c, "edges": len(e),
-                     "sentinels": best, "full_basis_calibration": f"2^{r * c}",
-                     "local_calibration": 2})
+        rows.append(row(f"square {r}x{c}", r * c, grid(r, c)))
+    for r, c in [(10, 10), (32, 32)]:
+        rows.append(row(f"square {r}x{c}", r * c, grid(r, c), greedy=False))
     try:
         from iqm.qiskit_iqm import IQMFakeGarnet
         b = IQMFakeGarnet()
         e = [tuple(x) for x in b.coupling_map.get_edges()]
         e = sorted({tuple(sorted(x)) for x in e})
         n = b.num_qubits
-        best = min(len(covering_sentinels(n, e, seed=s)) for s in range(5))
-        rows.append({"graph": "IQM Garnet (full chip)", "qubits": n, "edges": len(e), "sentinels": best,
-                     "full_basis_calibration": f"2^{n}", "local_calibration": 2})
+        rows.append(row("IQM Garnet (full chip)", n, e))
     except Exception as ex:  # iqm-client not installed
         print("skipping Garnet:", ex)
     df = pd.DataFrame(rows)

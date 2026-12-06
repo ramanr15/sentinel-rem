@@ -19,8 +19,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-LS = ["-", "--", ":"]
-MK = ["o", "s", "^"]
+LS = ["-", "--", ":", "-.", (0, (1, 3))]
+MK = ["o", "s", "^", "D", "v"]
 
 
 def tau_of(run: Path) -> int:
@@ -33,6 +33,7 @@ def main() -> None:
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--null", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--labels", nargs="*", default=None)
     a = ap.parse_args()
 
     plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "legend.fontsize": 6.5})
@@ -56,11 +57,11 @@ def main() -> None:
     from matplotlib.lines import Line2D
     h = [Line2D([], [], color="#c0392b", lw=1.2, label="static"),
          Line2D([], [], color="#1f4e9c", lw=1.2, label="SENTINEL")]
-    h += [Line2D([], [], color="0.3", ls=LS[i], marker=MK[i], ms=2.5, lw=1, label=f"S{i + 1}")
+    h += [Line2D([], [], color="0.3", ls=LS[i], marker=MK[i], ms=2.5, lw=1, label=a.labels[i] if a.labels else f"S{i + 1}")
           for i in range(len(a.runs))]
     for j in range(2):
         lo, hi = ax[j].get_ylim()
-        ax[j].set_ylim(lo, hi + 0.35 * (hi - lo))
+        ax[j].set_ylim(lo, hi + 0.6 * (hi - lo))
     ax[0].legend(handles=h, ncol=3, frameon=False, loc="upper left")
 
     det = pd.read_csv(Path(a.null) / "analysis" / "detector.csv")
@@ -72,7 +73,7 @@ def main() -> None:
         d = pd.read_csv(run / "analysis" / "detector.csv")
         d = d[(d.policy == "sentinel") & (d.t < tau)]
         ax[2].plot(d.t, d.max_logR, color="0.55", ls=LS[i], lw=0.8,
-                   label="S1--S3 pre-change" if i == 0 else None)
+                   label="injected, pre-change" if i == 0 else None)
     ax[2].axhline(det.log_threshold.iloc[0], color="#c0392b", lw=1, ls="--", label="threshold")
     ax[2].set_ylim(0, det.log_threshold.iloc[0] + 1.5)
     ax[2].set_xlabel("batch")

@@ -1,0 +1,46 @@
+{
+  "_comment": "Colouring construction (4 sentinels) at 16 qubits, otherwise as sim_study.json; compare with results/sim_full (greedy, 6 sentinels).",
+  "sizes": [
+    [
+      4,
+      4
+    ]
+  ],
+  "scenarios": [
+    "static",
+    "step",
+    "step_strong"
+  ],
+  "seeds": 12,
+  "R": 100,
+  "design": {
+    "T": 16,
+    "shots": 300,
+    "n_product": 4,
+    "mirror_depths": [
+      2
+    ],
+    "n_mirror": 1,
+    "ghz": true,
+    "twirl_masks": 4,
+    "twirl_cal_shots": 0,
+    "c0_blocks": 2,
+    "bell": true,
+    "sentinel_method": "coloring"
+  },
+  "policy": {
+    "lambdas": [
+      1.0,
+      0.9,
+      0.7,
+      0.4
+    ],
+    "share": 0.05,
+    "alpha": 0.002,
+    "warmup": 2,
+    "window": 3,
+    "period": 4,
+    "fixed_lambda": 0.8,
+    "model": "local"
+  }
+}

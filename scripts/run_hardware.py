@@ -147,18 +147,25 @@ def packed_chunks(design, tau, max_circuits=100):
     Labels carry the batch: "t00|sent:2", "t07|prod:1", ...
     """
     chunks = [[(f"t00|{lab}", qc, sh) for lab, qc, sh in design.t0_jobs()]]
-    cur = []
+    # Circuits are grouped by shot count (a job has one shot count), then packed in
+    # time order, splitting only at batch boundaries.
+    groups = {}
     for t in range(1, design.T + 1):
         on = design.inject_state(t, tau)
-        batch = [(f"t{t:02d}|{lab}", qc, sh) for lab, qc, sh in design.batch_jobs(on)]
-        if len(batch) > max_circuits:
-            raise ValueError("one batch has more circuits than the device allows per job")
-        if len(cur) + len(batch) > max_circuits:
+        for lab, qc, sh in design.batch_jobs(on):
+            groups.setdefault(sh, {}).setdefault(t, []).append((f"t{t:02d}|{lab}", qc, sh))
+    for sh in sorted(groups, reverse=True):
+        cur = []
+        for t in sorted(groups[sh]):
+            batch = groups[sh][t]
+            if len(batch) > max_circuits:
+                raise ValueError("one batch has more circuits than the device allows per job")
+            if len(cur) + len(batch) > max_circuits:
+                chunks.append(cur)
+                cur = []
+            cur += batch
+        if cur:
             chunks.append(cur)
-            cur = []
-        cur += batch
-    if cur:
-        chunks.append(cur)
     for ch in chunks:
         if len({sh for _, _, sh in ch}) != 1:
             raise ValueError("packed mode needs one shot count per job (no TREX twirl arm)")

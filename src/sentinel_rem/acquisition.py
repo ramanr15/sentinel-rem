@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from .circuits import (bell_circuit, ghz_circuit, mirror_circuit, product_circuit, sentinel_circuit)
-from .sentinels import check_cover, covering_sentinels, disjoint_matching
+from .sentinels import check_cover, coloring_sentinels, covering_sentinels, disjoint_matching
 
 
 @dataclass
@@ -33,6 +33,7 @@ class Design:
     sentinel_shots: int | None = None   # shots per sentinel circuit per batch (default: shots)
     twirl_masks: int = 0
     twirl_cal_shots: int = 0
+    sentinel_method: str = "greedy"
     c0_blocks: int = 2
     seed: int = 1234
     inject: dict = field(default_factory=lambda: {"enabled": False})
@@ -49,7 +50,8 @@ class Design:
         rng = np.random.default_rng(self.seed)
         self.edges = [tuple(map(int, e)) for e in self.edges]
         self.pairs = disjoint_matching(self.edges, self.n)
-        S = covering_sentinels(self.n, self.edges, seed=self.seed)
+        S = (coloring_sentinels(self.n, self.edges) if self.sentinel_method == "coloring"
+             else covering_sentinels(self.n, self.edges, seed=self.seed))
         assert check_cover(S, self.edges)
         self.sentinels = S.tolist()
         self.thetas = rng.uniform(0.15 * np.pi, 0.85 * np.pi, (self.n_product, self.n)).tolist()
@@ -80,6 +82,12 @@ class Design:
                 specs.append((d, k, int(rng.integers(2**31))))
         return specs
 
+    def _with_inject(self, inj: dict):
+        import copy
+        d = copy.copy(self)
+        d.inject = inj
+        return d
+
     def inject_state(self, t: int, tau):
         """Injection settings for batch t (False when off).
 
@@ -91,6 +99,8 @@ class Design:
         if tau is None or t < tau or not self.inject.get("enabled"):
             return False
         st = {}
+        if self.inject.get("mode") == "flip":
+            return {"flip_qubits": [hidden_qubit(self)], "flip_fraction": float(self.inject.get("fraction", 0.1))}
         if self.inject.get("qubits") == "hidden_one":
             st["qubits"] = [hidden_qubit(self)]
         elif isinstance(self.inject.get("qubits"), list):
@@ -101,6 +111,17 @@ class Design:
         return st or True
 
     def batch_jobs(self, inject_on):
+        if isinstance(inject_on, dict) and "flip_qubits" in inject_on:
+            # Localized change: each circuit runs as a main copy (1-f of the shots) and a
+            # "#flip" copy with X on the hidden qubit before readout (f of the shots).
+            # Counts of the two copies are merged when the session is collected.
+            f = inject_on["flip_fraction"]
+            base = self.batch_jobs(False)
+            flip = dict(self.inject, on=True, mode="flip", qubits=inject_on["flip_qubits"])
+            alt = Design.batch_jobs(self._with_inject(flip), True)
+            out = [(lab, qc, int(round(sh * (1 - f)))) for lab, qc, sh in base]
+            out += [(f"{lab}#flip", qc, int(round(sh * f))) for lab, qc, sh in alt]
+            return out
         if not self.inject.get("enabled") or not inject_on:
             inj = None
         else:
@@ -164,6 +185,16 @@ def hidden_change_batch(design: Design) -> int | None:
     return int(rng.integers(design.T // 3 + 1, 2 * design.T // 3 + 1))
 
 
+def merge_copies(counts: dict) -> dict:
+    """Merge counts of circuit copies ("sent:0#flip") into their base label."""
+    out = {}
+    for lab, c in counts.items():
+        d = out.setdefault(lab.split("#")[0], {})
+        for k, v in c.items():
+            d[k] = d.get(k, 0) + v
+    return out
+
+
 def hidden_qubit(design: Design) -> int:
     """Logical qubit that receives a localized injection; drawn from the seed and sealed."""
     return int(np.random.default_rng(design.seed + 101).integers(design.n))
@@ -171,7 +202,7 @@ def hidden_qubit(design: Design) -> int:
 
 def sealed_record(design: Design, tau) -> dict:
     rec = {"change_batch": tau, "sha256": hashlib.sha256(str(tau).encode()).hexdigest()}
-    if design.inject.get("qubits") == "hidden_one":
+    if design.inject.get("qubits") == "hidden_one" or design.inject.get("mode") == "flip":
         rec["qubit"] = hidden_qubit(design)
     if design.inject.get("ramp"):
         rec["delays_us"] = {t: design.inject_state(t, tau).get("delay_us") for t in range(tau, design.T + 1)}
@@ -210,6 +241,9 @@ def run_session(design: Design, adapter, out_dir, resume=True, verbose=True):
 def load_records(run_dir):
     run_dir = Path(run_dir)
     recs = [json.loads(l) for l in (run_dir / "records.jsonl").read_text().splitlines() if l.strip()]
+    for r in recs:
+        if any("#" in k for k in r["counts"]):
+            r["counts"] = merge_copies(r["counts"])
     recs.sort(key=lambda r: r["t"])
     design = json.loads((run_dir / "design.json").read_text())
     return design, recs

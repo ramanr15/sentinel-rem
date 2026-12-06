@@ -79,6 +79,34 @@ class Window(Policy):
         return ModelView([post], np.ones(1))
 
 
+class WindowAlarm(Window):
+    """Sliding window plus the same Shiryaev-Roberts alarm: on an alarm the window
+    is emptied and restarts from the current block. This is the "sliding window +
+    an off-the-shelf change detector" combination."""
+
+    def __init__(self, n, pairs, W=3, prior=0.5, alpha=0.002, warmup=2):
+        super().__init__(n, pairs, W, prior)
+        self.alpha, self.warmup, self.name = alpha, warmup, f"window{W}_alarm"
+
+    def start(self, t0_full, t0_sub):
+        super().start(t0_full, t0_sub)
+        self.det = SRDetector(self.n, alpha=self.alpha, warmup=self.warmup)
+        self.det.seed(t0_sub.local)
+        self.fresh = False
+
+    def step(self, t, st):
+        rec = self.det.update(st.local)
+        if rec["alarm"]:
+            self.buf, self.fresh = [], True
+        self.buf = (self.buf + [st])[-self.W:]
+        post = self._new()
+        if len(self.buf) < self.W and not self.fresh:
+            post.add(self.t0)
+        for b in self.buf:
+            post.add(b)
+        return ModelView([post], np.ones(1))
+
+
 class Periodic(Policy):
     """Full recalibration every P batches, using the P sentinel blocks since the last one."""
 
@@ -223,6 +251,22 @@ def default_policies(n, pairs, cfg: dict, truth_fn=None):
                       alpha_run=pc.get("alpha_run", 0.024), **kw)
         ex.name = "sentinel_exact"
         pols.append(ex)
+    ex = pc.get("extra_baselines", {})
+    for W in ex.get("windows", []):
+        pols.append(Window(n, mp, W=W))
+    for lam in ex.get("forgets", []):
+        pols.append(FixedForget(n, mp, lam=lam))
+    for W in ex.get("window_alarm", []):
+        pols.append(WindowAlarm(n, mp, W=W, alpha=kw["alpha"], warmup=kw["warmup"]))
     if truth_fn is not None:
         pols.append(Oracle(n, pairs, truth_fn))
-    return pols
+    # drop duplicates by name (an extra baseline may repeat a default one)
+    only = set(pc.get("only_policies", []))
+    seen, out = set(), []
+    for p in pols:
+        if only and p.name not in only:
+            continue
+        if p.name not in seen:
+            seen.add(p.name)
+            out.append(p)
+    return out

@@ -34,6 +34,11 @@ def _finish(qc: QuantumCircuit, n: int, inject: dict | None, mask=None):
             qs = inject.get("qubits") or list(range(n))
             for q in qs:
                 qc.delay(float(inject.get("delay_us", 4.0)), int(q), unit="us")
+        elif mode == "flip":
+            # localized synthetic change: an X on chosen qubits just before readout,
+            # applied only to the "#flip" copy of a circuit (a fixed fraction of its shots)
+            for q in inject.get("qubits", []):
+                qc.x(int(q))
         elif mode == "xx":
             for _ in range(int(inject.get("pairs", 8))):
                 qc.x(range(n))

@@ -49,3 +49,71 @@ def disjoint_matching(edges, n: int):
             out.append((i, j))
             used |= {i, j}
     return out
+
+
+def greedy_coloring(n: int, edges) -> np.ndarray:
+    """Proper vertex colouring, largest-degree first (bipartite lattices get 2 colours)."""
+    adj = [set() for _ in range(n)]
+    for i, j in edges:
+        adj[i].add(j)
+        adj[j].add(i)
+    col = -np.ones(n, dtype=int)
+    # BFS 2-colouring when the graph is bipartite
+    ok = True
+    for s in range(n):
+        if col[s] >= 0:
+            continue
+        col[s], queue = 0, [s]
+        while queue and ok:
+            u = queue.pop()
+            for v in adj[u]:
+                if col[v] < 0:
+                    col[v] = 1 - col[u]
+                    queue.append(v)
+                elif col[v] == col[u]:
+                    ok = False
+    if ok:
+        return col
+    col[:] = -1
+    for u in sorted(range(n), key=lambda x: -len(adj[x])):
+        used = {col[v] for v in adj[u] if col[v] >= 0}
+        c = 0
+        while c in used:
+            c += 1
+        col[u] = c
+    return col
+
+
+def ks_rows(k: int) -> int:
+    """Smallest N with C(N-1, ceil(N/2)) >= k (Kleitman-Spencer / Katona): rows of an
+    optimal binary strength-2 covering array on k columns."""
+    from math import ceil, comb
+    N = 2
+    while comb(N - 1, ceil(N / 2)) < k:
+        N += 1
+    return max(N, 4 if k >= 2 else 2)
+
+
+def coloring_sentinels(n: int, edges) -> np.ndarray:
+    """Strength-2 covering array on the coupling graph via a proper colouring.
+
+    Qubits of one colour share a column of an optimal binary covering array on the
+    colours, so every coupled pair (always two colours) sees 00, 01, 10 and 11. The
+    number of sentinels is ks_rows(number of colours): 4 for any graph with at most
+    three colours (square lattices and heavy-hex need two), whatever n is.
+    """
+    from itertools import combinations
+    from math import ceil
+    col = greedy_coloring(n, edges)
+    k = int(col.max()) + 1
+    N = ks_rows(k)
+    w = ceil(N / 2)
+    cols = []
+    for ones in combinations(range(1, N), w):
+        v = np.zeros(N, dtype=np.int8)
+        v[list(ones)] = 1
+        cols.append(v)
+        if len(cols) == k:
+            break
+    M = np.stack(cols, axis=1)          # N x k
+    return M[:, col]
