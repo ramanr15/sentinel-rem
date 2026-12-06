@@ -95,3 +95,11 @@ Deviations from the plan above:
 Outcome of the confirmatory test (product-probe endpoint, static minus SENTINEL, eight
 session means): all eight differences positive, exact one-sided sign-flip p = 1/256 =
 0.0039. Results are in `results/e1/`.
+
+E2 (three sessions, exploratory): the alarm fired in the change batch in all three, with
+no false alarms. Post-change error on the observables touching the hidden qubit, static
+against SENTINEL: 0.119 vs 0.064 (s01), 0.089 vs 0.101 (s02), 0.068 vs 0.065 (s03);
+session-level sign-flip p = 3/8. Observables not touching the hidden qubit differed by
+at most 0.0015 in every session. In s02 the probe states on the hidden qubit were
+over-rotated before readout, so a correct readout correction moved the estimates away
+from the ideal values (the state-preparation confound).
