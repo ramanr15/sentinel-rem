@@ -3,7 +3,14 @@
   "hardware": {
     "quantum_computer": "garnet",
     "url": "https://resonance.meetiqm.com",
-    "layout": null,
+    "layout": [
+      8,
+      9,
+      10,
+      13,
+      14,
+      15
+    ],
     "start_qubit": null,
     "avoid_qubits": [],
     "calibration_set_id": null,
