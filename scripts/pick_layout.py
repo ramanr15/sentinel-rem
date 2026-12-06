@@ -106,6 +106,8 @@ def main():
     ap.add_argument("--target", choices=["iqm", "fake-garnet"], default="iqm")
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--top", type=int, default=8)
+    ap.add_argument("--exclude-block", default="",
+                    help="comma-separated qubit indices of a block already used; that exact block is skipped")
     a = ap.parse_args()
     cfg = json.loads(Path(a.config).read_text())
     hw = cfg["hardware"]
@@ -155,7 +157,10 @@ def main():
     t1_vals = [v for v in t1.values() if v]
     t1_min_ok = 0.5 * float(np.median(t1_vals)) if t1_vals else 0.0
     rows = []
+    excl = {int(x) for x in a.exclude_block.split(",") if x.strip()}
     for nodes, bedges in blocks_2x3(edges).items():
+        if excl and set(nodes) == excl:
+            continue
         lay = order_block(nodes, adj)
         if finder is None:
             rows.append((np.nan, lay, bedges, {}))

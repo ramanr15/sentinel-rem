@@ -34,9 +34,11 @@ Later:
 ## Rounds (at most 30 credits each)
 
 * Round 1 (about 26): e1_s01, e1_s02, e1_s05, e1_s06, e2_s01
-* Round 2 (about 23): e1_s03, e1_s04 (these two have TREX), e1_s07, e1_s08
+* Round 2 (about 29): e1_s03, e1_s04 (these two have TREX), e1_s07, e1_s08, then e2_s02 if at
+  least 6 credits are left. Round 2 uses a different block from round 1: add
+  `--exclude-block 8,9,10,13,14,15` to every pick_layout command.
 * Round 3 (about 21-25): e3_live1
-* Round 4, optional (about 21-25): e3_live2, or e2_s02 and e2_s03 (about 11)
+* Round 4 (about 21-25 each): e3_live2 on a different day; e2_s03 with whichever live run has room
 
 Check your balance after each session. If fewer than 6 credits are left in a round,
 stop and move the rest to the next round.
