@@ -18,6 +18,7 @@ class SentinelStats:
     """Counts added by one block of sentinel (basis-state) circuits."""
     local: np.ndarray  # (n, 2, 2)  [qubit, prepared bit, observed bit]
     pair: np.ndarray   # (m, 4, 4)  [pair, prepared pattern, observed pattern]
+    circ: np.ndarray | None = None  # (ns, n, 2, 2) the same counts kept per sentinel circuit
 
     @property
     def shots(self) -> float:
@@ -28,18 +29,22 @@ def stats_from_counts(sentinel_counts: dict, sentinels: np.ndarray, pairs, n: in
     """``sentinel_counts`` maps sentinel row index -> Qiskit counts dict."""
     local = np.zeros((n, 2, 2))
     pair = np.zeros((len(pairs), 4, 4))
+    circ = np.zeros((len(sentinels), n, 2, 2))
     for r, counts in sentinel_counts.items():
         s = sentinels[int(r)]
         bits, w = counts_to_arrays(counts, n)
         if len(w) == 0:
             continue
         for q in range(n):
-            local[q, s[q], 1] += w[bits[:, q] == 1].sum()
-            local[q, s[q], 0] += w[bits[:, q] == 0].sum()
+            c1, c0 = w[bits[:, q] == 1].sum(), w[bits[:, q] == 0].sum()
+            local[q, s[q], 1] += c1
+            local[q, s[q], 0] += c0
+            circ[int(r), q, s[q], 1] += c1
+            circ[int(r), q, s[q], 0] += c0
         for k, (i, j) in enumerate(pairs):
             obs = 2 * bits[:, i] + bits[:, j]
             pair[k, 2 * s[i] + s[j]] += np.bincount(obs, weights=w, minlength=4)
-    return SentinelStats(local, pair)
+    return SentinelStats(local, pair, circ)
 
 
 @dataclass

@@ -43,6 +43,11 @@ def evaluate_session(design, records, cfg=None, truth_fn=None, R=200, seed=0, le
     ns = len(sentinels)
     rec0, recs = records[0], records[1:]
     t0_counts = {r: rec0["counts"][f"sent:{r}"] for r in range(ns)}
+    if (cfg.get("policy") or {}).get("model_pairs") == "auto":
+        # pair blocks chosen from the calibration block's own crosstalk estimates (causal)
+        from .sentinels import crosstalk_estimates, data_driven_pairs
+        pairs = data_driven_pairs(crosstalk_estimates(t0_counts, sentinels, edges, n), n,
+                                  threshold=cfg["policy"].get("pair_threshold", 0.02))
     t0_full = stats_from_counts(t0_counts, sentinels, pairs, n)
     keep = design["c0_blocks"] * (design.get("sentinel_shots") or design["shots"])
     sub_rng = np.random.default_rng(seed + 1)

@@ -58,3 +58,19 @@ Run e3_live2 on a different day.
 
 From `runs\<session>`: records.jsonl, design.json, jobs.json (packed sessions),
 injection_sealed.json (E1, E2), live_log.jsonl (E3).
+
+## E1b and E4 (plan: docs/PLAN_E1B_E4.md)
+
+Same commands as E1, one session at a time:
+
+    python scripts/pick_layout.py --config configs/<name>.json --target iqm --save
+    python scripts/run_hardware.py --config configs/<name>.json --target iqm --mode plan
+    git add -A && git commit -m "<name> layout" && git push
+    python scripts/run_hardware.py --config configs/<name>.json --target iqm --mode submit --out runs/<device>_<name>
+    python scripts/run_hardware.py --config configs/<name>.json --target iqm --mode status --out runs/<device>_<name>
+    python scripts/run_hardware.py --config configs/<name>.json --target iqm --mode collect --out runs/<device>_<name>
+
+<device> is garnet for e1_s09 to e1_s12 and emerald for em_s01 to em_s05. On Garnet use
+`--exclude-block 8,9,10,13,14,15 --exclude-block 8,9,13,14,17,18 --max-overlap 2` with
+pick_layout (and for s11, s12 also `--exclude-block` with s09's qubits). Run
+`python scripts/verify_freeze.py` first; it must print OK.

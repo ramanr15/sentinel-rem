@@ -100,6 +100,7 @@ E2 (three sessions, exploratory): the alarm fired in the change batch in all thr
 no false alarms. Post-change error on the observables touching the hidden qubit, static
 against SENTINEL: 0.119 vs 0.064 (s01), 0.089 vs 0.101 (s02), 0.068 vs 0.065 (s03);
 session-level sign-flip p = 3/8. Observables not touching the hidden qubit differed by
-at most 0.0015 in every session. In s02 the probe states on the hidden qubit were
-over-rotated before readout, so a correct readout correction moved the estimates away
-from the ideal values (the state-preparation confound).
+at most 0.0015 in every session. On the hidden qubit SENTINEL halved the bias of the
+post-change estimates in all three sessions (0.110 to 0.054, 0.071 to 0.031, 0.042 to
+0.027), but inverting the larger flip rate widened their batch-to-batch spread by about
+a quarter; in s02 the spread outweighed the bias and the mean absolute error rose.

@@ -32,7 +32,9 @@ from run_hardware import build_design, make_adapter  # noqa: E402
 from sentinel_rem.acquisition import load_records  # noqa: E402
 from sentinel_rem.bits import thin_counts  # noqa: E402
 from sentinel_rem.model import stats_from_counts  # noqa: E402
-from sentinel_rem.policies import default_policies  # noqa: E402
+from sentinel_rem.bits import counts_to_arrays, marginal_counts  # noqa: E402
+from sentinel_rem.mitigate import Prepared, augment, estimate  # noqa: E402
+from sentinel_rem.policies import Sentinel, default_policies  # noqa: E402
 
 
 def provider_snapshot(hw, layout):
@@ -133,10 +135,22 @@ def main():
     sub_rng = np.random.default_rng(1)
     keep = d["c0_blocks"] * (d.get("sentinel_shots") or d["shots"])
     t0_sub = stats_from_counts({r: thin_counts(c, keep, sub_rng) for r, c in t0c.items()}, S, pairs, d["n"])
+    # two controllers run online side by side: the pre-registered one (plug-in detector,
+    # alarm-batch restart) and the certified one (plug-in-free detector, fresh restart)
     pol = [p for p in default_policies(d["n"], pairs, cfg) if p.name == "sentinel"][0]
-    pol.start(t0_full, t0_sub)
+    cert = Sentinel(d["n"], [], detector="exact", reset_mode="fresh", split_circuits=True,
+                    bank_restart="shrink:0.5")
+    cert.name = "sentinel_certified"
+    pols = [pol, cert]
+    for pp in pols:
+        pp.start(t0_full, t0_sub)
     for r in recs[1:]:
-        pol.step(r["t"], stats_from_counts({k: r["counts"][f"sent:{k}"] for k in range(ns)}, S, pairs, d["n"]))
+        st_r = stats_from_counts({k: r["counts"][f"sent:{k}"] for k in range(ns)}, S, pairs, d["n"])
+        for pp in pols:
+            pp.step(r["t"], st_r)
+    edges = [tuple(e) for e in d["edges"]]
+    obs = [(q,) for q in range(d["n"])] + [tuple(sorted(e)) for e in edges]
+    mrng = np.random.default_rng(2)
     t_start = recs[0]["time_start"]
 
     # 3. batches, one job each, on a fixed clock
@@ -153,16 +167,31 @@ def main():
                "meta": {"jobs": jm, "provider": snap, "layout": design.layout}}
         with rec_path.open("a") as fh:
             fh.write(json.dumps(rec) + "\n")
+        # controller update and mitigated product-probe values with 95% intervals, timed
         c0 = time.perf_counter()
         st = stats_from_counts({k: counts[f"sent:{k}"] for k in range(ns)}, S, pairs, d["n"])
-        pol.step(t, st)
-        info = pol.info()
+        views = {pp.name: pp.step(t, st) for pp in pols}
         proc_ms = 1000 * (time.perf_counter() - c0)
+        m0 = time.perf_counter()
+        mitig = {}
+        for name, view in views.items():
+            prep = Prepared(view, mrng, 400)
+            for lab in [k for k in counts if k.startswith("prod:")]:
+                bits, w = counts_to_arrays(counts[lab], d["n"])
+                for Sx in obs:
+                    Sa = augment(Sx, [])
+                    pt, lo, hi = estimate(marginal_counts(bits, w, Sa), Sa, prep, mrng, 0.95, n_obs=len(Sx))
+                    mitig.setdefault(name, []).append([lab, list(Sx), pt, lo, hi])
+        mitig_ms = 1000 * (time.perf_counter() - m0)
+        info = pol.info()
+        cinfo = cert.info()
         cal = [m.get("calibration_set_id") for m in jm if isinstance(m, dict)]
         with log_path.open("a") as fh:
             fh.write(json.dumps({"t": t, "submitted": ts, "returned": te, "turnaround_s": te - ts,
-                                 "controller_ms": proc_ms, "alarm": info["alarm"], "max_logR": info["max_logR"],
-                                 "weights": info["weights"], "calibration_set_id": cal}) + "\n")
+                                 "controller_ms": proc_ms, "mitigation_ms": mitig_ms,
+                                 "alarm": info["alarm"], "max_logR": info["max_logR"], "weights": info["weights"],
+                                 "certified_alarm": cinfo["alarm"], "certified_stat": cinfo["max_logR"],
+                                 "calibration_set_id": cal, "provider": snap, "mitigated": mitig}) + "\n")
         print(f"batch {t}/{design.T}: turnaround {te - ts:.0f} s, alarm={info['alarm']}, "
               f"logR={info['max_logR']:.2f}, calibration set {cal}")
     print("Live session complete.")

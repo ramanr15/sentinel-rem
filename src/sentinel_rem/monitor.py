@@ -6,16 +6,20 @@ reset. Each batch yields a mixture likelihood-ratio e-value
 
     E_t = mean_s  Bin(k_t; m_t, s*p0) / Bin(k_t; m_t, p0),   s in SHIFTS,
 
-which has expectation <= 1 under "no change" (for a known p0). The e-values feed a
-Shiryaev-Roberts e-detector R_t = (R_{t-1} + 1) E_t; an alarm is raised when any
-channel exceeds C / alpha (C = number of channels), which bounds the false-alarm
-rate per batch by roughly alpha whatever the stopping rule (Shin, Ramdas &
-Rinaldo, "E-detectors", 2024). p0 is a plug-in estimate from all sentinel data
-since the last reset; a warm-up period keeps its error small. The guarantee is
-exact only for a known p0. With the plug-in it is approximate, so we do not call
-the detector "anytime-valid" without qualification: its false-alarm rate is
-verified empirically (no-drift simulations at several sizes, and the pre-change
-batches of every hardware session).
+which has expectation one under "no change" when p0 is the true rate (a likelihood ratio
+of two binomial laws). The e-values feed a Shiryaev-Roberts e-detector
+R_t = (R_{t-1} + 1) E_t (Shin, Ramdas & Rinaldo, "E-detectors", 2024); an alarm is raised
+when any of the C = 2n channels reaches C / alpha.
+
+Guarantees (paper, Section 2.4-2.5):
+  * Proposition 1: with a known p0, R_t is a non-negative submartingale with E R_T = T, so
+    by Doob's inequality and a union bound P(any alarm in T batches) <= T * alpha. This is
+    a fixed-horizon bound, not an anytime one.
+  * Here p0 is a predictable plug-in estimate from the counts since the last restart, so
+    the bound does not hold exactly; the detector is calibrated empirically
+    (scripts/detector_validation.py, scripts/detector_guarantee_check.py).
+  * ExactChangeDetector below has an anytime guarantee for any constant rate
+    (Proposition 2), which extends to fresh restarts (Proposition 3, reset_mode="fresh").
 """
 from __future__ import annotations
 
@@ -38,6 +42,9 @@ class SRDetector:
     logR: np.ndarray = field(default=None)     # (n, 2)
     since_reset: int = 0
     history: list = field(default_factory=list)
+    reset_mode: str = "alarm_batch"   # "alarm_batch": new reference starts with the alarm batch;
+                                      # "fresh": the alarm batch is dropped and the next `warmup`
+                                      # batches form the new reference (no selection bias)
 
     def __post_init__(self):
         self.anchor = np.zeros((self.n, 2, 2)) if self.anchor is None else self.anchor
@@ -81,7 +88,7 @@ class SRDetector:
             rec["channel"] = [int(argmax[0]), int(argmax[1])]
             if self.logR.max() >= self.log_threshold:
                 rec["alarm"] = True
-                self.reset(local_add)
+                self.reset(local_add if self.reset_mode == "alarm_batch" else None)
                 self.history.append(rec)
                 return rec
         self.anchor = self.anchor + local_add
@@ -127,10 +134,12 @@ class ExactChangeDetector:
     m_hist: list = field(default_factory=list)
     history: list = field(default_factory=list)
     warmup: int = 0
+    reset_mode: str = "alarm_batch"   # "fresh": the alarm batch is dropped; the next batch seeds
+    channels: int | None = None       # number of monitored channels for the union bound (default 2n)
 
     @property
     def log_threshold(self) -> float:
-        return float(np.log(2 * self.n / self.alpha_run))
+        return float(np.log((self.channels or 2 * self.n) / self.alpha_run))
 
     @staticmethod
     def _split(local):
@@ -170,6 +179,6 @@ class ExactChangeDetector:
         rec = {"monitoring": True, "alarm": bool(s.max() >= self.log_threshold),
                "max_logR": float(s.max()), "log_threshold": self.log_threshold}
         if rec["alarm"]:
-            self.reset(local_add)
+            self.reset(local_add if self.reset_mode == "alarm_batch" else None)
         self.history.append(rec)
         return rec

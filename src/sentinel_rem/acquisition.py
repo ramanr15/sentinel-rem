@@ -100,7 +100,8 @@ class Design:
             return False
         st = {}
         if self.inject.get("mode") == "flip":
-            return {"flip_qubits": [hidden_qubit(self)], "flip_fraction": float(self.inject.get("fraction", 0.1))}
+            qs = list(hidden_pair(self)) if self.inject.get("pair") else [hidden_qubit(self)]
+            return {"flip_qubits": qs, "flip_fraction": float(self.inject.get("fraction", 0.1))}
         if self.inject.get("qubits") == "hidden_one":
             st["qubits"] = [hidden_qubit(self)]
         elif isinstance(self.inject.get("qubits"), list):
@@ -200,9 +201,17 @@ def hidden_qubit(design: Design) -> int:
     return int(np.random.default_rng(design.seed + 101).integers(design.n))
 
 
+def hidden_pair(design: Design) -> tuple:
+    """Coupled pair that receives a correlated flip (both qubits flipped in the same shots)."""
+    edges = sorted(tuple(sorted(e)) for e in design.edges)
+    return tuple(int(q) for q in edges[int(np.random.default_rng(design.seed + 102).integers(len(edges)))])
+
+
 def sealed_record(design: Design, tau) -> dict:
     rec = {"change_batch": tau, "sha256": hashlib.sha256(str(tau).encode()).hexdigest()}
-    if design.inject.get("qubits") == "hidden_one" or design.inject.get("mode") == "flip":
+    if design.inject.get("mode") == "flip" and design.inject.get("pair"):
+        rec["pair"] = list(hidden_pair(design))
+    elif design.inject.get("qubits") == "hidden_one" or design.inject.get("mode") == "flip":
         rec["qubit"] = hidden_qubit(design)
     if design.inject.get("ramp"):
         rec["delays_us"] = {t: design.inject_state(t, tau).get("delay_us") for t in range(tau, design.T + 1)}

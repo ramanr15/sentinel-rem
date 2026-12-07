@@ -117,3 +117,51 @@ def coloring_sentinels(n: int, edges) -> np.ndarray:
             break
     M = np.stack(cols, axis=1)          # N x k
     return M[:, col]
+
+
+def crosstalk_estimates(counts_by_sentinel: dict, sentinels, edges, n: int):
+    """State-dependent readout crosstalk on each coupling, from sentinel counts.
+
+    For each ordered pair (a, b) on a coupling, x[a <- b] is P(a reads 0 | a prepared 1,
+    b prepared 1) minus P(a reads 0 | a prepared 1, b prepared 0), with its standard error.
+    The covering array prepares every coupled pair in all four patterns, so both terms are
+    always available. Returns a list of dicts.
+    """
+    from .bits import counts_to_arrays
+    acc = {}
+    for r, c in counts_by_sentinel.items():
+        prep = np.asarray(sentinels[r])
+        bits, w = counts_to_arrays(c, n)
+        for a, b in edges:
+            for x, y in ((a, b), (b, a)):
+                if prep[x] != 1:
+                    continue
+                key = (x, y, int(prep[y]))
+                k0, m0 = acc.get(key, (0.0, 0.0))
+                acc[key] = (k0 + float(w[bits[:, x] == 0].sum()), m0 + float(w.sum()))
+    out = []
+    for a, b in edges:
+        for x, y in ((a, b), (b, a)):
+            if (x, y, 1) in acc and (x, y, 0) in acc:
+                k1, m1 = acc[(x, y, 1)]
+                k0, m0 = acc[(x, y, 0)]
+                p1, p0 = k1 / m1, k0 / m0
+                se = float(np.sqrt(p1 * (1 - p1) / m1 + p0 * (1 - p0) / m0))
+                out.append({"qubit": x, "neighbour": y, "x": p1 - p0, "se": se})
+    return out
+
+
+def data_driven_pairs(xt, n: int, threshold: float = 0.02, z: float = 2.0):
+    """Disjoint pairs for the pair model, chosen from crosstalk estimates: couplings whose
+    estimate exceeds `threshold` by more than `z` standard errors, strongest first."""
+    score = {}
+    for d in xt:
+        if d["x"] - z * d["se"] > threshold:
+            e = tuple(sorted((d["qubit"], d["neighbour"])))
+            score[e] = max(score.get(e, 0.0), d["x"])
+    used, out = set(), []
+    for e, _ in sorted(score.items(), key=lambda kv: -kv[1]):
+        if e[0] not in used and e[1] not in used:
+            out.append(e)
+            used |= set(e)
+    return out

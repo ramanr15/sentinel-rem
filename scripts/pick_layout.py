@@ -106,8 +106,11 @@ def main():
     ap.add_argument("--target", choices=["iqm", "fake-garnet"], default="iqm")
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--top", type=int, default=8)
-    ap.add_argument("--exclude-block", default="",
-                    help="comma-separated qubit indices of a block already used; that exact block is skipped")
+    ap.add_argument("--exclude-block", action="append", default=[],
+                    help="comma-separated qubit indices of a block already used; repeatable")
+    ap.add_argument("--max-overlap", type=int, default=None,
+                    help="skip blocks sharing more than this many qubits with any excluded block "
+                         "(default: skip only identical blocks)")
     a = ap.parse_args()
     cfg = json.loads(Path(a.config).read_text())
     hw = cfg["hardware"]
@@ -157,9 +160,10 @@ def main():
     t1_vals = [v for v in t1.values() if v]
     t1_min_ok = 0.5 * float(np.median(t1_vals)) if t1_vals else 0.0
     rows = []
-    excl = {int(x) for x in a.exclude_block.split(",") if x.strip()}
+    excls = [{int(x) for x in e.split(",") if x.strip()} for e in a.exclude_block]
     for nodes, bedges in blocks_2x3(edges).items():
-        if excl and set(nodes) == excl:
+        if any((set(nodes) == ex) if a.max_overlap is None else (len(set(nodes) & ex) > a.max_overlap)
+               for ex in excls):
             continue
         lay = order_block(nodes, adj)
         if finder is None:

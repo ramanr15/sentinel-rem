@@ -1,0 +1,15 @@
+policy,kind,k,mean,size
+sentinel,bell,0,0.923,91
+sentinel,bell,1,0.923,91
+sentinel,bell,2,0.932,325
+sentinel,product,0,0.945,182
+sentinel,product,1,0.956,182
+sentinel,product,2,0.934,650
+sentinel_certified,bell,-1,0.846,13
+sentinel_certified,bell,0,0.923,104
+sentinel_certified,bell,1,0.933,104
+sentinel_certified,bell,2,0.926,364
+sentinel_certified,product,-1,0.962,26
+sentinel_certified,product,0,0.966,208
+sentinel_certified,product,1,0.962,208
+sentinel_certified,product,2,0.945,728

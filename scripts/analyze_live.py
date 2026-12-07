@@ -34,7 +34,7 @@ def main():
     a = ap.parse_args()
     cfg = json.loads(Path(a.config).read_text())
     cfg["policy"]["extra_baselines"] = {"window_alarm": [3]}
-    cfg["policy"]["exact_arm"] = True
+    cfg["policy"]["exact_arm"] = True   # the certified arm is in the default policies
     run = Path(a.run)
     out = run / "analysis_live"
     out.mkdir(exist_ok=True)
@@ -67,7 +67,7 @@ def main():
     for pol in ("static", "sentinel", "window3_alarm", "window3", "unmitigated"):
         if pol in err:
             tl[f"err_{pol}"] = err[pol]
-    for pol in ("sentinel", "sentinel_exact"):
+    for pol in ("sentinel", "sentinel_exact", "sentinel_certified"):
         dd = det[det.policy == pol].set_index("t")
         tl[f"alarm_{pol}"] = dd.alarm.astype(bool)
         tl[f"logR_{pol}"] = dd.max_logR
@@ -76,7 +76,7 @@ def main():
     hours = float(tl.hours.max()) if len(tl) else 0.0
     cal_changes = [int(t) for t, (a_, b_) in zip(tl.index[1:], zip(tl.calibration_set_id[:-1], tl.calibration_set_id[1:]))
                    if a_ and b_ and a_ != b_]
-    alarms = {p: [int(t) for t in tl.index[tl[f"alarm_{p}"]]] for p in ("sentinel", "sentinel_exact")}
+    alarms = {p: [int(t) for t in tl.index[tl[f"alarm_{p}"]]] for p in ("sentinel", "sentinel_exact", "sentinel_certified")}
     near = {p: [t for t in v if any(abs(t - c) <= 1 for c in cal_changes)] for p, v in alarms.items()}
     trend = {}
     for pol in ("static", "sentinel"):
@@ -84,7 +84,25 @@ def main():
             sl = stats.linregress(tl.hours, tl[f"err_{pol}"])
             trend[pol] = {"slope_per_hour": sl.slope, "p": sl.pvalue}
     diff = (tl.err_static - tl.err_sentinel).values
-    summary = {"batches": len(tl), "hours": hours, "turnaround_s_median": float(tl.turnaround_s.median()),
+    # operational timing from the online log: when each batch's sentinels were measured,
+    # when the controller had acted on them, and whether the next batch was submitted after that
+    timing = {}
+    lp = run / "live_log.jsonl"
+    if lp.exists():
+        lg = [json.loads(x) for x in lp.read_text().splitlines() if x.strip()]
+        lg.sort(key=lambda z: z["t"])
+        act = [g["returned"] + (g.get("controller_ms", 0) + g.get("mitigation_ms", 0)) / 1000 for g in lg]
+        nxt = [lg[i + 1]["submitted"] - act[i] for i in range(len(lg) - 1)]
+        timing = {"turnaround_s": [float(np.median([g["turnaround_s"] for g in lg])),
+                                   float(np.max([g["turnaround_s"] for g in lg]))],
+                  "controller_ms_median": float(np.median([g.get("controller_ms", np.nan) for g in lg])),
+                  "mitigation_ms_median": float(np.median([g.get("mitigation_ms", np.nan) for g in lg])),
+                  "return_to_action_s_max": float(np.max([a_ - g["returned"] for a_, g in zip(act, lg)])),
+                  "action_to_next_submit_s_min": float(np.min(nxt)) if nxt else None,
+                  "next_batch_used_updated_calibration": bool(all(x > 0 for x in nxt)),
+                  "certified_alarms_online": [g["t"] for g in lg if g.get("certified_alarm")],
+                  "plugin_alarms_online": [g["t"] for g in lg if g.get("alarm")]}
+    summary = {"timing": timing, "batches": len(tl), "hours": hours, "turnaround_s_median": float(tl.turnaround_s.median()),
                "provider_recalibrations_at_batches": cal_changes, "alarms": alarms,
                "alarms_within_one_batch_of_recalibration": near,
                "alarms_not_near_recalibration_per_hour": {p: (len(v) - len(near[p])) / max(hours, 1e-9)

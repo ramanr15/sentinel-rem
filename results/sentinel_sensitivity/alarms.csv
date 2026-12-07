@@ -1,0 +1,17 @@
+run,tau,policy,alarms
+garnet_e1_s01,7,sentinel,[7]
+garnet_e1_s02,6,sentinel,[6]
+garnet_e1_s03,8,sentinel,[8]
+garnet_e1_s04,8,sentinel,[8]
+garnet_e1_s05,7,sentinel,[7]
+garnet_e1_s06,8,sentinel,[8]
+garnet_e1_s07,8,sentinel,[8]
+garnet_e1_s08,7,sentinel,[6]
+garnet_s1,6,sentinel,[6]
+garnet_s2,8,sentinel,[8]
+garnet_s3,6,sentinel,[6]
+garnet_s5,5,sentinel,[5]
+garnet_s6,7,sentinel,"[7, 10]"
+garnet_e2_s01,8,sentinel,[8]
+garnet_e2_s02,5,sentinel,[5]
+garnet_e2_s03,7,sentinel,[7]
