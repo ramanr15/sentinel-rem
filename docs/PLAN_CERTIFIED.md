@@ -50,3 +50,9 @@ with changes of the calibration identifier and of the provider's readout metrics
 
 Sessions that fail to return are rerun with the same seed. Fewer than nine sessions are
 analysed as run, and reported as such. Any deviation is appended below with its reason.
+
+1. 7 December 2026, before any session of this plan was submitted: the provider reported
+   no CZ fidelity for 15 Garnet couplings, so no block passing the overlap rule had complete
+   metrics. Layouts are ranked with `--allow-missing-cz`: a missing CZ error is replaced by
+   the median of the reported ones. Readout and single-qubit metrics are still required.
+   The number of couplings without a reported CZ fidelity is saved with each layout.

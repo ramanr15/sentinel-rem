@@ -108,6 +108,9 @@ def main():
     ap.add_argument("--top", type=int, default=8)
     ap.add_argument("--exclude-block", action="append", default=[],
                     help="comma-separated qubit indices of a block already used; repeatable")
+    ap.add_argument("--allow-missing-cz", action="store_true",
+                    help="rank blocks whose couplings lack a reported CZ fidelity, using the median of the "
+                         "reported CZ errors in their place (readout and single-qubit metrics still required)")
     ap.add_argument("--max-overlap", type=int, default=None,
                     help="skip blocks sharing more than this many qubits with any excluded block "
                          "(default: skip only identical blocks)")
@@ -172,6 +175,11 @@ def main():
         r = [ro.get(q) for q in lay]
         p = [prx.get(q) for q in lay]
         c = [czerr.get(e) for e in bedges]
+        n_missing_cz = sum(v is None for v in c)
+        if a.allow_missing_cz and n_missing_cz:
+            known = [v for v in czerr.values() if v is not None]
+            fill = float(np.median(known)) if known else 0.0
+            c = [fill if v is None else v for v in c]
         tt = [t1.get(q) for q in lay]
         if any(v is None for v in r + p + c):
             continue
@@ -180,7 +188,7 @@ def main():
         score = float(np.mean(r) + np.mean(p) + np.mean(c))
         rows.append((score, lay, bedges, {"readout_err_mean": np.mean(r), "readout_err_max": max(r),
                                           "prx_err_mean": np.mean(p), "cz_err_mean": np.mean(c),
-                                          "cz_err_max": max(c),
+                                          "cz_err_max": max(c), "cz_missing": n_missing_cz,
                                           "t1_min_us": (min(v for v in tt if v) * 1e6) if any(tt) else None}))
     rows.sort(key=lambda x: (np.inf if np.isnan(x[0]) else x[0]))
     if not rows:
