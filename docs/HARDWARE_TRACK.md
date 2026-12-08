@@ -12,7 +12,7 @@ prints OK, and the balance is checked. Plan: `docs/PLAN_CERTIFIED.md`. Commands:
 | 2 | e1_s13, s14 (TREX), s16 | Garnet, day 2 (same day if possible) | ~18 | 7 | done 8 Dec |
 | 3 | em_s01, s02, s03, s04 | Emerald | ~30 | 9 | to do |
 | 4 | em_s05, s06, s07, s08 | Emerald | ~30 | 9 | to do |
-| 5 | E3 live1: 8 h, a batch every 20 min | Garnet | ~25-29 | stop the run (Ctrl+C) below 2 | to do |
+| 5 | E3 live1: 8 h, a batch every 20 min | Garnet | ~25-29 | stop the run (Ctrl+C) below 2 | done 8 Dec |
 | 6 | E3 live2, a different day | Garnet | ~25-29 | same | to do |
 
 Essential total: about 160 credits in six rounds. Sessions not reached in a round move to
@@ -22,9 +22,11 @@ the next one; the plan analyses whatever sessions were run.
 
 | Round | Sessions | Credits |
 |---|---|---|
-| 7 | e5_s01 to s03 (one-qubit change, 400 shots) | ~28 |
-| 8 | e6_s01 to s03 (correlated pair change) | ~17 |
+| 7 | coupling check: Proposition 5 patterns with and without a hidden controlled correlated change (`scripts/run_coupling_check.py`, 19 200 shots, 3 jobs) | ~4 |
+| 8 | e7_s01 to s03 (deeper workloads: GHZ and mirror circuits of depth 2 and 4, delay perturbation) | ~6-7 each, ~20 |
+| 9 | e6_s01 to s03 (correlated pair change, both error directions) | ~17 |
+| 10 | e5_s01 to s03 (one-qubit change, 400 shots) | ~28 |
 
 After the rounds: `scripts/analyze_certified.py` on rounds 1-4, `scripts/analyze_live.py`
-on 5-6, `scripts/analyze_run.py` on 7-8; then the paper changes in
+on 5-6, `scripts/run_coupling_check.py --mode analyze` on 7, `scripts/analyze_run.py` on 8-10; then the paper changes in
 `docs/PAPER_UPDATES_AFTER_HARDWARE.md`.

@@ -1,0 +1,10 @@
+graph,qubits,max_degree,chi_G2,circuits,identified
+square 2x3,6,3,4,12,True
+square 4x4,16,4,5,14,True
+square 6x9,54,4,5,14,True
+square 10x10,100,4,5,14,True
+square 20x20,400,4,5,14,not checked
+heavy-hex d=3,19,3,4,12,True
+heavy-hex d=5,57,3,5,14,True
+heavy-hex d=7,115,3,5,14,True
+IQM Garnet,20,4,5,14,True

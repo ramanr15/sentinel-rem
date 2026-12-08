@@ -1,0 +1,402 @@
+[
+ {
+  "t": 0,
+  "job_id": "01a25684-d281-742b-93d0-3838aef24d10",
+  "shots": 800,
+  "labels": [
+   "base|p0",
+   "base|p1",
+   "base|p2",
+   "base|p3",
+   "base|p4",
+   "base|p5",
+   "base|p6",
+   "base|p7",
+   "base|p8",
+   "base|p9",
+   "base|p10",
+   "base|p11"
+  ],
+  "submitted": 1796747905.142433,
+  "circuits": {
+   "base|p0": {
+    "depth": 1,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "base|p1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "base|p2": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "base|p3": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "base|p4": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 5,
+     "barrier": 1
+    }
+   },
+   "base|p5": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 1,
+     "barrier": 1
+    }
+   },
+   "base|p6": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 5,
+     "barrier": 1
+    }
+   },
+   "base|p7": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 1,
+     "barrier": 1
+    }
+   },
+   "base|p8": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 4,
+     "barrier": 1
+    }
+   },
+   "base|p9": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 2,
+     "barrier": 1
+    }
+   },
+   "base|p10": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 4,
+     "barrier": 1
+    }
+   },
+   "base|p11": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 2,
+     "barrier": 1
+    }
+   }
+  }
+ },
+ {
+  "t": 0,
+  "job_id": "01a25684-d4f5-7396-8327-bf6d2ec9f4c1",
+  "shots": 720,
+  "labels": [
+   "inj|p0|plain",
+   "inj|p1|plain",
+   "inj|p2|plain",
+   "inj|p3|plain",
+   "inj|p4|plain",
+   "inj|p5|plain",
+   "inj|p6|plain",
+   "inj|p7|plain",
+   "inj|p8|plain",
+   "inj|p9|plain",
+   "inj|p10|plain",
+   "inj|p11|plain"
+  ],
+  "submitted": 1796747905.7212453,
+  "circuits": {
+   "inj|p0|plain": {
+    "depth": 1,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "inj|p1|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "inj|p2|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "inj|p3|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "inj|p4|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 5,
+     "barrier": 1
+    }
+   },
+   "inj|p5|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 1,
+     "barrier": 1
+    }
+   },
+   "inj|p6|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 5,
+     "barrier": 1
+    }
+   },
+   "inj|p7|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 1,
+     "barrier": 1
+    }
+   },
+   "inj|p8|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 4,
+     "barrier": 1
+    }
+   },
+   "inj|p9|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 2,
+     "barrier": 1
+    }
+   },
+   "inj|p10|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 4,
+     "barrier": 1
+    }
+   },
+   "inj|p11|plain": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 2,
+     "barrier": 1
+    }
+   }
+  }
+ },
+ {
+  "t": 0,
+  "job_id": "01a25684-d72c-7501-bbbd-5354df6010f5",
+  "shots": 80,
+  "labels": [
+   "inj|p0|cx",
+   "inj|p1|cx",
+   "inj|p2|cx",
+   "inj|p3|cx",
+   "inj|p4|cx",
+   "inj|p5|cx",
+   "inj|p6|cx",
+   "inj|p7|cx",
+   "inj|p8|cx",
+   "inj|p9|cx",
+   "inj|p10|cx",
+   "inj|p11|cx"
+  ],
+  "submitted": 1796747906.3219957,
+  "circuits": {
+   "inj|p0|cx": {
+    "depth": 4,
+    "twoq": 1,
+    "ops": {
+     "measure": 6,
+     "barrier": 2,
+     "r": 2,
+     "cz": 1
+    }
+   },
+   "inj|p1|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "r": 8,
+     "measure": 6,
+     "barrier": 2,
+     "cz": 1
+    }
+   },
+   "inj|p2|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "measure": 6,
+     "r": 5,
+     "barrier": 2,
+     "cz": 1
+    }
+   },
+   "inj|p3|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "measure": 6,
+     "r": 5,
+     "barrier": 2,
+     "cz": 1
+    }
+   },
+   "inj|p4|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "r": 7,
+     "measure": 6,
+     "barrier": 2,
+     "cz": 1
+    }
+   },
+   "inj|p5|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 2,
+     "cz": 1
+    }
+   },
+   "inj|p6|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "r": 7,
+     "measure": 6,
+     "barrier": 2,
+     "cz": 1
+    }
+   },
+   "inj|p7|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 2,
+     "cz": 1
+    }
+   },
+   "inj|p8|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 2,
+     "cz": 1
+    }
+   },
+   "inj|p9|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "measure": 6,
+     "r": 4,
+     "barrier": 2,
+     "cz": 1
+    }
+   },
+   "inj|p10|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 2,
+     "cz": 1
+    }
+   },
+   "inj|p11|cx": {
+    "depth": 5,
+    "twoq": 1,
+    "ops": {
+     "measure": 6,
+     "r": 4,
+     "barrier": 2,
+     "cz": 1
+    }
+   }
+  }
+ }
+]
