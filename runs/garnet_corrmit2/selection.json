@@ -1,0 +1,28 @@
+[
+ {
+  "round": 0,
+  "hidden": "QB9<-QB10",
+  "selected": [
+   "QB9-QB10",
+   "QB14-QB18"
+  ],
+  "hidden_in_selected": true
+ },
+ {
+  "round": 1,
+  "hidden": "QB15<-QB10",
+  "selected": [
+   "QB10-QB15",
+   "QB14-QB18"
+  ],
+  "hidden_in_selected": true
+ },
+ {
+  "round": 2,
+  "hidden": "QB15<-QB19",
+  "selected": [
+   "QB15-QB19"
+  ],
+  "hidden_in_selected": true
+ }
+]
