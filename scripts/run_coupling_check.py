@@ -108,7 +108,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--shots", type=int, default=800)
     ap.add_argument("--eps", type=float, default=0.1)
-    ap.add_argument("--seed", type=int, default=20262101)
+    ap.add_argument("--seed", type=int, default=None,
+                    help="seed for the hidden coupling; by default a fresh random seed that is written only to hidden.json")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 
@@ -117,12 +118,15 @@ def main():
         ad = adapter_for(a.target, layout)
         edges = logical_edges(layout, ad.coupling_edges())
         P, G = patterns(len(layout), edges)
+        if a.seed is None:
+            import secrets
+            a.seed = secrets.randbits(32)
         rng = np.random.default_rng(a.seed)
         e = edges[int(rng.integers(len(edges)))]
         q, u = (e[0], e[1]) if rng.random() < 0.5 else (e[1], e[0])
         sealed = json.dumps({"q": int(q), "u": int(u), "seed": a.seed})
         (out / "design.json").write_text(json.dumps({"layout": layout, "edges": edges, "patterns": P, "shots": a.shots,
-                                                     "eps": a.eps, "seed": a.seed,
+                                                     "eps": a.eps,
                                                      "hidden_sha256": hashlib.sha256(sealed.encode()).hexdigest()}, indent=1))
         (out / "hidden.json").write_text(sealed)
         n_inj = int(round(a.eps * a.shots))
