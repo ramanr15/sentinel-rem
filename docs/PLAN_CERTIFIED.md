@@ -81,4 +81,7 @@ analysed as run, and reported as such. Any deviation is appended below with its 
    job. It was recovered afterwards by job ID with `scripts/fetch_calibration_ids.py` (not
    frozen; it reads job metadata only). Day-2 Garnet sessions report calibration set
    71340e4b-fd00-41bd-aa9d-0ce56ebaa3ea. The provider no longer holds the 6 December jobs,
-   so the day-1 identifier is unavailable; the day split rests on submission dates instead.
+   so the day-1 identifier is unavailable; the day split rests on submission times instead.
+   These are provider-side: IQM job IDs are UUIDv7, whose first 48 bits are the submission
+   time in ms. Day-1 IDs decode to 6 December 2026, 11:05-11:38 IST; round 2 (s13, s14, s16)
+   to 8 December. Round 2 also reports calibration set 71340e4b-fd00-41bd-aa9d-0ce56ebaa3ea.
