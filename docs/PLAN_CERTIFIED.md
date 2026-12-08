@@ -75,3 +75,10 @@ analysed as run, and reported as such. Any deviation is appended below with its 
    plan asked, leaves no block, so all Garnet day-2 sessions (s09 to s16) use this block.
    The two-block requirement for day 2 is dropped; block E, with day and device, is
    reported as its own group.
+
+3. 8 December 2026, after round 1 (s09-s12, s15) was collected and before any outcome was
+   computed: `run_hardware.py` did not save the provider calibration-set identifier with each
+   job. It was recovered afterwards by job ID with `scripts/fetch_calibration_ids.py` (not
+   frozen; it reads job metadata only). Day-2 Garnet sessions report calibration set
+   71340e4b-fd00-41bd-aa9d-0ce56ebaa3ea. The provider no longer holds the 6 December jobs,
+   so the day-1 identifier is unavailable; the day split rests on submission dates instead.
