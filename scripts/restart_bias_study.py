@@ -12,6 +12,11 @@ e1 estimate (estimate minus truth, averaged over qubits), its absolute error, co
 the 95% posterior interval for e1, and the calibration-induced error of a mitigated <Z>.
 
     python scripts/restart_bias_study.py --reps 2000 --out results/restart_bias
+
+With --with-block a fifth rule is added (review request): "discard+block" drops the alarm
+batch, as "discard" does, and the next batch carries one extra, independent calibration block
+(M0 more sentinel shots), so the restarted calibration uses only data that played no part in
+the alarm. Its extra cost is M0 shots per alarm.
 """
 from __future__ import annotations
 
@@ -57,6 +62,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=2000)
     ap.add_argument("--out", default="results/restart_bias")
+    ap.add_argument("--with-block", action="store_true")
     a = ap.parse_args()
     rng = np.random.default_rng(31)
     rows = []
@@ -65,15 +71,19 @@ def main():
         for rep in range(a.reps):
             E0, E1, tau = path(scen, rng)
             t0_sub = stats(E0[0], E1[0], M0, rng)
-            pols = [make(k, b, th) for k in ("sentinel", "certified")
-                    for b in ("alarm_batch", "shrink:0.5", "shrink:0.25", "discard")]
+            rules = ["alarm_batch", "shrink:0.5", "shrink:0.25", "discard"] + (["discard+block"] if a.with_block else [])
+            pols = [make(k, b.split("+")[0], th) for k in ("sentinel", "certified") for b in rules]
+            for p_, b in zip(pols, [b for k in ("sentinel", "certified") for b in rules]):
+                p_.name = p_.name.split("|")[0] + "|" + b
             for p in pols:
                 p.start(t0_sub, t0_sub)
             first = {p.name: None for p in pols}
             for t in range(1, T + 1):
                 st = stats(E0[t], E1[t], M, rng)
+                st_block = stats(E0[t], E1[t], M + M0, rng) if a.with_block else None
                 for p in pols:
-                    view = p.step(t, st)
+                    use = st_block if (p.name.endswith("+block") and first[p.name] == t - 1) else st
+                    view = p.step(t, use)
                     if p.info()["alarm"] and first[p.name] is None:
                         first[p.name] = t
                     fa = first[p.name]

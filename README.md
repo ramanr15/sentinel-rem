@@ -20,35 +20,25 @@ calibration shots.
 
 ## Hardware data
 
-Six sessions on IQM Garnet, 5–6 December 2026, six qubits each. In S1–S3 and S5 a
-4 µs pre-measurement delay was switched on at a hidden, seeded batch (S5: placed on one
-qubit); in S6 the delay grows from the hidden batch; S4 is a control without it. The plan
-for S5/S6 is `docs/ADDENDUM_S5_S6.md`. Job identifiers are listed in `runs/JOBS.md`.
+All sessions ran on IQM Garnet through IQM Resonance, six qubits each. Job identifiers
+are in each run's `jobs.json` (live run: `records.jsonl`) and in `runs/JOBS.md`.
 
-| Folder | Contents |
-|---|---|
-| `runs/garnet_s1` … `garnet_s6` | `records.jsonl` (raw counts per batch), `design.json`, `jobs.json`, `injection_sealed.json` (S1–S3), `analysis/` |
-| `runs/injection_check` | P(0\|1) with 0, 4 and 8 µs delay on the S1 qubits, 300 shots each |
-| `runs/layout_choice*.json` | ranking of 2×3 qubit blocks from the day's calibration data |
+| Run folders | Date | What | Status |
+|---|---|---|---|
+| `garnet_s1` … `garnet_s6` | 5–6 Dec 2026 | development sessions; 4 µs pre-measurement delay from a hidden batch (S1–S3, S5), growing delay (S6), control without delay (S4) | analysed |
+| `garnet_e1_s01` … `garnet_e1_s08` | 6 Dec 2026 | E1, pre-registered replication: 2 or 4 µs delay from a hidden batch, blocks C and D | analysed (confirmatory) |
+| `garnet_e2_s01` … `garnet_e2_s03` | 6 Dec 2026 | E2, exploratory: synthetic 10% bit flip on one hidden qubit | analysed |
+| `garnet_live1` | 8 Dec 2026 | live run, 24 batches every 20 minutes, no perturbation, one job per batch | analysed |
+| `garnet_e1_s09` … `garnet_e1_s16` | 8 Dec 2026 | prospective replication with the certified configuration as primary (Garnet, second day; s13 and s14 with a budget-matched TREX arm) | collected, **not analysed** until the Emerald sessions are in |
+| `emerald_em_s01` … `em_s08` | – | same, on IQM Emerald | not yet run |
 
-## Layout
-
-```
-src/sentinel_rem/   method: sentinels, model, monitor (both detectors), policies, mitigation, evaluation, statistics
-scripts/            hardware submission/collection, analysis, simulation studies, figures
-configs/            hardware session and simulation configurations
-docs/               analysis plan and step-by-step hardware guide
-results/            simulation outputs and summaries
-runs/               hardware data (see above)
-tests/              unit tests
-```
-
-## Planned sessions
-
-`docs/PLAN_E1_E2_E3.md` is the analysis plan for the next hardware sessions (E1: eight
-confirmatory drift sessions; E2: a localized change on one hidden qubit; E3: live
-8-hour sessions without injected drift, one job per batch). It was committed before any
-of them ran. `docs/RUN_E1_E2_E3.md` lists the commands.
+The plans were committed before the sessions they cover: `docs/PREREGISTRATION.md`,
+`docs/PLAN_E1_E2_E3.md` (E1, E2, live runs) and `docs/PLAN_CERTIFIED.md` (prospective
+certified replication, with its deviations). The analysis code of the prospective
+replication is frozen: `docs/FREEZE.json` holds SHA-256 hashes of the frozen files, checked by
+`python scripts/verify_freeze.py`; the tag `freeze-certified-v1` marks the frozen state.
+Calibration-set identifiers recovered from IQM by job ID are in `calibration_ids.json`
+(`scripts/fetch_calibration_ids.py`); IQM no longer holds the 6 December jobs.
 
 ## Reproducing the results
 
@@ -77,6 +67,20 @@ python scripts/run_sim_study.py --config configs/sim_localized.json --out result
 python scripts/detector_localized.py --reps 400 --out results/detector_localized
 python scripts/delay_equivalence.py
 python scripts/plugin_sensitivity.py
+
+# E1, live run and the analyses added in revision
+python scripts/analyze_live.py --run runs/garnet_live1 --config configs/e3_live1.json
+python scripts/fig_live.py
+python scripts/assumption_check.py --runs runs/garnet_e1_s01 runs/garnet_e1_s02 runs/garnet_e1_s03 runs/garnet_e1_s04 runs/garnet_e1_s05 runs/garnet_e1_s06 runs/garnet_e1_s07 runs/garnet_e1_s08 --out results/assumption_check
+python scripts/assumption_sensitivity.py --out results/assumption_sensitivity
+python scripts/power_sensitivity.py --out results/power_sensitivity
+python scripts/memory_holdout.py --out results/memory_holdout
+python scripts/detection_envelope.py --out results/detection_envelope
+python scripts/restart_bias_study.py --reps 500 --with-block --out results/restart_bias_block
+python scripts/fig_inflation.py
+
+# prospective certified replication (run once, after all sessions are in)
+python scripts/analyze_certified.py --runs runs/garnet_e1_s09 ... runs/emerald_em_s08 --config configs/e1_s09.json --out results/certified_prospective
 ```
 
 Running new hardware sessions needs an IQM Resonance account; see `docs/HARDWARE_GUIDE.md`.

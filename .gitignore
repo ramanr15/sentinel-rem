@@ -33,3 +33,4 @@ paper/response*
 # Manuscript is not part of the code archive
 paper/
 !runs/garnet_*/
+docs/PAPER_UPDATES_AFTER_HARDWARE.md

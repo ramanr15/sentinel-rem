@@ -49,7 +49,12 @@ for r in a.runs:
     qc = run.name.split("_")[0]
     adapter = IQMAdapter(design.get("layout") or [0], quantum_computer=qc, url="https://resonance.meetiqm.com")
     out = {}
-    for e in json.loads((run / "jobs.json").read_text()):
+    if (run / "jobs.json").exists():
+        entries = json.loads((run / "jobs.json").read_text())
+    else:  # live runs keep job IDs in records.jsonl only
+        entries = [j for line in (run / "records.jsonl").read_text().splitlines() if line.strip()
+                   for j in (json.loads(line).get("meta") or {}).get("jobs", [])]
+    for e in entries:
         try:
             job = adapter.backend.retrieve_job(e["job_id"])
             out[e["job_id"]] = find_cal(job)
@@ -58,3 +63,7 @@ for r in a.runs:
             print("  ", e["job_id"], "not retrievable:", type(err).__name__)
     (run / "calibration_ids.json").write_text(json.dumps(out, indent=1))
     print(run.name, sorted(set(v for v in out.values() if v)) or "not found")
+    seq = [v for v in out.values()]
+    changes = [i for i in range(1, len(seq)) if seq[i] and seq[i - 1] and seq[i] != seq[i - 1]]
+    if changes:
+        print("   calibration set changes before job number(s):", changes)

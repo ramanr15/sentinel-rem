@@ -1,0 +1,41 @@
+held_out,family,picked,ratio
+none,window + alarm,window6_alarm,1.3932362808232963
+none,window,window2,2.3267347027123364
+none,fixed forgetting,forget0.5,1.9208257517159066
+none,bank (SENTINEL),sentinel,1.0423313042796778
+ou,window + alarm,window12_alarm,1.272612336477447
+ou,window,window3,1.1094588658984585
+ou,fixed forgetting,forget0.5,1.0
+ou,bank (SENTINEL),sentinel,1.0897303673063512
+ramp,window + alarm,window12_alarm,1.5165517771347956
+ramp,window,window2,1.2092167127810483
+ramp,fixed forgetting,forget0.5,1.0439244949910906
+ramp,bank (SENTINEL),sentinel,1.1274941084271926
+repeated,window + alarm,window12_alarm,1.0
+repeated,window,window3,1.7583757599275034
+repeated,fixed forgetting,forget0.5,1.5792966759248186
+repeated,bank (SENTINEL),sentinel,1.0190418762506612
+sine_fast,window + alarm,window12_alarm,1.2236799488509962
+sine_fast,window,window3,1.5882856747473322
+sine_fast,fixed forgetting,forget0.5,1.076916878906237
+sine_fast,bank (SENTINEL),sentinel,1.033218703306309
+sine_slow,window + alarm,window12_alarm,1.2523788702545933
+sine_slow,window,window3,1.147952919634798
+sine_slow,fixed forgetting,forget0.5,1.0389262573236102
+sine_slow,bank (SENTINEL),sentinel,1.0789154859740457
+step,window + alarm,window12_alarm,1.0
+step,window,window3,1.783745973594141
+step,fixed forgetting,forget0.5,1.6934624865337522
+step,bank (SENTINEL),sentinel,1.0217346417549633
+step_one,window + alarm,window12_alarm,1.0
+step_one,window,window2,1.6294956565071328
+step_one,fixed forgetting,forget0.5,1.3617668388121684
+step_one,bank (SENTINEL),sentinel,1.020084513603396
+step_recover,window + alarm,window12_alarm,1.0
+step_recover,window,window3,2.0239455582094235
+step_recover,fixed forgetting,forget0.5,1.8468062460582377
+step_recover,bank (SENTINEL),sentinel,1.0226274122786385
+telegraph,window + alarm,window12_alarm,1.0306758268112137
+telegraph,window,window3,1.1531298029800576
+telegraph,fixed forgetting,forget0.5,1.0498101419684722
+telegraph,bank (SENTINEL),sentinel,1.0
