@@ -67,3 +67,11 @@ analysed as run, and reported as such. Any deviation is appended below with its 
    metrics. Layouts are ranked with `--allow-missing-cz`: a missing CZ error is replaced by
    the median of the reported ones. Readout and single-qubit metrics are still required.
    The number of couplings without a reported CZ fidelity is saved with each layout.
+
+2. 8 December 2026, before any session of this plan was submitted: with the overlap and
+   T1 rules, `pick_layout.py` found one admissible Garnet block, QB6, QB7, QB11, QB12,
+   QB16, QB17 (layout [5, 10, 15, 6, 11, 16]; two qubits, QB11 and QB16, shared with block C and
+   none with block D; complete CZ metrics). Excluding it for s11 and s12, as the
+   plan asked, leaves no block, so all Garnet day-2 sessions (s09 to s16) use this block.
+   The two-block requirement for day 2 is dropped; block E, with day and device, is
+   reported as its own group.
