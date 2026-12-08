@@ -1,0 +1,5 @@
+kind,touches_hidden,unmitigated,local,pair_fixed,pair_selected,pair_oracle,n
+bell,False,0.0548,0.0372,0.0408,0.0371,0.0372,30
+bell,True,0.0996,0.0405,0.0289,0.0395,0.0395,9
+product,False,0.0442,0.0373,0.0365,0.0369,0.0373,60
+product,True,0.0561,0.0328,0.033,0.021,0.021,18

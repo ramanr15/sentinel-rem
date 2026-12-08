@@ -1,0 +1,27 @@
+[
+ {
+  "round": 0,
+  "hidden": "QB17<-QB12",
+  "selected": [
+   "QB12-QB17"
+  ],
+  "hidden_in_selected": true
+ },
+ {
+  "round": 1,
+  "hidden": "QB17<-QB12",
+  "selected": [
+   "QB12-QB17"
+  ],
+  "hidden_in_selected": true
+ },
+ {
+  "round": 2,
+  "hidden": "QB6<-QB7",
+  "selected": [
+   "QB6-QB7",
+   "QB12-QB17"
+  ],
+  "hidden_in_selected": true
+ }
+]
