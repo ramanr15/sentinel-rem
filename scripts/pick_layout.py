@@ -162,11 +162,13 @@ def main():
 
     t1_vals = [v for v in t1.values() if v]
     t1_min_ok = 0.5 * float(np.median(t1_vals)) if t1_vals else 0.0
-    rows = []
+    rows, why = [], []
     excls = [{int(x) for x in e.split(",") if x.strip()} for e in a.exclude_block]
     for nodes, bedges in blocks_2x3(edges).items():
+        tag = "[" + ", ".join(name(q) for q in sorted(nodes)) + "]"
         if any((set(nodes) == ex) if a.max_overlap is None else (len(set(nodes) & ex) > a.max_overlap)
                for ex in excls):
+            why.append(f"{tag}: overlaps an excluded block")
             continue
         lay = order_block(nodes, adj)
         if finder is None:
@@ -182,8 +184,12 @@ def main():
             c = [fill if v is None else v for v in c]
         tt = [t1.get(q) for q in lay]
         if any(v is None for v in r + p + c):
+            miss = [name(q) for q, v in zip(lay, r) if v is None] + [name(q) for q, v in zip(lay, p) if v is None]
+            why.append(f"{tag}: missing readout/single-qubit/CZ metrics {miss or 'CZ'}")
             continue
         if t1_vals and any((v is not None and v < t1_min_ok) for v in tt):
+            low = [name(q) for q, v in zip(lay, tt) if v is not None and v < t1_min_ok]
+            why.append(f"{tag}: T1 below half the device median on {low}")
             continue
         score = float(np.mean(r) + np.mean(p) + np.mean(c))
         rows.append((score, lay, bedges, {"readout_err_mean": np.mean(r), "readout_err_max": max(r),
@@ -192,6 +198,9 @@ def main():
                                           "t1_min_us": (min(v for v in tt if v) * 1e6) if any(tt) else None}))
     rows.sort(key=lambda x: (np.inf if np.isnan(x[0]) else x[0]))
     if not rows:
+        print("Why each 2x3 block was skipped:")
+        for w in why:
+            print("  " + w)
         sys.exit("No 2x3 block with complete calibration data was found.")
     print(f"{len(rows)} candidate 2x3 blocks on {getattr(be, 'name', 'backend')}")
     for k, (sc, lay, be_, info) in enumerate(rows[: a.top]):

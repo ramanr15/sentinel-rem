@@ -1,48 +1,48 @@
 {
-  "_comment": "E3 live session without injected drift: one job per batch (4 sentinels, 2 product probes, 1 Bell circuit, 200 shots), a batch every 24 minutes for 8 hours (T=20), controller updated as each batch returns. About 21 jobs, roughly 21-25 credits. Run with scripts/run_live.py.",
-  "hardware": {
-    "quantum_computer": "garnet",
-    "url": "https://resonance.meetiqm.com",
-    "layout": null,
-    "start_qubit": null,
-    "avoid_qubits": [],
-    "calibration_set_id": null,
-    "pack": true,
-    "max_circuits_per_job": 100
+ "_comment": "E3 live session without injected drift: one job per batch (4 sentinels, 2 product probes, 1 Bell circuit, 200 shots), a batch every 20 minutes for 8 hours (T=24), controller updated as each batch returns. About 25 jobs, roughly 25-29 credits. Run with scripts/run_live.py.",
+ "hardware": {
+  "quantum_computer": "garnet",
+  "url": "https://resonance.meetiqm.com",
+  "layout": null,
+  "start_qubit": null,
+  "avoid_qubits": [],
+  "calibration_set_id": null,
+  "pack": true,
+  "max_circuits_per_job": 100
+ },
+ "design": {
+  "n": 6,
+  "T": 24,
+  "shots": 200,
+  "n_product": 2,
+  "mirror_depths": [],
+  "n_mirror": 0,
+  "ghz": false,
+  "twirl_masks": 0,
+  "twirl_cal_shots": 0,
+  "c0_blocks": 2,
+  "seed": 20261702,
+  "inject": {
+   "enabled": false
   },
-  "design": {
-    "n": 6,
-    "T": 20,
-    "shots": 200,
-    "n_product": 2,
-    "mirror_depths": [],
-    "n_mirror": 0,
-    "ghz": false,
-    "twirl_masks": 0,
-    "twirl_cal_shots": 0,
-    "c0_blocks": 2,
-    "seed": 20261702,
-    "inject": {
-      "enabled": false
-    },
-    "bell": true
-  },
-  "policy": {
-    "lambdas": [
-      1.0,
-      0.9,
-      0.7,
-      0.4
-    ],
-    "share": 0.05,
-    "alpha": 0.002,
-    "warmup": 2,
-    "window": 3,
-    "period": 4,
-    "fixed_lambda": 0.8,
-    "model": "local"
-  },
-  "live": {
-    "interval_min": 24
-  }
+  "bell": true
+ },
+ "policy": {
+  "lambdas": [
+   1.0,
+   0.9,
+   0.7,
+   0.4
+  ],
+  "share": 0.05,
+  "alpha": 0.002,
+  "warmup": 2,
+  "window": 3,
+  "period": 4,
+  "fixed_lambda": 0.8,
+  "model": "local"
+ },
+ "live": {
+  "interval_min": 20
+ }
 }

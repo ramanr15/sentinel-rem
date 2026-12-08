@@ -1,20 +1,30 @@
 # Hardware track (to run before submission)
 
-All rounds at most 30 credits, each on its own day. Before each session:
-`python scripts/verify_freeze.py` prints OK; balance checked. Primary analysis:
-`docs/PLAN_CERTIFIED.md`. Commands: `docs/RUN_E1_E2_E3.md`.
+At most 30 credits per round. Before each session: `python scripts/verify_freeze.py`
+prints OK, and the balance is checked. Plan: `docs/PLAN_CERTIFIED.md`. Commands:
+`docs/RUN_E1_E2_E3.md`.
 
-| Round | Sessions | Device | Credits | Answers | Status |
+## Essential
+
+| Round | Sessions | Device | Credits | Stop if balance below | Status |
 |---|---|---|---|---|---|
-| A | E3 live1 (8 h, 20 batches, both controllers online) | Garnet | ~25 | natural drift, live loop, latency | to do |
-| B | e1_s09 to e1_s12 | Garnet, new day | ~22 | prospective certified replication, day 2 | to do |
-| C | em_s01 to em_s03 | Emerald | ~23 | prospective certified replication, second device | to do |
-| D | em_s04, em_s05 | Emerald | ~15 | completes Emerald (p down to 1/32 alone) | to do |
-| E | E3 live2 | Garnet, another day | ~25 | natural drift, second day | to do |
-| F | e5_s01 to e5_s03 | Garnet | ~28 | one-qubit change at 400 shots | optional |
-| G | e6_s01 to e6_s03 | Garnet | ~17 | controlled correlated readout change | optional |
+| 1 | e1_s09, s10, s11, s12, s15 | Garnet, day 2 | ~25 | 6 | to do |
+| 2 | e1_s13, s14 (TREX), s16 | Garnet, day 2 (same day if possible) | ~18 | 7 | to do |
+| 3 | em_s01, s02, s03, s04 | Emerald | ~30 | 9 | to do |
+| 4 | em_s05, s06, s07, s08 | Emerald | ~30 | 9 | to do |
+| 5 | E3 live1: 8 h, a batch every 20 min | Garnet | ~25-29 | stop the run (Ctrl+C) below 2 | to do |
+| 6 | E3 live2, a different day | Garnet | ~25-29 | same | to do |
 
-Essential: A to D (about 85 credits). Then E. F and G if credits allow.
-After the rounds: run `scripts/analyze_certified.py` on B to D, `scripts/analyze_live.py`
-on A and E, `scripts/analyze_run.py` on F and G; update the paper sections marked in
+Essential total: about 160 credits in six rounds. Sessions not reached in a round move to
+the next one; the plan analyses whatever sessions were run.
+
+## Afterwards (exploratory, if credits allow)
+
+| Round | Sessions | Credits |
+|---|---|---|
+| 7 | e5_s01 to s03 (one-qubit change, 400 shots) | ~28 |
+| 8 | e6_s01 to s03 (correlated pair change) | ~17 |
+
+After the rounds: `scripts/analyze_certified.py` on rounds 1-4, `scripts/analyze_live.py`
+on 5-6, `scripts/analyze_run.py` on 7-8; then the paper changes in
 `docs/PAPER_UPDATES_AFTER_HARDWARE.md`.

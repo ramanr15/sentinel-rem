@@ -46,6 +46,17 @@ controller and mitigation time, provider calibration identifiers, and both detec
 alarms. Natural drift has no known change time, so E3 is descriptive: alarms are compared
 with changes of the calibration identifier and of the provider's readout metrics.
 
+## Amendment, 8 December 2026 (before any session of this plan was submitted)
+
+The replication is enlarged now that the credit budget allows it. Sessions: `e1_s09` to
+`e1_s16` on IQM Garnet (s13 and s14 with the budget-matched TREX arm) and `em_s01` to
+`em_s08` on IQM Emerald, sixteen in all. P1 (confirmatory) is the one-sided exact
+sign-flip test over all sixteen sessions (smallest p = 1/65536). Garnet day 2 alone and
+Emerald alone (eight each, smallest p = 1/256 each) are reported as secondary tests,
+Holm-corrected together with the plug-in controller's P1. TREX: static minus certified
+and TREX minus certified in s13 and s14, descriptive, pooled with E1 s03 and s04. The live
+runs use one batch every 20 minutes for 8 hours (T = 24). The frozen code is unchanged.
+
 ## Stopping and deviations
 
 Sessions that fail to return are rerun with the same seed. Fewer than nine sessions are
