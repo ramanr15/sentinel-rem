@@ -1,0 +1,1366 @@
+[
+ {
+  "t": -1,
+  "job_id": "01a2593e-222f-748c-9f5d-6cba86a432a8",
+  "shots": 2800,
+  "labels": [
+   "t00|sent:0",
+   "t00|sent:1",
+   "t00|sent:2",
+   "t00|sent:3"
+  ],
+  "submitted": 1796793604.3720603,
+  "circuits": {
+   "t00|sent:0": {
+    "depth": 1,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t00|sent:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t00|sent:2": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t00|sent:3": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   }
+  },
+  "chunk": 0,
+  "packed": true,
+  "tau_hidden": null
+ },
+ {
+  "t": -1,
+  "job_id": "01a2593e-27f0-72d2-88c8-bbb6e84d0e40",
+  "shots": 200,
+  "labels": [
+   "t01|sent:0",
+   "t01|sent:1",
+   "t01|sent:2",
+   "t01|sent:3",
+   "t01|prod:0",
+   "t01|prod:1",
+   "t01|mirror:2:0",
+   "t01|mirror:4:0",
+   "t01|ghz",
+   "t01|bell",
+   "t02|sent:0",
+   "t02|sent:1",
+   "t02|sent:2",
+   "t02|sent:3",
+   "t02|prod:0",
+   "t02|prod:1",
+   "t02|mirror:2:0",
+   "t02|mirror:4:0",
+   "t02|ghz",
+   "t02|bell",
+   "t03|sent:0",
+   "t03|sent:1",
+   "t03|sent:2",
+   "t03|sent:3",
+   "t03|prod:0",
+   "t03|prod:1",
+   "t03|mirror:2:0",
+   "t03|mirror:4:0",
+   "t03|ghz",
+   "t03|bell",
+   "t04|sent:0",
+   "t04|sent:1",
+   "t04|sent:2",
+   "t04|sent:3",
+   "t04|prod:0",
+   "t04|prod:1",
+   "t04|mirror:2:0",
+   "t04|mirror:4:0",
+   "t04|ghz",
+   "t04|bell",
+   "t05|sent:0",
+   "t05|sent:1",
+   "t05|sent:2",
+   "t05|sent:3",
+   "t05|prod:0",
+   "t05|prod:1",
+   "t05|mirror:2:0",
+   "t05|mirror:4:0",
+   "t05|ghz",
+   "t05|bell",
+   "t06|sent:0",
+   "t06|sent:1",
+   "t06|sent:2",
+   "t06|sent:3",
+   "t06|prod:0",
+   "t06|prod:1",
+   "t06|mirror:2:0",
+   "t06|mirror:4:0",
+   "t06|ghz",
+   "t06|bell",
+   "t07|sent:0",
+   "t07|sent:1",
+   "t07|sent:2",
+   "t07|sent:3",
+   "t07|prod:0",
+   "t07|prod:1",
+   "t07|mirror:2:0",
+   "t07|mirror:4:0",
+   "t07|ghz",
+   "t07|bell",
+   "t08|sent:0",
+   "t08|sent:1",
+   "t08|sent:2",
+   "t08|sent:3",
+   "t08|prod:0",
+   "t08|prod:1",
+   "t08|mirror:2:0",
+   "t08|mirror:4:0",
+   "t08|ghz",
+   "t08|bell",
+   "t09|sent:0",
+   "t09|sent:1",
+   "t09|sent:2",
+   "t09|sent:3",
+   "t09|prod:0",
+   "t09|prod:1",
+   "t09|mirror:2:0",
+   "t09|mirror:4:0",
+   "t09|ghz",
+   "t09|bell",
+   "t10|sent:0",
+   "t10|sent:1",
+   "t10|sent:2",
+   "t10|sent:3",
+   "t10|prod:0",
+   "t10|prod:1",
+   "t10|mirror:2:0",
+   "t10|mirror:4:0",
+   "t10|ghz",
+   "t10|bell"
+  ],
+  "submitted": 1796793605.8797095,
+  "circuits": {
+   "t01|sent:0": {
+    "depth": 1,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t01|sent:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t01|sent:2": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t01|sent:3": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t01|prod:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t01|prod:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t01|mirror:2:0": {
+    "depth": 9,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t01|mirror:4:0": {
+    "depth": 17,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t01|ghz": {
+    "depth": 8,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 1
+    }
+   },
+   "t01|bell": {
+    "depth": 4,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 1
+    }
+   },
+   "t02|sent:0": {
+    "depth": 1,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t02|sent:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t02|sent:2": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t02|sent:3": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t02|prod:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t02|prod:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t02|mirror:2:0": {
+    "depth": 9,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t02|mirror:4:0": {
+    "depth": 17,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t02|ghz": {
+    "depth": 8,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 1
+    }
+   },
+   "t02|bell": {
+    "depth": 4,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 1
+    }
+   },
+   "t03|sent:0": {
+    "depth": 1,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t03|sent:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t03|sent:2": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t03|sent:3": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t03|prod:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t03|prod:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t03|mirror:2:0": {
+    "depth": 9,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t03|mirror:4:0": {
+    "depth": 17,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t03|ghz": {
+    "depth": 8,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 1
+    }
+   },
+   "t03|bell": {
+    "depth": 4,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 1
+    }
+   },
+   "t04|sent:0": {
+    "depth": 1,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t04|sent:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t04|sent:2": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t04|sent:3": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t04|prod:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t04|prod:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t04|mirror:2:0": {
+    "depth": 9,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t04|mirror:4:0": {
+    "depth": 17,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t04|ghz": {
+    "depth": 8,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 1
+    }
+   },
+   "t04|bell": {
+    "depth": 4,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 1
+    }
+   },
+   "t05|sent:0": {
+    "depth": 1,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t05|sent:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t05|sent:2": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t05|sent:3": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t05|prod:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t05|prod:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t05|mirror:2:0": {
+    "depth": 9,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t05|mirror:4:0": {
+    "depth": 17,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t05|ghz": {
+    "depth": 8,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 1
+    }
+   },
+   "t05|bell": {
+    "depth": 4,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 1
+    }
+   },
+   "t06|sent:0": {
+    "depth": 1,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t06|sent:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t06|sent:2": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t06|sent:3": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t06|prod:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t06|prod:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t06|mirror:2:0": {
+    "depth": 9,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t06|mirror:4:0": {
+    "depth": 17,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t06|ghz": {
+    "depth": 8,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 1
+    }
+   },
+   "t06|bell": {
+    "depth": 4,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 1
+    }
+   },
+   "t07|sent:0": {
+    "depth": 1,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t07|sent:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t07|sent:2": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t07|sent:3": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "measure": 6,
+     "r": 3,
+     "barrier": 1
+    }
+   },
+   "t07|prod:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t07|prod:1": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "measure": 6,
+     "barrier": 1
+    }
+   },
+   "t07|mirror:2:0": {
+    "depth": 9,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t07|mirror:4:0": {
+    "depth": 17,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t07|ghz": {
+    "depth": 8,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 1
+    }
+   },
+   "t07|bell": {
+    "depth": 4,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 1
+    }
+   },
+   "t08|sent:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t08|sent:1": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t08|sent:2": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "r": 3,
+     "barrier": 2
+    }
+   },
+   "t08|sent:3": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "r": 3,
+     "barrier": 2
+    }
+   },
+   "t08|prod:0": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t08|prod:1": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t08|mirror:2:0": {
+    "depth": 10,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 3
+    }
+   },
+   "t08|mirror:4:0": {
+    "depth": 18,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 3
+    }
+   },
+   "t08|ghz": {
+    "depth": 9,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "delay": 6,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 2
+    }
+   },
+   "t08|bell": {
+    "depth": 5,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "delay": 6,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 2
+    }
+   },
+   "t09|sent:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t09|sent:1": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t09|sent:2": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "r": 3,
+     "barrier": 2
+    }
+   },
+   "t09|sent:3": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "r": 3,
+     "barrier": 2
+    }
+   },
+   "t09|prod:0": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t09|prod:1": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t09|mirror:2:0": {
+    "depth": 10,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 3
+    }
+   },
+   "t09|mirror:4:0": {
+    "depth": 18,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 3
+    }
+   },
+   "t09|ghz": {
+    "depth": 9,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "delay": 6,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 2
+    }
+   },
+   "t09|bell": {
+    "depth": 5,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "delay": 6,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 2
+    }
+   },
+   "t10|sent:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t10|sent:1": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t10|sent:2": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "r": 3,
+     "barrier": 2
+    }
+   },
+   "t10|sent:3": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "r": 3,
+     "barrier": 2
+    }
+   },
+   "t10|prod:0": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t10|prod:1": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t10|mirror:2:0": {
+    "depth": 10,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 3
+    }
+   },
+   "t10|mirror:4:0": {
+    "depth": 18,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 3
+    }
+   },
+   "t10|ghz": {
+    "depth": 9,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "delay": 6,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 2
+    }
+   },
+   "t10|bell": {
+    "depth": 5,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "delay": 6,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 2
+    }
+   }
+  },
+  "chunk": 1,
+  "packed": true,
+  "tau_hidden": null
+ },
+ {
+  "t": -1,
+  "job_id": "01a2593e-2a65-76fe-8f90-dbbec6b26cb9",
+  "shots": 200,
+  "labels": [
+   "t11|sent:0",
+   "t11|sent:1",
+   "t11|sent:2",
+   "t11|sent:3",
+   "t11|prod:0",
+   "t11|prod:1",
+   "t11|mirror:2:0",
+   "t11|mirror:4:0",
+   "t11|ghz",
+   "t11|bell",
+   "t12|sent:0",
+   "t12|sent:1",
+   "t12|sent:2",
+   "t12|sent:3",
+   "t12|prod:0",
+   "t12|prod:1",
+   "t12|mirror:2:0",
+   "t12|mirror:4:0",
+   "t12|ghz",
+   "t12|bell"
+  ],
+  "submitted": 1796793606.527049,
+  "circuits": {
+   "t11|sent:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t11|sent:1": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t11|sent:2": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "r": 3,
+     "barrier": 2
+    }
+   },
+   "t11|sent:3": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "r": 3,
+     "barrier": 2
+    }
+   },
+   "t11|prod:0": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t11|prod:1": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t11|mirror:2:0": {
+    "depth": 10,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 3
+    }
+   },
+   "t11|mirror:4:0": {
+    "depth": 18,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 3
+    }
+   },
+   "t11|ghz": {
+    "depth": 9,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "delay": 6,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 2
+    }
+   },
+   "t11|bell": {
+    "depth": 5,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "delay": 6,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 2
+    }
+   },
+   "t12|sent:0": {
+    "depth": 2,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t12|sent:1": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t12|sent:2": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "r": 3,
+     "barrier": 2
+    }
+   },
+   "t12|sent:3": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "delay": 6,
+     "measure": 6,
+     "r": 3,
+     "barrier": 2
+    }
+   },
+   "t12|prod:0": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t12|prod:1": {
+    "depth": 3,
+    "twoq": 0,
+    "ops": {
+     "r": 6,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 2
+    }
+   },
+   "t12|mirror:2:0": {
+    "depth": 10,
+    "twoq": 12,
+    "ops": {
+     "r": 24,
+     "cz": 12,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 3
+    }
+   },
+   "t12|mirror:4:0": {
+    "depth": 18,
+    "twoq": 20,
+    "ops": {
+     "r": 40,
+     "cz": 20,
+     "delay": 6,
+     "measure": 6,
+     "barrier": 3
+    }
+   },
+   "t12|ghz": {
+    "depth": 9,
+    "twoq": 5,
+    "ops": {
+     "r": 11,
+     "delay": 6,
+     "measure": 6,
+     "cz": 5,
+     "barrier": 2
+    }
+   },
+   "t12|bell": {
+    "depth": 5,
+    "twoq": 3,
+    "ops": {
+     "r": 9,
+     "delay": 6,
+     "measure": 6,
+     "cz": 3,
+     "barrier": 2
+    }
+   }
+  },
+  "chunk": 2,
+  "packed": true,
+  "tau_hidden": null
+ }
+]
