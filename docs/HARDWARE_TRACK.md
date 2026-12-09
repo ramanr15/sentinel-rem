@@ -23,11 +23,12 @@ the next one; the plan analyses whatever sessions were run.
 | Round | Sessions | Credits |
 |---|---|---|
 | 7 | coupling check: Proposition 5 patterns with and without a hidden controlled correlated change (`scripts/run_coupling_check.py`, 19 200 shots, 3 jobs) | ~4, done 8 Dec |
-| 7b | correlated mitigation: three hidden couplings, coupling-resolved calibration, product probes and Bell pairs; local vs fixed-pair vs selected-pair vs oracle (`scripts/run_correlated_mitigation.py`, 35 100 shots, 4 jobs) | ~6-7 |
-| 8 | e7_s01 to s03 (deeper workloads: GHZ and mirror circuits of depth 2 and 4, delay perturbation) | ~6-7 each, ~20 |
+| 7b | correlated mitigation: three hidden couplings, coupling-resolved calibration, product probes and Bell pairs; local vs fixed-pair vs selected-pair vs oracle (`scripts/run_correlated_mitigation.py`, 35 100 shots, 4 jobs) | ~6-7 per block, done 8 Dec (blocks E and D) |
+| 8 | e7_s01 to s03 (deeper workloads: GHZ and mirror circuits of depth 2 and 4, delay perturbation; block E fixed; plan `docs/PLAN_E7.md`, commands `docs/RUN_E7.md`) | ~6-7 each, ~20 |
 | 9 | e6_s01 to s03 (correlated pair change, both error directions) | ~17 |
 | 10 | e5_s01 to s03 (one-qubit change, 400 shots) | ~28 |
 
 After the rounds: `scripts/analyze_certified.py` on rounds 1-4, `scripts/analyze_live.py`
-on 5-6, `scripts/run_coupling_check.py --mode analyze` on 7, `scripts/analyze_run.py` on 8-10; then the paper changes in
+on 5-6, `scripts/run_coupling_check.py --mode analyze` on 7, `scripts/analyze_e7.py` on 8,
+`scripts/analyze_run.py` on 9-10; then the paper changes in
 `docs/PAPER_UPDATES_AFTER_HARDWARE.md`.

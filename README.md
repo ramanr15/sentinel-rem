@@ -31,10 +31,13 @@ are in each run's `jobs.json` (live run: `records.jsonl`) and in `runs/JOBS.md`.
 | `garnet_live1` | 8 Dec 2026 | live run, 24 batches every 20 minutes, no perturbation, one job per batch | analysed |
 | `garnet_e1_s09` … `garnet_e1_s16` | 8 Dec 2026 | prospective replication with the certified configuration as primary (Garnet, second day; s13 and s14 with a budget-matched TREX arm) | collected, **not analysed** until the Emerald sessions are in |
 | `emerald_em_s01` … `em_s08` | – | same, on IQM Emerald | not yet run |
+| `garnet_coupling1` | 8 Dec 2026 | coupling check: Proposition 5 patterns with and without a hidden controlled correlated change | analysed |
+| `garnet_corrmit1`, `garnet_corrmit2` | 8 Dec 2026 | correlated mitigation under hidden controlled couplings, blocks E and D | analysed |
+| `garnet_e7_s01` … `e7_s03` | – | E7, exploratory: GHZ and mirror circuits of depth 2 and 4 with a delay from a hidden batch (`docs/PLAN_E7.md`) | not yet run |
 
 The plans were committed before the sessions they cover: `docs/PREREGISTRATION.md`,
-`docs/PLAN_E1_E2_E3.md` (E1, E2, live runs) and `docs/PLAN_CERTIFIED.md` (prospective
-certified replication, with its deviations). The analysis code of the prospective
+`docs/PLAN_E1_E2_E3.md` (E1, E2, live runs), `docs/PLAN_CERTIFIED.md` (prospective
+certified replication, with its deviations) and `docs/PLAN_E7.md` (deeper workloads). The analysis code of the prospective
 replication is frozen: `docs/FREEZE.json` holds SHA-256 hashes of the frozen files, checked by
 `python scripts/verify_freeze.py`; the tag `freeze-certified-v1` marks the frozen state.
 Calibration-set identifiers recovered from IQM by job ID are in `calibration_ids.json`
@@ -78,6 +81,9 @@ python scripts/memory_holdout.py --out results/memory_holdout
 python scripts/detection_envelope.py --out results/detection_envelope
 python scripts/restart_bias_study.py --reps 500 --with-block --out results/restart_bias_block
 python scripts/fig_inflation.py
+
+# E7 deeper workloads (run once, after the three sessions are in)
+python scripts/analyze_e7.py --runs runs/garnet_e7_s01 runs/garnet_e7_s02 runs/garnet_e7_s03 --configs configs/e7_s01.json configs/e7_s02.json configs/e7_s03.json
 
 # prospective certified replication (run once, after all sessions are in)
 python scripts/analyze_certified.py --runs runs/garnet_e1_s09 ... runs/emerald_em_s08 --config configs/e1_s09.json --out results/certified_prospective

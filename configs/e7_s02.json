@@ -1,9 +1,16 @@
 {
- "_comment": "E7 deeper-workload session 2: product probes, Bell pairs, GHZ state and mirror circuits of depth 2 and 4 (multiple CZ layers, known ideal values), 2 us delay from a hidden batch; shows where readout mitigation stops mattering because gate error dominates. Not part of the frozen plan (exploratory).",
+ "_comment": "E7 deeper-workload session 2: product probes, Bell pairs, GHZ state and mirror circuits of depth 2 and 4 (multiple CZ layers, known ideal values), 2 us delay from a hidden batch; shows where readout mitigation stops mattering because gate error dominates. Not part of the frozen plan (exploratory). Block E (QB6, QB11, QB16, QB7, QB12, QB17), fixed in docs/PLAN_E7.md.",
  "hardware": {
   "quantum_computer": "garnet",
   "url": "https://resonance.meetiqm.com",
-  "layout": null,
+  "layout": [
+   5,
+   10,
+   15,
+   6,
+   11,
+   16
+  ],
   "start_qubit": null,
   "avoid_qubits": [],
   "calibration_set_id": null,
