@@ -24,7 +24,7 @@ the next one; the plan analyses whatever sessions were run.
 |---|---|---|
 | 7 | coupling check: Proposition 5 patterns with and without a hidden controlled correlated change (`scripts/run_coupling_check.py`, 19 200 shots, 3 jobs) | ~4, done 8 Dec |
 | 7b | correlated mitigation: three hidden couplings, coupling-resolved calibration, product probes and Bell pairs; local vs fixed-pair vs selected-pair vs oracle (`scripts/run_correlated_mitigation.py`, 35 100 shots, 4 jobs) | ~6-7 per block, done 8 Dec (blocks E and D) |
-| 8 | e7_s01 to s03 (deeper workloads: GHZ and mirror circuits of depth 2 and 4, delay perturbation; block E fixed; plan `docs/PLAN_E7.md`, commands `docs/RUN_E7.md`) | ~6-7 each, ~20 |
+| 8 | e7_s01 to s03 (deeper workloads: GHZ and mirror circuits of depth 2 and 4, delay perturbation; block E fixed; plan `docs/PLAN_E7.md`, commands `docs/RUN_E7.md`) | ~6-7 each, ~20, done 9 Dec |
 | 9 | e6_s01 to s03 (correlated pair change, both error directions) | ~17 |
 | 10 | e5_s01 to s03 (one-qubit change, 400 shots) | ~28 |
 

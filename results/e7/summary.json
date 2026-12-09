@@ -1,0 +1,141 @@
+{
+ "sessions": [
+  "garnet_e7_s01",
+  "garnet_e7_s02",
+  "garnet_e7_s03"
+ ],
+ "change_batches": {
+  "garnet_e7_s01": 5,
+  "garnet_e7_s02": 6,
+  "garnet_e7_s03": 8
+ },
+ "Q1_mirror_depth": {
+  "pooled": {
+   "readout_share": {
+    "mirror2": 0.4903,
+    "mirror4": 0.4482
+   },
+   "residual": {
+    "mirror2": 0.1164,
+    "mirror4": 0.2048
+   },
+   "readout_correction": {
+    "mirror2": 0.112,
+    "mirror4": 0.1664
+   }
+  },
+  "each_session": {
+   "garnet_e7_s01": {
+    "share_falls_d2_to_d4": true,
+    "residual_grows_d2_to_d4": true,
+    "correction_d2": 0.154,
+    "correction_d4": 0.2224
+   },
+   "garnet_e7_s02": {
+    "share_falls_d2_to_d4": false,
+    "residual_grows_d2_to_d4": true,
+    "correction_d2": 0.0859,
+    "correction_d4": 0.1706
+   },
+   "garnet_e7_s03": {
+    "share_falls_d2_to_d4": true,
+    "residual_grows_d2_to_d4": true,
+    "correction_d2": 0.0959,
+    "correction_d4": 0.1062
+   }
+  },
+  "holds_in_all_sessions": false
+ },
+ "Q2_coverage_sentinel": {
+  "product": {
+   "pooled": 0.934,
+   "below_0.90": false
+  },
+  "bell": {
+   "pooled": 0.936,
+   "below_0.90": false
+  },
+  "ghz": {
+   "pooled": 0.831,
+   "below_0.90": true
+  },
+  "mirror2": {
+   "pooled": 0.333,
+   "below_0.90": true
+  },
+  "mirror4": {
+   "pooled": 0.177,
+   "below_0.90": true
+  }
+ },
+ "Q3_post_change_gain_sentinel_vs_static": {
+  "product": {
+   "pooled": 0.0585,
+   "relative_to_residual": 0.805,
+   "sessions_positive": 3,
+   "sessions": 3
+  },
+  "bell": {
+   "pooled": 0.0566,
+   "relative_to_residual": 0.784,
+   "sessions_positive": 3,
+   "sessions": 3
+  },
+  "ghz": {
+   "pooled": 0.1178,
+   "relative_to_residual": 1.345,
+   "sessions_positive": 3,
+   "sessions": 3
+  },
+  "mirror2": {
+   "pooled": 0.0675,
+   "relative_to_residual": 0.584,
+   "sessions_positive": 3,
+   "sessions": 3
+  },
+  "mirror4": {
+   "pooled": 0.1553,
+   "relative_to_residual": 0.747,
+   "sessions_positive": 3,
+   "sessions": 3
+  }
+ },
+ "descriptive_all_workloads": {
+  "product": {
+   "twoq": 0.0,
+   "unmitigated": 0.1048,
+   "sentinel": 0.0678,
+   "readout_correction": 0.037,
+   "readout_share": 0.3528
+  },
+  "bell": {
+   "twoq": 3.0,
+   "unmitigated": 0.1149,
+   "sentinel": 0.0678,
+   "readout_correction": 0.0471,
+   "readout_share": 0.4101
+  },
+  "ghz": {
+   "twoq": 5.0,
+   "unmitigated": 0.1933,
+   "sentinel": 0.0775,
+   "readout_correction": 0.1158,
+   "readout_share": 0.5992
+  },
+  "mirror2": {
+   "twoq": 12.0,
+   "unmitigated": 0.2283,
+   "sentinel": 0.1164,
+   "readout_correction": 0.112,
+   "readout_share": 0.4903
+  },
+  "mirror4": {
+   "twoq": 20.0,
+   "unmitigated": 0.3713,
+   "sentinel": 0.2048,
+   "readout_correction": 0.1664,
+   "readout_share": 0.4482
+  }
+ },
+ "note": "Three sessions: descriptive. Smallest possible two-sided sign-flip p over sessions is 1/4."
+}

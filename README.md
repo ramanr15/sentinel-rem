@@ -33,7 +33,7 @@ are in each run's `jobs.json` (live run: `records.jsonl`) and in `runs/JOBS.md`.
 | `emerald_em_s01` … `em_s08` | – | same, on IQM Emerald | not yet run |
 | `garnet_coupling1` | 8 Dec 2026 | coupling check: Proposition 5 patterns with and without a hidden controlled correlated change | analysed |
 | `garnet_corrmit1`, `garnet_corrmit2` | 8 Dec 2026 | correlated mitigation under hidden controlled couplings, blocks E and D | analysed |
-| `garnet_e7_s01` … `e7_s03` | – | E7, exploratory: GHZ and mirror circuits of depth 2 and 4 with a delay from a hidden batch (`docs/PLAN_E7.md`) | not yet run |
+| `garnet_e7_s01` … `e7_s03` | 9 Dec 2026 | E7, exploratory: GHZ and mirror circuits of depth 2 and 4 with a delay from a hidden batch, block E (`docs/PLAN_E7.md`) | analysed (`results/e7`) |
 
 The plans were committed before the sessions they cover: `docs/PREREGISTRATION.md`,
 `docs/PLAN_E1_E2_E3.md` (E1, E2, live runs), `docs/PLAN_CERTIFIED.md` (prospective
