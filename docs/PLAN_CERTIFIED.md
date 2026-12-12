@@ -105,3 +105,12 @@ analysed as run, and reported as such. Any deviation is appended below with its 
    sharing at most one qubit with each earlier block. The overlap is reported with the
    per-block results.
 
+5. 12 December 2026, Emerald round 3: em_s04's calibration job (01a268d7-c030-77af-837d-69ba70bf6d36)
+   ran, but its main job (01a268d7-c728-7062-b7df-dafd2a185d13) failed with "Not enough credits".
+   Re-submitting only the main job later would separate it from its calibration block by hours,
+   which the session design does not allow. The partial run is kept, unanalysed, in
+   `runs/aborted/emerald_em_s04_credits/` and is not part of any result. em_s04 is re-run whole,
+   with the same config and block, on a later day, into `runs/emerald_em_s04/`; a new hidden
+   change batch is drawn at that submission. If its block is no longer a candidate then, it is
+   re-chosen by Deviation 4 and the change is recorded here.
+
