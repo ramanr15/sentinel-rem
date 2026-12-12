@@ -184,5 +184,55 @@
    "candidates_left": 2,
    "max_overlap": 1
   }
+ },
+ "round4": {
+  "em_s05": {
+   "layout": [
+    40,
+    46,
+    50,
+    41,
+    47,
+    51
+   ],
+   "still_candidate": true,
+   "readout_err_mean": 0.008573603679546607
+  },
+  "em_s06": {
+   "layout": [
+    11,
+    19,
+    27,
+    12,
+    20,
+    28
+   ],
+   "still_candidate": true,
+   "readout_err_mean": 0.010737775120021442
+  },
+  "em_s07": {
+   "layout": [
+    8,
+    9,
+    10,
+    16,
+    17,
+    18
+   ],
+   "still_candidate": true,
+   "readout_err_mean": 0.011050095917817082
+  },
+  "em_s08": {
+   "layout": [
+    23,
+    31,
+    39,
+    24,
+    32,
+    40
+   ],
+   "still_candidate": true,
+   "readout_err_mean": 0.012192712872141001
+  }
  }
 }
