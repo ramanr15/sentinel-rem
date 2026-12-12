@@ -1,0 +1,134 @@
+{
+ "P1 product sentinel_certified": {
+  "wins": 16,
+  "n": 16,
+  "p": 1.52587890625e-05,
+  "by_device": {
+   "emerald": {
+    "wins": 8,
+    "n": 8
+   },
+   "garnet": {
+    "wins": 8,
+    "n": 8
+   }
+  }
+ },
+ "P1 bell sentinel_certified": {
+  "wins": 16,
+  "n": 16,
+  "p": 1.52587890625e-05,
+  "by_device": {
+   "emerald": {
+    "wins": 8,
+    "n": 8
+   },
+   "garnet": {
+    "wins": 8,
+    "n": 8
+   }
+  }
+ },
+ "P2 sentinel_certified": {
+  "sessions_with_early_alarm": 0,
+  "n": 16,
+  "ci95": [
+   0.0,
+   0.2059072142078227
+  ]
+ },
+ "P3 sentinel_certified": {
+  "mean_delay": 0.25,
+  "missed": 0
+ },
+ "P1 product sentinel": {
+  "wins": 16,
+  "n": 16,
+  "p": 1.52587890625e-05,
+  "by_device": {
+   "emerald": {
+    "wins": 8,
+    "n": 8
+   },
+   "garnet": {
+    "wins": 8,
+    "n": 8
+   }
+  }
+ },
+ "P1 bell sentinel": {
+  "wins": 16,
+  "n": 16,
+  "p": 1.52587890625e-05,
+  "by_device": {
+   "emerald": {
+    "wins": 8,
+    "n": 8
+   },
+   "garnet": {
+    "wins": 8,
+    "n": 8
+   }
+  }
+ },
+ "P2 sentinel": {
+  "sessions_with_early_alarm": 0,
+  "n": 16,
+  "ci95": [
+   0.0,
+   0.2059072142078227
+  ]
+ },
+ "P3 sentinel": {
+  "mean_delay": 0.0,
+  "missed": 0
+ },
+ "P4 bell sentinel": {
+  "coverage": 0.9305650102110279,
+  "ci95": [
+   0.9135466303607896,
+   0.9462219196732471
+  ],
+  "intervals": 1469
+ },
+ "P4 bell sentinel_certified": {
+  "coverage": 0.9346494213750851,
+  "ci95": [
+   0.9183117767188563,
+   0.9482641252552757
+  ],
+  "intervals": 1469
+ },
+ "P4 bell static": {
+  "coverage": 0.6460176991150443,
+  "ci95": [
+   0.6255956432947584,
+   0.6664397549353301
+  ],
+  "intervals": 1469
+ },
+ "P4 product sentinel": {
+  "coverage": 0.9264805990469708,
+  "ci95": [
+   0.9152484683458135,
+   0.9373723621511232
+  ],
+  "intervals": 2938
+ },
+ "P4 product sentinel_certified": {
+  "coverage": 0.9210347174948945,
+  "ci95": [
+   0.910142954390742,
+   0.9315946221919673
+  ],
+  "intervals": 2938
+ },
+ "P4 product static": {
+  "coverage": 0.7443839346494214,
+  "ci95": [
+   0.724642614023145,
+   0.7648059904697073
+  ],
+  "intervals": 2938
+ }
+}

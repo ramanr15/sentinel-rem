@@ -29,8 +29,8 @@ are in each run's `jobs.json` (live run: `records.jsonl`) and in `runs/JOBS.md`.
 | `garnet_e1_s01` … `garnet_e1_s08` | 6 Dec 2026 | E1, pre-registered replication: 2 or 4 µs delay from a hidden batch, blocks C and D | analysed (confirmatory) |
 | `garnet_e2_s01` … `garnet_e2_s03` | 6 Dec 2026 | E2, exploratory: synthetic 10% bit flip on one hidden qubit | analysed |
 | `garnet_live1` | 8 Dec 2026 | live run, 24 batches every 20 minutes, no perturbation, one job per batch | analysed |
-| `garnet_e1_s09` … `garnet_e1_s16` | 8 Dec 2026 | prospective replication with the certified configuration as primary (Garnet, second day; s13 and s14 with a budget-matched TREX arm) | collected, **not analysed** until the Emerald sessions are in |
-| `emerald_em_s01` … `em_s08` | – | same, on IQM Emerald | not yet run |
+| `garnet_e1_s09` … `garnet_e1_s16` | 8 Dec 2026 | prospective replication with the certified configuration as primary (Garnet, second day; s13 and s14 with a budget-matched TREX arm) | analysed with the frozen script (`results/certified_prospective`) |
+| `emerald_em_s01` … `em_s08` | 12 Dec 2026 | same, on IQM Emerald, four blocks (s04 rerun whole after a credit stop, Deviation 5; partial run in `runs/aborted/`) | analysed (`results/certified_prospective`) |
 | `garnet_coupling1` | 8 Dec 2026 | coupling check: Proposition 5 patterns with and without a hidden controlled correlated change | analysed |
 | `garnet_corrmit1`, `garnet_corrmit2` | 8 Dec 2026 | correlated mitigation under hidden controlled couplings, blocks E and D | analysed |
 | `garnet_e7_s01` … `e7_s03` | 9 Dec 2026 | E7, exploratory: GHZ and mirror circuits of depth 2 and 4 with a delay from a hidden batch, block E (`docs/PLAN_E7.md`) | analysed (`results/e7`) |
@@ -87,6 +87,7 @@ python scripts/analyze_e7.py --runs runs/garnet_e7_s01 runs/garnet_e7_s02 runs/g
 
 # prospective certified replication (run once, after all sessions are in)
 python scripts/analyze_certified.py --runs runs/garnet_e1_s09 ... runs/emerald_em_s08 --config configs/e1_s09.json --out results/certified_prospective
+python scripts/certified_secondary.py   # per-device tests (Holm), effect sizes, per-block results
 ```
 
 Running new hardware sessions needs an IQM Resonance account; see `docs/HARDWARE_GUIDE.md`.

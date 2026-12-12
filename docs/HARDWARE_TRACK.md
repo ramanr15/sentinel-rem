@@ -10,8 +10,8 @@ prints OK, and the balance is checked. Plan: `docs/PLAN_CERTIFIED.md`. Commands:
 |---|---|---|---|---|---|
 | 1 | e1_s09, s10, s11, s12, s15 | Garnet, day 2 | ~25 | 6 | done 8 Dec |
 | 2 | e1_s13, s14 (TREX), s16 | Garnet, day 2 (same day if possible) | ~18 | 7 | done 8 Dec |
-| 3 | em_s01, s02, s03, s04 (four blocks sharing no qubit; `docs/RUN_EMERALD.md`) | Emerald | ~30 | 9 | to do |
-| 4 | em_s05, s06, s07, s08 (same four blocks) | Emerald | ~30 | 9 | to do |
+| 3 | em_s01, s02, s03, s04 (`docs/RUN_EMERALD.md`; s04 rerun, Deviation 5) | Emerald | ~40 | 12 Dec | done |
+| 4 | em_s05, s06, s07, s08 (same four blocks) | Emerald | ~40 | 12 Dec | done |
 | 5 | E3 live1: 8 h, a batch every 20 min | Garnet | ~25-29 | stop the run (Ctrl+C) below 2 | done 8 Dec |
 | 6 | E3 live2, a different day | Garnet | ~25-29 | same | to do |
 

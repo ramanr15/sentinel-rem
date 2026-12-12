@@ -1,0 +1,154 @@
+{
+ "P1_confirmatory_all16": {
+  "wins": 16,
+  "n": 16,
+  "p": 1.52587890625e-05,
+  "mean_diff": 0.026,
+  "ci95": [
+   0.0182,
+   0.0339
+  ],
+  "mean_rel_reduction": 0.255,
+  "rel_range": [
+   0.018,
+   0.451
+  ]
+ },
+ "P1_emerald": {
+  "wins": 8,
+  "n": 8,
+  "p_raw": 0.00390625,
+  "mean_diff": 0.017,
+  "ci95": [
+   0.0074,
+   0.0265
+  ],
+  "mean_rel_reduction": 0.201,
+  "rel_range": [
+   0.018,
+   0.339
+  ]
+ },
+ "P1_garnet": {
+  "wins": 8,
+  "n": 8,
+  "p_raw": 0.00390625,
+  "mean_diff": 0.0351,
+  "ci95": [
+   0.0249,
+   0.0453
+  ],
+  "mean_rel_reduction": 0.31,
+  "rel_range": [
+   0.235,
+   0.451
+  ]
+ },
+ "secondary_family_holm": {
+  "emerald_certified": {
+   "p_raw": 0.00390625,
+   "p_holm": 0.0078125
+  },
+  "garnet_certified": {
+   "p_raw": 0.00390625,
+   "p_holm": 0.0078125
+  },
+  "plugin_all16": {
+   "p_raw": 1.52587890625e-05,
+   "p_holm": 4.57763671875e-05
+  }
+ },
+ "plugin_vs_certified": {
+  "certified_minus_plugin_mean": 0.00026,
+  "max_abs": 0.0047
+ },
+ "emerald_by_block": {
+  "A": {
+   "sessions": [
+    "emerald_em_s01",
+    "emerald_em_s05"
+   ],
+   "static": [
+    0.0679,
+    0.0975
+   ],
+   "certified": [
+    0.0666,
+    0.0671
+   ],
+   "wins": 2
+  },
+  "B": {
+   "sessions": [
+    "emerald_em_s02",
+    "emerald_em_s06"
+   ],
+   "static": [
+    0.0762,
+    0.0761
+   ],
+   "certified": [
+    0.0573,
+    0.0576
+   ],
+   "wins": 2
+  },
+  "C": {
+   "sessions": [
+    "emerald_em_s03",
+    "emerald_em_s07"
+   ],
+   "static": [
+    0.0754,
+    0.093
+   ],
+   "certified": [
+    0.0604,
+    0.0615
+   ],
+   "wins": 2
+  },
+  "D": {
+   "sessions": [
+    "emerald_em_s04",
+    "emerald_em_s08"
+   ],
+   "static": [
+    0.0592,
+    0.0824
+   ],
+   "certified": [
+    0.0582,
+    0.0636
+   ],
+   "wins": 2
+  }
+ },
+ "bell_all16": {
+  "wins": 16,
+  "n": 16,
+  "p": 1.52587890625e-05,
+  "mean_diff": 0.0342,
+  "ci95": [
+   0.0272,
+   0.0411
+  ],
+  "mean_rel_reduction": 0.334,
+  "rel_range": [
+   0.209,
+   0.474
+  ]
+ },
+ "coverage_product_certified_by_device": {
+  "emerald": {
+   "mean": 0.932,
+   "min": 0.918,
+   "max": 0.945
+  },
+  "garnet": {
+   "mean": 0.907,
+   "min": 0.877,
+   "max": 0.938
+  }
+ }
+}
