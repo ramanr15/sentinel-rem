@@ -1,0 +1,188 @@
+{
+ "round3": {
+  "em_s01": {
+   "layout": [
+    40,
+    46,
+    50,
+    41,
+    47,
+    51
+   ],
+   "names": [
+    "QB42",
+    "QB48",
+    "QB52",
+    "QB43",
+    "QB49",
+    "QB53"
+   ],
+   "rank_metrics": {
+    "score": 0.012145922247934007,
+    "layout": [
+     40,
+     46,
+     50,
+     41,
+     47,
+     51
+    ],
+    "names": [
+     "QB42",
+     "QB48",
+     "QB52",
+     "QB43",
+     "QB49",
+     "QB53"
+    ],
+    "readout_err_mean": 0.008573603679546607,
+    "readout_err_max": 0.016049382716049387,
+    "prx_err_mean": 0.0003302242147612359,
+    "cz_err_mean": 0.003242094353626165,
+    "cz_err_max": 0.007831980284094597,
+    "cz_missing": 0.0,
+    "t1_min_us": 37.094525582162404
+   },
+   "max_overlap": 0,
+   "kept_from_earlier_run": true
+  },
+  "em_s02": {
+   "layout": [
+    11,
+    19,
+    27,
+    12,
+    20,
+    28
+   ],
+   "names": [
+    "QB13",
+    "QB21",
+    "QB29",
+    "QB14",
+    "QB22",
+    "QB30"
+   ],
+   "rank_metrics": {
+    "score": 0.014155103838641622,
+    "layout": [
+     11,
+     19,
+     27,
+     12,
+     20,
+     28
+    ],
+    "names": [
+     "QB13",
+     "QB21",
+     "QB29",
+     "QB14",
+     "QB22",
+     "QB30"
+    ],
+    "readout_err_mean": 0.010737775120021442,
+    "readout_err_max": 0.027210196237102968,
+    "prx_err_mean": 0.00046212495659133285,
+    "cz_err_mean": 0.0029552037620288463,
+    "cz_err_max": 0.0034062933933518558,
+    "cz_missing": 0.0,
+    "t1_min_us": 28.21713855331698
+   },
+   "max_overlap": 0,
+   "kept_from_earlier_run": true
+  },
+  "em_s03": {
+   "layout": [
+    8,
+    9,
+    10,
+    16,
+    17,
+    18
+   ],
+   "names": [
+    "QB10",
+    "QB11",
+    "QB12",
+    "QB18",
+    "QB19",
+    "QB20"
+   ],
+   "rank_metrics": {
+    "score": 0.014313457523403211,
+    "layout": [
+     8,
+     9,
+     10,
+     16,
+     17,
+     18
+    ],
+    "names": [
+     "QB10",
+     "QB11",
+     "QB12",
+     "QB18",
+     "QB19",
+     "QB20"
+    ],
+    "readout_err_mean": 0.011050095917817082,
+    "readout_err_max": 0.01654749744637385,
+    "prx_err_mean": 0.0002723893801028036,
+    "cz_err_mean": 0.002990972225483327,
+    "cz_err_max": 0.004424251402856516,
+    "cz_missing": 0.0,
+    "t1_min_us": 43.34287475598661
+   },
+   "max_overlap": 0,
+   "kept_from_earlier_run": true
+  },
+  "em_s04": {
+   "layout": [
+    23,
+    31,
+    39,
+    24,
+    32,
+    40
+   ],
+   "names": [
+    "QB25",
+    "QB33",
+    "QB41",
+    "QB26",
+    "QB34",
+    "QB42"
+   ],
+   "rank_metrics": {
+    "score": 0.01791976543789754,
+    "layout": [
+     23,
+     31,
+     39,
+     24,
+     32,
+     40
+    ],
+    "names": [
+     "QB25",
+     "QB33",
+     "QB41",
+     "QB26",
+     "QB34",
+     "QB42"
+    ],
+    "readout_err_mean": 0.012192712872141001,
+    "readout_err_max": 0.025288562434417683,
+    "prx_err_mean": 0.000305624342148018,
+    "cz_err_mean": 0.005421428223608519,
+    "cz_err_max": 0.02163045259855234,
+    "cz_missing": 0.0,
+    "t1_min_us": 43.060242456756356
+   },
+   "candidates_left": 2,
+   "max_overlap": 1
+  }
+ }
+}

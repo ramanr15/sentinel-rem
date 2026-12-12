@@ -85,3 +85,23 @@ analysed as run, and reported as such. Any deviation is appended below with its 
    These are provider-side: IQM job IDs are UUIDv7, whose first 48 bits are the submission
    time in ms. Day-1 IDs decode to 6 December 2026, 11:05-11:38 IST; round 2 (s13, s14, s16)
    to 8 December. Round 2 also reports calibration set 71340e4b-fd00-41bd-aa9d-0ce56ebaa3ea.
+
+4. 12 December 2026, before any Emerald session was submitted: the plan named no layout
+   rule for Emerald. The eight sessions use four 2x3 blocks that share no qubit, chosen
+   with `scripts/pick_emerald_layouts.py` (not frozen; it calls `pick_layout.py`) on the day
+   of round 3: em_s01 gets the best-ranked block of the day (the score of `pick_layout.py`),
+   em_s02 the best block sharing no qubit with it, em_s03 the best sharing none with either,
+   and em_s04 likewise. em_s05 to em_s08 repeat these blocks in the same order. The aim is
+   that Emerald contributes four independent qubit sets with two sessions each, so results
+   can also be reported per block. `--allow-missing-cz` is used as in Deviation 1 if no block
+   qualifies without it. If a round-3 block is no longer a candidate on the day of round 4,
+   that session's block is chosen by the same rule against the other three, and the change
+   is recorded here. Per-block results are descriptive; the endpoints are unchanged.
+   Amended 12 December 2026, after the round-3 layout search on Emerald and before any
+   Emerald session was submitted: that search found only three blocks sharing no qubit
+   (em_s01 `[40, 46, 50, 41, 47, 51]`, em_s02 `[11, 19, 27, 12, 20, 28]`, em_s03
+   `[8, 9, 10, 16, 17, 18]`); every other block overlapped one of them or failed the T1 rule.
+   A session with no block sharing no qubit with the earlier ones gets the best-ranked block
+   sharing at most one qubit with each earlier block. The overlap is reported with the
+   per-block results.
+
