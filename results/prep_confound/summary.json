@@ -1,0 +1,43 @@
+{
+ "confound_at_reported_gate_error": {
+  "Emerald (prx_err_mean 0.0003)": {
+   "x_gate_error": 0.0003,
+   "apparent_e1_shift": 0.00029
+  },
+  "Garnet (prx_err_mean 0.001)": {
+   "x_gate_error": 0.001,
+   "apparent_e1_shift": 0.00096
+  }
+ },
+ "confound_note": "the induced changes studied shift e1 by about 0.04 to 0.08, 40 to 250 times the apparent shift from a reported X-gate error",
+ "xx_check_power_one_sided_alpha_0.01": {
+  "mimic 0.02 | stochastic | 200 shots | 1 batch(es)": 0.462,
+  "mimic 0.02 | stochastic | 200 shots | 3 batch(es)": 0.943,
+  "mimic 0.02 | stochastic | 400 shots | 1 batch(es)": 0.782,
+  "mimic 0.02 | stochastic | 400 shots | 3 batch(es)": 0.999,
+  "mimic 0.02 | coherent | 200 shots | 1 batch(es)": 0.919,
+  "mimic 0.02 | coherent | 200 shots | 3 batch(es)": 1.0,
+  "mimic 0.02 | coherent | 400 shots | 1 batch(es)": 0.999,
+  "mimic 0.02 | coherent | 400 shots | 3 batch(es)": 1.0,
+  "mimic 0.04 | stochastic | 200 shots | 1 batch(es)": 0.906,
+  "mimic 0.04 | stochastic | 200 shots | 3 batch(es)": 1.0,
+  "mimic 0.04 | stochastic | 400 shots | 1 batch(es)": 0.998,
+  "mimic 0.04 | stochastic | 400 shots | 3 batch(es)": 1.0,
+  "mimic 0.04 | coherent | 200 shots | 1 batch(es)": 1.0,
+  "mimic 0.04 | coherent | 200 shots | 3 batch(es)": 1.0,
+  "mimic 0.04 | coherent | 400 shots | 1 batch(es)": 1.0,
+  "mimic 0.04 | coherent | 400 shots | 3 batch(es)": 1.0,
+  "mimic 0.08 | stochastic | 200 shots | 1 batch(es)": 1.0,
+  "mimic 0.08 | stochastic | 200 shots | 3 batch(es)": 1.0,
+  "mimic 0.08 | stochastic | 400 shots | 1 batch(es)": 1.0,
+  "mimic 0.08 | stochastic | 400 shots | 3 batch(es)": 1.0,
+  "mimic 0.08 | coherent | 200 shots | 1 batch(es)": 1.0,
+  "mimic 0.08 | coherent | 200 shots | 3 batch(es)": 1.0,
+  "mimic 0.08 | coherent | 400 shots | 1 batch(es)": 1.0,
+  "mimic 0.08 | coherent | 400 shots | 3 batch(es)": 1.0
+ },
+ "xx_check_false_positive_rate": {
+  "readout drift, e0 +0.0, e1 any": 0.0067,
+  "readout drift, e0 +0.03, e1 any": 0.0085
+ }
+}

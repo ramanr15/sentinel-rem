@@ -72,3 +72,12 @@ whatever the outcome. About 9 to 10 credits per E5 session and 5 to 6 per E6 ses
 ## Deviations
 
 Any deviation is appended here after the sessions, with its reason.
+
+### Deviation, 12 December 2026 (before any E5 or E6 session)
+
+E5 and E6 were never run. They are replaced by E10 and E11 of `docs/PLAN_HW2.md`, which keep
+their change mechanisms but fix the layout to block E, the block every other programme-2
+Garnet session uses. E10 also lowers the flipped fraction from 0.10 to 0.05, a change size
+inside the range the detection-power study says should be detectable at 400 shots. The
+configs `e5_s01`–`e5_s03` and `e6_s01`–`e6_s03` stay in the repository unused.
+

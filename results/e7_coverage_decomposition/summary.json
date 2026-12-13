@@ -1,0 +1,42 @@
+{
+ "product": {
+  "n_estimates": 936,
+  "coverage_local_model": 0.921,
+  "coverage_pair_model": 0.912,
+  "coverage_of_shrunk_ideal_local_model": 0.925,
+  "mean_fitted_shrink_factor": 0.985,
+  "median_interval_width": 0.301
+ },
+ "bell": {
+  "n_estimates": 468,
+  "coverage_local_model": 0.934,
+  "coverage_pair_model": 0.921,
+  "coverage_of_shrunk_ideal_local_model": 0.936,
+  "mean_fitted_shrink_factor": 1.007,
+  "median_interval_width": 0.3034
+ },
+ "ghz": {
+  "n_estimates": 468,
+  "coverage_local_model": 0.829,
+  "coverage_pair_model": 0.782,
+  "coverage_of_shrunk_ideal_local_model": 0.859,
+  "mean_fitted_shrink_factor": 0.961,
+  "median_interval_width": 0.2969
+ },
+ "mirror2": {
+  "n_estimates": 468,
+  "coverage_local_model": 0.327,
+  "coverage_pair_model": 0.393,
+  "coverage_of_shrunk_ideal_local_model": 0.81,
+  "mean_fitted_shrink_factor": 0.888,
+  "median_interval_width": 0.2083
+ },
+ "mirror4": {
+  "n_estimates": 468,
+  "coverage_local_model": 0.171,
+  "coverage_pair_model": 0.209,
+  "coverage_of_shrunk_ideal_local_model": 0.765,
+  "mean_fitted_shrink_factor": 0.797,
+  "median_interval_width": 0.2487
+ }
+}

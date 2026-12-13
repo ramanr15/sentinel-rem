@@ -31,6 +31,7 @@ are in each run's `jobs.json` (live run: `records.jsonl`) and in `runs/JOBS.md`.
 | `garnet_live1` | 8 Dec 2026 | live run, 24 batches every 20 minutes, no perturbation, one job per batch | analysed |
 | `garnet_e1_s09` … `garnet_e1_s16` | 8 Dec 2026 | prospective replication with the certified configuration as primary (Garnet, second day; s13 and s14 with a budget-matched TREX arm) | analysed with the frozen script (`results/certified_prospective`) |
 | `emerald_em_s01` … `em_s08` | 12 Dec 2026 | same, on IQM Emerald, four blocks (s04 rerun whole after a credit stop, Deviation 5; partial run in `runs/aborted/`) | analysed (`results/certified_prospective`) |
+| `garnet_e8_*` to `garnet_e12_*`, `*_p2_*` | planned | programme 2 after review: preparation check (E8), QAOA (E9), second calibration period on both devices, localized, correlated and state-dependent changes (E10-E12) (`docs/PLAN_HW2.md`) | to do |
 | `garnet_coupling1` | 8 Dec 2026 | coupling check: Proposition 5 patterns with and without a hidden controlled correlated change | analysed |
 | `garnet_corrmit1`, `garnet_corrmit2` | 8 Dec 2026 | correlated mitigation under hidden controlled couplings, blocks E and D | analysed |
 | `garnet_e7_s01` … `e7_s03` | 9 Dec 2026 | E7, exploratory: GHZ and mirror circuits of depth 2 and 4 with a delay from a hidden batch, block E (`docs/PLAN_E7.md`) | analysed (`results/e7`) |

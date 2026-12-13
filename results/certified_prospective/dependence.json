@@ -1,0 +1,97 @@
+{
+ "units_block": {
+  "n_units": 5,
+  "unit_means": {
+   "Em-A": 0.0158,
+   "Em-B": 0.0187,
+   "Em-C": 0.0233,
+   "Em-D": 0.01,
+   "Ga-E": 0.0351
+  },
+  "all_favour": true,
+  "signflip_p": 0.03125,
+  "smallest_attainable_p": 0.03125
+ },
+ "units_device": {
+  "n_units": 2,
+  "unit_means": {
+   "emerald": 0.017,
+   "garnet": 0.0351
+  },
+  "all_favour": true,
+  "signflip_p": 0.25,
+  "smallest_attainable_p": 0.25
+ },
+ "leave_one_block_out": {
+  "Em-A": {
+   "n": 14,
+   "wins": 14,
+   "p": 6.103515625e-05,
+   "mean_diff": 0.0275
+  },
+  "Em-B": {
+   "n": 14,
+   "wins": 14,
+   "p": 6.103515625e-05,
+   "mean_diff": 0.0271
+  },
+  "Em-C": {
+   "n": 14,
+   "wins": 14,
+   "p": 6.103515625e-05,
+   "mean_diff": 0.0264
+  },
+  "Em-D": {
+   "n": 14,
+   "wins": 14,
+   "p": 6.103515625e-05,
+   "mean_diff": 0.0283
+  },
+  "Ga-E": {
+   "n": 8,
+   "wins": 8,
+   "p": 0.00390625,
+   "mean_diff": 0.017
+  }
+ },
+ "leave_one_device_out": {
+  "emerald": {
+   "n": 8,
+   "p": 0.00390625,
+   "mean_rel": 0.31
+  },
+  "garnet": {
+   "n": 8,
+   "p": 0.00390625,
+   "mean_rel": 0.201
+  }
+ },
+ "variance_share": {
+  "device": 0.402,
+  "block": 0.459,
+  "delay": 0.13
+ },
+ "icc_block": 0.294,
+ "random_effects_blocks": {
+  "mean_diff": 0.0222,
+  "ci95_t4": [
+   0.0089,
+   0.0355
+  ],
+  "tau2": 6.825028830430243e-05
+ },
+ "by_delay": {
+  "2": {
+   "mean": 0.225,
+   "min": 0.018,
+   "max": 0.297,
+   "count": 8
+  },
+  "4": {
+   "mean": 0.286,
+   "min": 0.018,
+   "max": 0.451,
+   "count": 8
+  }
+ }
+}

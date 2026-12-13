@@ -1,0 +1,55 @@
+{
+  "_comment": "E10 session 2 (docs/PLAN_HW2.md): localized change on one hidden qubit of block E: from a hidden batch, 5% of every circuit's shots get an X just before readout, which raises both P(1|0) and P(0|1) of that qubit by about 0.05. 400 shots per circuit. Run with the frozen scripts/run_hardware.py.",
+  "hardware": {
+    "quantum_computer": "garnet",
+    "url": "https://resonance.meetiqm.com",
+    "layout": [
+      5,
+      10,
+      15,
+      6,
+      11,
+      16
+    ],
+    "start_qubit": null,
+    "avoid_qubits": [],
+    "calibration_set_id": null,
+    "pack": true,
+    "max_circuits_per_job": 100
+  },
+  "design": {
+    "n": 6,
+    "T": 12,
+    "shots": 400,
+    "n_product": 2,
+    "mirror_depths": [],
+    "n_mirror": 0,
+    "ghz": false,
+    "twirl_masks": 0,
+    "twirl_cal_shots": 0,
+    "c0_blocks": 2,
+    "seed": 20262502,
+    "inject": {
+      "enabled": true,
+      "mode": "flip",
+      "fraction": 0.05,
+      "change_batch": null
+    },
+    "bell": true
+  },
+  "policy": {
+    "lambdas": [
+      1.0,
+      0.9,
+      0.7,
+      0.4
+    ],
+    "share": 0.05,
+    "alpha": 0.002,
+    "warmup": 2,
+    "window": 3,
+    "period": 4,
+    "fixed_lambda": 0.8,
+    "model": "local"
+  }
+}
