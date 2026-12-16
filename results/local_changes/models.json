@@ -1,0 +1,74 @@
+{
+ "e10": {
+  "bell": {
+   "unmitigated": 0.0874,
+   "static": 0.0609,
+   "sentinel_certified": 0.0387,
+   "sentinel_pair": 0.0378,
+   "oracle": NaN,
+   "width_sentinel_certified": 0.2314,
+   "cov_sentinel_certified": 1.0,
+   "width_sentinel_pair": 0.232,
+   "cov_sentinel_pair": 1.0
+  },
+  "product": {
+   "unmitigated": 0.0919,
+   "static": 0.076,
+   "sentinel_certified": 0.0552,
+   "sentinel_pair": 0.0581,
+   "oracle": NaN,
+   "width_sentinel_certified": 0.2283,
+   "cov_sentinel_certified": 0.8984,
+   "width_sentinel_pair": 0.2319,
+   "cov_sentinel_pair": 0.8857
+  }
+ },
+ "e11": {
+  "bell": {
+   "unmitigated": 0.114,
+   "static": 0.0952,
+   "sentinel_certified": 0.119,
+   "sentinel_pair": 0.0787,
+   "oracle": NaN,
+   "width_sentinel_certified": 0.3773,
+   "cov_sentinel_certified": 0.8655,
+   "width_sentinel_pair": 0.3797,
+   "cov_sentinel_pair": 0.9308
+  },
+  "product": {
+   "unmitigated": 0.1172,
+   "static": 0.0988,
+   "sentinel_certified": 0.1003,
+   "sentinel_pair": 0.0875,
+   "oracle": NaN,
+   "width_sentinel_certified": 0.3877,
+   "cov_sentinel_certified": 0.894,
+   "width_sentinel_pair": 0.3801,
+   "cov_sentinel_pair": 0.9364
+  }
+ },
+ "e12": {
+  "bell": {
+   "unmitigated": 0.09,
+   "static": 0.0733,
+   "sentinel_certified": 0.067,
+   "sentinel_pair": 0.0706,
+   "oracle": NaN,
+   "width_sentinel_certified": 0.3108,
+   "cov_sentinel_certified": 0.8857,
+   "width_sentinel_pair": 0.3137,
+   "cov_sentinel_pair": 0.9111
+  },
+  "product": {
+   "unmitigated": 0.0711,
+   "static": 0.0692,
+   "sentinel_certified": 0.0699,
+   "sentinel_pair": 0.0685,
+   "oracle": NaN,
+   "width_sentinel_certified": 0.3067,
+   "cov_sentinel_certified": 0.9222,
+   "width_sentinel_pair": 0.3084,
+   "cov_sentinel_pair": 0.8889
+  }
+ }
+}

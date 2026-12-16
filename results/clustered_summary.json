@@ -1,0 +1,50 @@
+{
+ "session (23)": {
+  "units": 23,
+  "favouring": 23,
+  "signflip_p": 0.0,
+  "mean_difference": 0.0313,
+  "t95": [
+   0.0213,
+   0.0412
+  ],
+  "mean_relative_reduction": 0.28,
+  "bell_favouring": 23
+ },
+ "qubit block": {
+  "units": 5,
+  "favouring": 5,
+  "signflip_p": 0.03125,
+  "mean_difference": 0.0286,
+  "t95": [
+   0.0125,
+   0.0448
+  ],
+  "mean_relative_reduction": 0.263,
+  "bell_favouring": 5
+ },
+ "provider calibration set": {
+  "units": 4,
+  "favouring": 4,
+  "signflip_p": 0.0625,
+  "mean_difference": 0.0295,
+  "t95": [
+   0.016,
+   0.0429
+  ],
+  "mean_relative_reduction": 0.279,
+  "bell_favouring": 4
+ },
+ "device": {
+  "units": 2,
+  "favouring": 2,
+  "signflip_p": 0.25,
+  "mean_difference": 0.0312,
+  "t95": [
+   -0.0044,
+   0.0667
+  ],
+  "mean_relative_reduction": 0.279,
+  "bell_favouring": 2
+ }
+}
