@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-13 09:58:48",
+  "device": "garnet",
+  "calibration_set": "07812df3-2b4e-485c-869d-c38f5e4afb33",
+  "same_as_earlier": false,
+  "blocks": {
+   "E (e8, e9, p2_g01-g04)": {
+    "layout": [
+     5,
+     10,
+     15,
+     6,
+     11,
+     16
+    ],
+    "candidate": true,
+    "readout_err_mean": 0.02047987583334082,
+    "usable": true
+   }
+  }
+ }
+]

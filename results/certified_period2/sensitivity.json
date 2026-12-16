@@ -1,0 +1,49 @@
+{
+ "max_calibration_block_assignment_rate": {
+  "garnet_p2_g01": 0.111,
+  "garnet_p2_g02": 0.103,
+  "garnet_p2_g03": 0.109,
+  "garnet_p2_g04": 0.102,
+  "emerald_p2_m01": 0.995,
+  "emerald_p2_m02": 0.019,
+  "emerald_p2_m03": 0.024,
+  "emerald_p2_m04": 0.045
+ },
+ "A3_rule": {
+  "label": "sessions violating A3 (any calibration rate > 0.5) left out",
+  "new_period_favouring": "7 of 7",
+  "new_period_signflip_p": 0.0078125,
+  "new_period_mean_difference": 0.0433,
+  "clusters": {
+   "emerald:b578d9a8": 0.017,
+   "emerald:c4624b70": 0.0341,
+   "garnet:07812df3": 0.0317,
+   "garnet:71340e4b": 0.0351
+  },
+  "clusters_favouring": "4 of 4",
+  "cluster_signflip_p": 0.0625,
+  "blocks_favouring_in_both_periods": 3,
+  "blocks_with_both_periods": 3,
+  "all_sessions_favouring": "23 of 23",
+  "all_sessions_signflip_p_if_independent": 0.0
+ },
+ "swap_corrected": {
+  "label": "p2_m01 with bits 2 and 5 swapped back",
+  "new_period_favouring": "8 of 8",
+  "new_period_signflip_p": 0.00390625,
+  "new_period_mean_difference": 0.0382,
+  "clusters": {
+   "emerald:16766f7d": 0.0027,
+   "emerald:b578d9a8": 0.017,
+   "emerald:c4624b70": 0.0341,
+   "garnet:07812df3": 0.0317,
+   "garnet:71340e4b": 0.0351
+  },
+  "clusters_favouring": "5 of 5",
+  "cluster_signflip_p": 0.03125,
+  "blocks_favouring_in_both_periods": 4,
+  "blocks_with_both_periods": 4,
+  "all_sessions_favouring": "24 of 24",
+  "all_sessions_signflip_p_if_independent": 0.0
+ }
+}

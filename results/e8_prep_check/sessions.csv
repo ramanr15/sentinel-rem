@@ -1,0 +1,5 @@
+run,kind,tau,check_fires,C1_fires_at_tau_or_next,C2_fires_after_change,pre_change_batches,pre_change_fires,D_pre_mean,D_post_mean,certified_alarms,C3_alarm_at_or_after_change,early_alarm,post_product_unmitigated,post_product_static,post_product_sentinel_certified
+garnet_e8_s01,readout,5,[],False,False,4,0,-0.002083333333333333,-0.0009375000000000002,[5],True,False,0.12218101416741393,0.11207036914784571,0.06636575323385865
+garnet_e8_s02,preparation,6,"[6, 7, 8, 9, 10, 11, 12]",True,True,5,0,-0.0003333333333333338,0.14583333333333331,[8],True,False,0.05984922502167151,0.0559474692280999,0.07810002782328532
+garnet_e8_s03,readout,6,[],False,False,5,0,-0.0011666666666666665,-0.004285714285714285,[4],False,True,0.09828745232950224,0.09059829526015896,0.07435553153356875
+garnet_e8_s04,preparation,8,"[8, 9, 10, 11, 12]",True,True,7,0,-0.0045238095238095246,0.14983333333333335,[8],True,False,0.058127244686210874,0.05794029014734982,0.07265997477628612

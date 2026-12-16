@@ -1,0 +1,41 @@
+{
+ "new_period_sessions_favouring_certified": "7 of 8",
+ "new_period_signflip_p": 0.50390625,
+ "all_sessions_favouring": "23 of 24",
+ "all_sessions_signflip_p_if_independent": 0.5010108947753906,
+ "excluded_new_sessions (earlier, mixed or missing calibration set)": [
+  "emerald_p2_m02"
+ ],
+ "calibration_set_clusters": {
+  "emerald:16766f7d": -5.203,
+  "emerald:b578d9a8": 0.017,
+  "emerald:c4624b70": 0.0341,
+  "garnet:07812df3": 0.0317,
+  "garnet:71340e4b": 0.0351
+ },
+ "clusters_favouring": "4 of 5",
+ "cluster_signflip_p": 0.53125,
+ "blocks_favouring_in_both_periods": 3,
+ "blocks": {
+  "emerald:[11, 12, 19, 20, 27, 28]": {
+   "1": 0.0187
+  },
+  "emerald:[23, 24, 31, 32, 39, 40]": {
+   "1": 0.01,
+   "2": 0.0395
+  },
+  "emerald:[40, 41, 46, 47, 50, 51]": {
+   "1": 0.0158,
+   "2": -5.203
+  },
+  "emerald:[8, 9, 10, 16, 17, 18]": {
+   "1": 0.0233,
+   "2": 0.0288
+  },
+  "garnet:[5, 6, 10, 11, 15, 16]": {
+   "1": 0.0351,
+   "2": 0.0317
+  }
+ },
+ "note": "clusters are (device, provider calibration set) from each run's calibration_ids.json; run scripts/fetch_calibration_ids.py on the new runs first"
+}

@@ -1,0 +1,18 @@
+{
+ "z_crit": 2.935199468866699,
+ "C1_preparation_sessions_detected": "2 of 2",
+ "C2_readout_sessions_with_a_fire_after_change": "0 of 2",
+ "false_fires_pre_change": "0 of 21 batches",
+ "C3_certified_alarm_after_change": "3 of 4",
+ "early_alarms": 1,
+ "D1_post_change_product_error": {
+  "preparation": {
+   "post_product_static": 0.0569,
+   "post_product_sentinel_certified": 0.0754
+  },
+  "readout": {
+   "post_product_static": 0.1013,
+   "post_product_sentinel_certified": 0.0704
+  }
+ }
+}

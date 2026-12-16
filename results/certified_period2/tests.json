@@ -1,0 +1,134 @@
+{
+ "P1 product sentinel_certified": {
+  "wins": 7,
+  "n": 8,
+  "p": 0.50390625,
+  "by_device": {
+   "emerald": {
+    "wins": 3,
+    "n": 4
+   },
+   "garnet": {
+    "wins": 4,
+    "n": 4
+   }
+  }
+ },
+ "P1 bell sentinel_certified": {
+  "wins": 7,
+  "n": 8,
+  "p": 0.50390625,
+  "by_device": {
+   "emerald": {
+    "wins": 3,
+    "n": 4
+   },
+   "garnet": {
+    "wins": 4,
+    "n": 4
+   }
+  }
+ },
+ "P2 sentinel_certified": {
+  "sessions_with_early_alarm": 0,
+  "n": 8,
+  "ci95": [
+   0.0,
+   0.3694166475528192
+  ]
+ },
+ "P3 sentinel_certified": {
+  "mean_delay": 0.25,
+  "missed": 0
+ },
+ "P1 product sentinel": {
+  "wins": 7,
+  "n": 8,
+  "p": 0.50390625,
+  "by_device": {
+   "emerald": {
+    "wins": 3,
+    "n": 4
+   },
+   "garnet": {
+    "wins": 4,
+    "n": 4
+   }
+  }
+ },
+ "P1 bell sentinel": {
+  "wins": 7,
+  "n": 8,
+  "p": 0.50390625,
+  "by_device": {
+   "emerald": {
+    "wins": 3,
+    "n": 4
+   },
+   "garnet": {
+    "wins": 4,
+    "n": 4
+   }
+  }
+ },
+ "P2 sentinel": {
+  "sessions_with_early_alarm": 0,
+  "n": 8,
+  "ci95": [
+   0.0,
+   0.3694166475528192
+  ]
+ },
+ "P3 sentinel": {
+  "mean_delay": 0.0,
+  "missed": 0
+ },
+ "P4 bell sentinel": {
+  "coverage": 0.9136904761904762,
+  "ci95": [
+   0.8845577211394303,
+   0.9400584795321637
+  ],
+  "intervals": 672
+ },
+ "P4 bell sentinel_certified": {
+  "coverage": 0.9136904761904762,
+  "ci95": [
+   0.8848484848484849,
+   0.9384395661756176
+  ],
+  "intervals": 672
+ },
+ "P4 bell static": {
+  "coverage": 0.6190476190476191,
+  "ci95": [
+   0.5865830558595477,
+   0.6510281054006036
+  ],
+  "intervals": 672
+ },
+ "P4 product sentinel": {
+  "coverage": 0.9300595238095238,
+  "ci95": [
+   0.9114202049780381,
+   0.9466165413533835
+  ],
+  "intervals": 1344
+ },
+ "P4 product sentinel_certified": {
+  "coverage": 0.9330357142857143,
+  "ci95": [
+   0.9160474090592148,
+   0.9493092708454951
+  ],
+  "intervals": 1344
+ },
+ "P4 product static": {
+  "coverage": 0.7239583333333334,
+  "ci95": [
+   0.6857557226175125,
+   0.7625405908253368
+  ],
+  "intervals": 1344
+ }
+}

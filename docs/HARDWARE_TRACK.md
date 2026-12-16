@@ -40,11 +40,11 @@ both OK lines and `python scripts/check_hw2_day.py --device <garnet|emerald>` is
 
 | Round | Sessions | Device | Credits | Status |
 |---|---|---|---|---|
-| H1 | e8_s01 to s04 (preparation check: two readout changes, two preparation changes) | Garnet, block E | ~24 | to do |
-| H2 | e9_s01, s02 (QAOA); p2_g01, g02 (second calibration period) | Garnet, block E | ~22 | to do |
-| H3 | p2_g03, g04; p2_m01 | Garnet E; Emerald A | ~20 | to do |
-| H4 | p2_m02, p2_m03 | Emerald B, C | ~20 | to do |
-| H5 | p2_m04 | Emerald D | ~10 | to do |
-| H6 | e10_s01, e10_s02 (localized two-sided change, 400 shots) | Garnet, block E | ~20 | to do |
-| H7 | e10_s03; e11_s01, e11_s02 (correlated pair change) | Garnet, block E | ~22 | to do |
-| H8 | e11_s03; e12_s01 to s03 (state-dependent change) | Garnet, block E | ~24 | to do |
+| H1 | e8_s01 to s04 (preparation check: two readout changes, two preparation changes) | Garnet, block E | ~24 | done 13 Dec |
+| H2 | e9_s01, s02 (QAOA); p2_g01, g02 (second calibration period) | Garnet, block E | ~22 | done 13 Dec |
+| H3 | p2_g03, g04; p2_m01 | Garnet E; Emerald A | ~20 | done 13 and 16 Dec (p2_m01: device readout fault, docs/DEVIATIONS_HW2.md) |
+| H4 | p2_m02, p2_m03 | Emerald B, C | ~20 | done 13 Dec (p2_m02 under the earlier calibration set) |
+| H5 | p2_m04 | Emerald D | ~10 | done 13 Dec |
+| H6 | e10_s01, e10_s02 (localized two-sided change, 400 shots) | Garnet, block E | ~20 | done 12-13 Dec |
+| H7 | e10_s03; e11_s01, e11_s02 (correlated pair change) | Garnet, block E | ~22 | done 13 Dec |
+| H8 | e11_s03; e12_s01 to s03 (state-dependent change) | Garnet, block E | ~24 | done 13 Dec |
