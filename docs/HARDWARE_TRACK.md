@@ -48,3 +48,16 @@ both OK lines and `python scripts/check_hw2_day.py --device <garnet|emerald>` is
 | H6 | e10_s01, e10_s02 (localized two-sided change, 400 shots) | Garnet, block E | ~20 | done 12-13 Dec |
 | H7 | e10_s03; e11_s01, e11_s02 (correlated pair change) | Garnet, block E | ~22 | done 13 Dec |
 | H8 | e11_s03; e12_s01 to s03 (state-dependent change) | Garnet, block E | ~24 | done 13 Dec |
+
+## Programme 3: `docs/PLAN_HW3.md`, commands in `docs/RUN_HW3.md`
+
+At most 30 credits per round. Push the plan before the first session.
+
+| Round | Sessions | Device | Credits | Status |
+|---|---|---|---|---|
+| H9 | e14_g01 to g04 (QAOA) | Garnet, block E | ~24 | to do |
+| H10 | e14_m01, m02 (QAOA) | Emerald, blocks C and D | ~22 | to do |
+| H11 | check_mcm test job; e15_s01 to s03 (mid-circuit measurement) | Garnet, block E | ~19 | to do |
+| H12 | e13_live_a (natural drift, 4 h) | Garnet, block E | ~21 | to do |
+| H13 | e13_live_b (natural drift, 4 h, another day) | Garnet, block E | ~21 | to do |
+

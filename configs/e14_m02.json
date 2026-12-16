@@ -1,0 +1,60 @@
+{
+  "programme": "hw2",
+  "_comment": "E14 QAOA, Emerald session 2: the E9 design on Emerald block D (layout of em_s04), 2 us delay from a hidden batch. Run with scripts/run_hw2.py.",
+  "hardware": {
+    "quantum_computer": "emerald",
+    "url": "https://resonance.meetiqm.com",
+    "layout": [
+      23,
+      31,
+      39,
+      24,
+      32,
+      40
+    ],
+    "start_qubit": null,
+    "avoid_qubits": [],
+    "calibration_set_id": null,
+    "pack": true,
+    "max_circuits_per_job": 100
+  },
+  "design": {
+    "n": 6,
+    "T": 12,
+    "shots": 200,
+    "n_product": 2,
+    "mirror_depths": [],
+    "n_mirror": 0,
+    "ghz": false,
+    "twirl_masks": 0,
+    "twirl_cal_shots": 0,
+    "c0_blocks": 2,
+    "seed": 20262812,
+    "inject": {
+      "enabled": true,
+      "mode": "delay",
+      "delay_us": 2.0,
+      "change_batch": null
+    },
+    "bell": true,
+    "qaoa": {
+      "enabled": true,
+      "copies": 2
+    }
+  },
+  "policy": {
+    "lambdas": [
+      1.0,
+      0.9,
+      0.7,
+      0.4
+    ],
+    "share": 0.05,
+    "alpha": 0.002,
+    "warmup": 2,
+    "window": 3,
+    "period": 4,
+    "fixed_lambda": 0.8,
+    "model": "local"
+  }
+}
