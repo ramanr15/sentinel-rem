@@ -19,5 +19,47 @@
     "usable": true
    }
   }
+ },
+ {
+  "time": "2026-12-16 20:44:18",
+  "device": "garnet",
+  "calibration_set": "8cdf6551-9132-40eb-986b-f570d8b971c1",
+  "same_as_earlier": false,
+  "blocks": {
+   "E (e8, e9, p2_g01-g04)": {
+    "layout": [
+     5,
+     10,
+     15,
+     6,
+     11,
+     16
+    ],
+    "candidate": true,
+    "readout_err_mean": 0.025041622041668838,
+    "usable": true
+   }
+  }
+ },
+ {
+  "time": "2026-12-19 19:52:37",
+  "device": "garnet",
+  "calibration_set": "35704f93-b399-4773-b839-d32bbd5a422c",
+  "same_as_earlier": false,
+  "blocks": {
+   "E (e8, e9, p2_g01-g04)": {
+    "layout": [
+     5,
+     10,
+     15,
+     6,
+     11,
+     16
+    ],
+    "candidate": true,
+    "readout_err_mean": 0.023732957613082306,
+    "usable": true
+   }
+  }
  }
 ]
