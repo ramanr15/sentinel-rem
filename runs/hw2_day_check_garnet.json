@@ -61,5 +61,26 @@
     "usable": true
    }
   }
+ },
+ {
+  "time": "2026-12-22 20:40:39",
+  "device": "garnet",
+  "calibration_set": "a28552f3-28f5-4bd3-8a72-575c7ad883b6",
+  "same_as_earlier": false,
+  "blocks": {
+   "E (e8, e9, p2_g01-g04)": {
+    "layout": [
+     5,
+     10,
+     15,
+     6,
+     11,
+     16
+    ],
+    "candidate": true,
+    "readout_err_mean": 0.032562478119280515,
+    "usable": true
+   }
+  }
  }
 ]
