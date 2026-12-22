@@ -60,6 +60,16 @@
   "verified": false
  },
  {
+  "run": "garnet_e10_s01r",
+  "calibration_set": [
+   "a28552f3"
+  ],
+  "block": "E",
+  "passing_check_under_this_set": true,
+  "new_set_rule_ok": true,
+  "verified": true
+ },
+ {
   "run": "garnet_e10_s02",
   "calibration_set": [
    "a013d180"
@@ -68,6 +78,16 @@
   "passing_check_under_this_set": false,
   "new_set_rule_ok": true,
   "verified": false
+ },
+ {
+  "run": "garnet_e10_s02r",
+  "calibration_set": [
+   "a28552f3"
+  ],
+  "block": "E",
+  "passing_check_under_this_set": true,
+  "new_set_rule_ok": true,
+  "verified": true
  },
  {
   "run": "garnet_e10_s03",
