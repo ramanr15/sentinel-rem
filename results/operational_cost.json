@@ -1,0 +1,188 @@
+{
+ "sessions": [
+  {
+   "run": "garnet_e1_s09",
+   "device": "garnet",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 186.7,
+   "batches": 13
+  },
+  {
+   "run": "garnet_e1_s10",
+   "device": "garnet",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 1231.4,
+   "batches": 13
+  },
+  {
+   "run": "garnet_e1_s11",
+   "device": "garnet",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 1243.4,
+   "batches": 13
+  },
+  {
+   "run": "garnet_e1_s12",
+   "device": "garnet",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 1260.3,
+   "batches": 13
+  },
+  {
+   "run": "garnet_e1_s13",
+   "device": "garnet",
+   "jobs": 3,
+   "circuits": 188,
+   "calibration_shots": 20800,
+   "target_shots": 23200,
+   "wall_clock_s": 149.9,
+   "batches": 13
+  },
+  {
+   "run": "garnet_e1_s14",
+   "device": "garnet",
+   "jobs": 3,
+   "circuits": 188,
+   "calibration_shots": 20800,
+   "target_shots": 23200,
+   "wall_clock_s": 104.4,
+   "batches": 13
+  },
+  {
+   "run": "garnet_e1_s15",
+   "device": "garnet",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 1817.7,
+   "batches": 13
+  },
+  {
+   "run": "garnet_e1_s16",
+   "device": "garnet",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 149.9,
+   "batches": 13
+  },
+  {
+   "run": "emerald_em_s01",
+   "device": "emerald",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 243.5,
+   "batches": 13
+  },
+  {
+   "run": "emerald_em_s02",
+   "device": "emerald",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 257.6,
+   "batches": 13
+  },
+  {
+   "run": "emerald_em_s03",
+   "device": "emerald",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 266.6,
+   "batches": 13
+  },
+  {
+   "run": "emerald_em_s04",
+   "device": "emerald",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 55.9,
+   "batches": 13
+  },
+  {
+   "run": "emerald_em_s05",
+   "device": "emerald",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 77.0,
+   "batches": 13
+  },
+  {
+   "run": "emerald_em_s06",
+   "device": "emerald",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 70.4,
+   "batches": 13
+  },
+  {
+   "run": "emerald_em_s07",
+   "device": "emerald",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 61.6,
+   "batches": 13
+  },
+  {
+   "run": "emerald_em_s08",
+   "device": "emerald",
+   "jobs": 2,
+   "circuits": 88,
+   "calibration_shots": 20800,
+   "target_shots": 7200,
+   "wall_clock_s": 22.3,
+   "batches": 13
+  }
+ ],
+ "garnet": {
+  "jobs": 2,
+  "circuits": 88,
+  "calibration_shots": 20800,
+  "target_shots": 7200,
+  "batches": 13,
+  "wall_clock_s": [
+   709.1,
+   104.4,
+   1817.7
+  ]
+ },
+ "emerald": {
+  "jobs": 2,
+  "circuits": 88,
+  "calibration_shots": 20800,
+  "target_shots": 7200,
+  "batches": 13,
+  "wall_clock_s": [
+   73.7,
+   22.3,
+   266.6
+  ]
+ }
+}
