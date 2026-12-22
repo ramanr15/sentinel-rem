@@ -1,0 +1,94 @@
+{
+ "M1_detected_within_6": "3 of 3",
+ "M2_certified_beats_static_touching": "2 of 3",
+ "M3_no_early_alarm": "3 of 3",
+ "pattern_mean_change": {
+  "dP10_spectator": 0.0593,
+  "dP01_spectator": 0.0514,
+  "dP10_neighbours": 0.0026,
+  "dP01_neighbours": 0.0645,
+  "dP10_others": 0.0019,
+  "dP01_others": 0.0384
+ },
+ "sessions": [
+  {
+   "run": "garnet_e15_s01",
+   "tau": 5,
+   "spectator": 2,
+   "neighbours": [
+    1,
+    5
+   ],
+   "certified_alarms": [
+    7
+   ],
+   "delay": 2,
+   "early": false,
+   "touch_static": 0.0614,
+   "touch_sentinel_certified": 0.0474,
+   "touch_unmitigated": 0.0669,
+   "rest_static": 0.0725,
+   "rest_sentinel_certified": 0.0574,
+   "rest_unmitigated": 0.0811,
+   "dP10_spectator": -0.0062,
+   "dP01_spectator": 0.0462,
+   "dP10_neighbours": 0.0009,
+   "dP01_neighbours": 0.052,
+   "dP10_others": -0.0023,
+   "dP01_others": 0.0406
+  },
+  {
+   "run": "garnet_e15_s02",
+   "tau": 6,
+   "spectator": 5,
+   "neighbours": [
+    2,
+    4
+   ],
+   "certified_alarms": [
+    7
+   ],
+   "delay": 1,
+   "early": false,
+   "touch_static": 0.0705,
+   "touch_sentinel_certified": 0.0683,
+   "touch_unmitigated": 0.0725,
+   "rest_static": 0.0727,
+   "rest_sentinel_certified": 0.0679,
+   "rest_unmitigated": 0.0763,
+   "dP10_spectator": 0.002,
+   "dP01_spectator": 0.07,
+   "dP10_neighbours": 0.0015,
+   "dP01_neighbours": 0.0305,
+   "dP10_others": 0.0021,
+   "dP01_others": 0.0353
+  },
+  {
+   "run": "garnet_e15_s03",
+   "tau": 6,
+   "spectator": 4,
+   "neighbours": [
+    1,
+    3,
+    5
+   ],
+   "certified_alarms": [
+    6
+   ],
+   "delay": 0,
+   "early": false,
+   "touch_static": 0.113,
+   "touch_sentinel_certified": 0.1244,
+   "touch_unmitigated": 0.1052,
+   "rest_static": 0.0937,
+   "rest_sentinel_certified": 0.0636,
+   "rest_unmitigated": 0.0985,
+   "dP10_spectator": 0.1821,
+   "dP01_spectator": 0.0381,
+   "dP10_neighbours": 0.0054,
+   "dP01_neighbours": 0.1111,
+   "dP10_others": 0.0059,
+   "dP01_others": 0.0393
+  }
+ ]
+}

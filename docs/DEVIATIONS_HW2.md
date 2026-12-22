@@ -59,3 +59,13 @@ Two post hoc readings are reported beside it (`scripts/period2_sensitivity.py`,
   0.3, so block A was in poor condition under that calibration in other respects as well.
 
 Neither reading was pre-specified.
+
+## 5. Submission audit and reruns (22 December 2026)
+
+An audit of the logged day checks (`scripts/audit_submission_checks.py`) found that e10_s01,
+e10_s02 and p2_m01–p2_m04 had no passing day check under the calibration set they ran on. For
+p2_m02 the set was also the earlier period's. These six sessions are rerun with identical
+designs and seeds under `docs/PLAN_RERUNS.md`, through a guard that checks the block and the
+calibration set at submission. The audit was done after their results were known. The rule
+depends only on the logs and calibration sets, and every session that passed it stands as it
+is.

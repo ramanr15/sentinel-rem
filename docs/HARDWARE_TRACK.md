@@ -61,3 +61,15 @@ At most 30 credits per round. Push the plan before the first session.
 | H12 | e13_live_a (natural drift, 4 h) | Garnet, block E | ~21 | to do |
 | H13 | e13_live_b (natural drift, 4 h, another day) | Garnet, block E | ~21 | to do |
 
+## Reruns: `docs/PLAN_RERUNS.md`, commands in `docs/RUN_RERUNS.md`
+
+Six sessions without a verified submission check are rerun with identical designs and seeds,
+and every submission goes through `scripts/run_guarded.py`.
+
+| Round | Sessions | Device | Credits | Status |
+|---|---|---|---|---|
+| R1 | e10_s01r, e10_s02r | Garnet, block E | ~20 | to do |
+| R2 | p2_m02r (B), p2_m03r (C) | Emerald | ~20 | to do |
+| R3 | p2_m01r (A), p2_m04r (D) | Emerald | ~20 | to do |
+| R4 | e14_m02 (D) | Emerald | ~11 | to do |
+
