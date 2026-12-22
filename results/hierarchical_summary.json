@@ -1,0 +1,314 @@
+{
+ "all 23 sessions": {
+  "block_level": {
+   "sessions": 23,
+   "blocks": 5,
+   "favouring": 5,
+   "signflip_p": 0.03125,
+   "mean_difference": 0.0286,
+   "t95": [
+    0.0125,
+    0.0448
+   ],
+   "mean_relative_reduction": 0.263
+  },
+  "mixed_block": {
+   "group": "blk",
+   "units": 5,
+   "mean_effect": 0.0312,
+   "se": 0.0113,
+   "ci95_t_units_minus_1": [
+    -0.0002,
+    0.0626
+   ],
+   "between_unit_sd": 0.0014,
+   "within_unit_sd": 0.023
+  },
+  "mixed_calset": {
+   "group": "calset",
+   "units": 4,
+   "mean_effect": 0.0313,
+   "se": 0.0047,
+   "ci95_t_units_minus_1": [
+    0.0163,
+    0.0462
+   ],
+   "between_unit_sd": 0.0003,
+   "within_unit_sd": 0.023
+  },
+  "leave_one_out": {
+   "without device emerald": {
+    "sessions": 12,
+    "blocks": 1,
+    "favouring": 1,
+    "signflip_p": 0.5,
+    "mean_difference": 0.034,
+    "t95": [
+     NaN,
+     NaN
+    ]
+   },
+   "without device garnet": {
+    "sessions": 11,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0273,
+    "t95": [
+     0.004,
+     0.0506
+    ]
+   },
+   "without block A": {
+    "sessions": 21,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0318,
+    "t95": [
+     0.0119,
+     0.0518
+    ]
+   },
+   "without block B": {
+    "sessions": 20,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0237,
+    "t95": [
+     0.0112,
+     0.0361
+    ]
+   },
+   "without block C": {
+    "sessions": 20,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0295,
+    "t95": [
+     0.0059,
+     0.0531
+    ]
+   },
+   "without block D": {
+    "sessions": 20,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0308,
+    "t95": [
+     0.0087,
+     0.053
+    ]
+   },
+   "without block E": {
+    "sessions": 11,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0273,
+    "t95": [
+     0.004,
+     0.0506
+    ]
+   },
+   "without calibration set emerald:b578d9a8": {
+    "sessions": 14,
+    "blocks": 3,
+    "favouring": 3,
+    "signflip_p": 0.125,
+    "mean_difference": 0.0341,
+    "t95": [
+     0.0208,
+     0.0474
+    ]
+   },
+   "without calibration set emerald:c4624b70": {
+    "sessions": 21,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.0263,
+    "t95": [
+     0.0073,
+     0.0453
+    ]
+   },
+   "without calibration set garnet:07812df3": {
+    "sessions": 19,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.0289,
+    "t95": [
+     0.0126,
+     0.0452
+    ]
+   },
+   "without calibration set garnet:71340e4b": {
+    "sessions": 15,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.0282,
+    "t95": [
+     0.0123,
+     0.0441
+    ]
+   }
+  }
+ },
+ "audited 20 sessions": {
+  "block_level": {
+   "sessions": 20,
+   "blocks": 5,
+   "favouring": 5,
+   "signflip_p": 0.03125,
+   "mean_difference": 0.0204,
+   "t95": [
+    0.0092,
+    0.0315
+   ],
+   "mean_relative_reduction": 0.22
+  },
+  "mixed_block": {
+   "group": "blk",
+   "units": 5,
+   "mean_effect": 0.0231,
+   "se": 0.0058,
+   "ci95_t_units_minus_1": [
+    0.007,
+    0.0391
+   ],
+   "between_unit_sd": 0.0077,
+   "within_unit_sd": 0.0152
+  },
+  "mixed_calset": {
+   "group": "calset",
+   "units": 3,
+   "mean_effect": 0.0276,
+   "se": 0.0059,
+   "ci95_t_units_minus_1": [
+    0.0021,
+    0.0532
+   ],
+   "between_unit_sd": 0.0083,
+   "within_unit_sd": 0.0151
+  },
+  "leave_one_out": {
+   "without device emerald": {
+    "sessions": 12,
+    "blocks": 1,
+    "favouring": 1,
+    "signflip_p": 0.5,
+    "mean_difference": 0.034,
+    "t95": [
+     NaN,
+     NaN
+    ]
+   },
+   "without device garnet": {
+    "sessions": 8,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.017,
+    "t95": [
+     0.0081,
+     0.0258
+    ]
+   },
+   "without block A": {
+    "sessions": 18,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0215,
+    "t95": [
+     0.0056,
+     0.0374
+    ]
+   },
+   "without block B": {
+    "sessions": 18,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0208,
+    "t95": [
+     0.0043,
+     0.0372
+    ]
+   },
+   "without block C": {
+    "sessions": 18,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0196,
+    "t95": [
+     0.0034,
+     0.0359
+    ]
+   },
+   "without block D": {
+    "sessions": 18,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0229,
+    "t95": [
+     0.0103,
+     0.0356
+    ]
+   },
+   "without block E": {
+    "sessions": 8,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.017,
+    "t95": [
+     0.0081,
+     0.0258
+    ]
+   },
+   "without calibration set emerald:b578d9a8": {
+    "sessions": 12,
+    "blocks": 1,
+    "favouring": 1,
+    "signflip_p": 0.5,
+    "mean_difference": 0.034,
+    "t95": [
+     NaN,
+     NaN
+    ]
+   },
+   "without calibration set garnet:07812df3": {
+    "sessions": 16,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.0206,
+    "t95": [
+     0.0089,
+     0.0323
+    ]
+   },
+   "without calibration set garnet:71340e4b": {
+    "sessions": 12,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.0199,
+    "t95": [
+     0.0098,
+     0.03
+    ]
+   }
+  }
+ },
+ "note": "post hoc; block is the primary unit; the audited subset leaves out emerald_p2_m02-m04 until their reruns are in"
+}
