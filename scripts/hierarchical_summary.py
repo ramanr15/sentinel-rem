@@ -70,8 +70,23 @@ def mixed(df, group):
             "within_unit_sd": round(float(np.sqrt(f.scale)), 4)}
 
 
+def nested(df):
+    """Device as the grouping factor, with calibration set and block as variance components."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        f = smf.mixedlm("d ~ 1", df, groups=df["device"], re_formula="0",
+                        vc_formula={"calset": "0 + C(calset)", "blk": "0 + C(blk)"}).fit(reml=True)
+    est, se = float(f.fe_params["Intercept"]), float(f.bse_fe["Intercept"])
+    q = stats.t.ppf(0.975, 1)  # two devices: one degree of freedom
+    return {"model": "device / calibration set / block", "mean_effect": round(est, 4), "se": round(se, 4),
+            "ci95_t_1df": [round(est - q * se, 4), round(est + q * se, 4)],
+            "vc_sd": {k: round(float(np.sqrt(max(v, 0))), 4) for k, v in zip(f.model.exog_vc.names, f.vcomp)},
+            "residual_sd": round(float(np.sqrt(f.scale)), 4)}
+
+
 def analyse(df):
     out = {"block_level": block_level(df), "mixed_block": mixed(df, "blk"), "mixed_calset": mixed(df, "calset"),
+           "nested_device_calset_block": nested(df),
            "leave_one_out": {}}
     for col, lab in (("device", "device"), ("blk", "block"), ("calset", "calibration set")):
         for u in sorted(df[col].unique()):
@@ -85,6 +100,6 @@ res = {"all 23 sessions": analyse(s), "audited 20 sessions": analyse(s[~s.run.is
 (ROOT / "results" / "hierarchical_summary.json").write_text(json.dumps(res, indent=1) + "\n")
 for k in ("all 23 sessions", "audited 20 sessions"):
     r = res[k]
-    print(k, r["block_level"], r["mixed_block"], r["mixed_calset"], sep="\n  ")
+    print(k, r["block_level"], r["mixed_block"], r["mixed_calset"], r["nested_device_calset_block"], sep="\n  ")
     lo = r["leave_one_out"]
     print("  leave-one-out favouring:", {u: f'{v["favouring"]}/{v["blocks"]} d={v["mean_difference"]}' for u, v in lo.items()})

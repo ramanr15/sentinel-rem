@@ -36,6 +36,20 @@
    "between_unit_sd": 0.0003,
    "within_unit_sd": 0.023
   },
+  "nested_device_calset_block": {
+   "model": "device / calibration set / block",
+   "mean_effect": 0.0312,
+   "se": 0.0067,
+   "ci95_t_1df": [
+    -0.054,
+    0.1163
+   ],
+   "vc_sd": {
+    "blk": 0.0037,
+    "calset": 0.0048
+   },
+   "residual_sd": 0.0228
+  },
   "leave_one_out": {
    "without device emerald": {
     "sessions": 12,
@@ -196,6 +210,20 @@
    ],
    "between_unit_sd": 0.0083,
    "within_unit_sd": 0.0151
+  },
+  "nested_device_calset_block": {
+   "model": "device / calibration set / block",
+   "mean_effect": 0.0221,
+   "se": 0.0043,
+   "ci95_t_1df": [
+    -0.0331,
+    0.0772
+   ],
+   "vc_sd": {
+    "blk": 0.0105,
+    "calset": 0.0009
+   },
+   "residual_sd": 0.0148
   },
   "leave_one_out": {
    "without device emerald": {
