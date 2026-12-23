@@ -1,0 +1,10 @@
+scenario,sessions,false_alarms,rate,upper95,bound,bound_type
+nominal,1000,0,0.0,0.0029912495450953314,0.024,Prop. 2/3
+wander_0.005,1000,0,0.0,0.0029912495450953314,1.0,change of measure (production detector)
+wander_0.01,1000,0,0.0,0.0029912495450953314,1.0,change of measure (production detector)
+feedback_0.005,1000,0,0.0,0.0029912495450953314,1.0,change of measure (production detector)
+feedback_0.01,1000,49,0.049,,1.0,change of measure (production detector)
+jitter_0.005,1000,0,0.0,0.0029912495450953314,1.0,change of measure (production detector)
+jitter_0.01,1000,0,0.0,0.0029912495450953314,1.0,change of measure (production detector)
+overdisp_1.3,1000,0,0.0,0.0029912495450953314,,none
+overdisp_1.8,1000,6,0.006,,,none
