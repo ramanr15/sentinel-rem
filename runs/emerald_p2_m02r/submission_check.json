@@ -1,0 +1,20 @@
+{
+ "time": "2026-12-23 12:24:06",
+ "config": "p2_m02r.json",
+ "device": "emerald",
+ "calibration_set": "023d35ff-9bda-4859-b8ce-e395993d92cc",
+ "layout": [
+  11,
+  19,
+  27,
+  12,
+  20,
+  28
+ ],
+ "candidate": true,
+ "readout_err_mean": 0.00808735505135394,
+ "block_usable": true,
+ "second_period_session": true,
+ "calibration_set_new": true,
+ "submitted": true
+}
