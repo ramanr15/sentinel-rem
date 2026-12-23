@@ -68,7 +68,7 @@ and every submission goes through `scripts/run_guarded.py`.
 
 | Round | Sessions | Device | Credits | Status |
 |---|---|---|---|---|
-| R1 | e10_s01r, e10_s02r | Garnet, block E | ~20 | to do |
+| R1 | e10_s01r, e10_s02r | Garnet, block E | ~20 | done 22 Dec |
 | R2 | p2_m02r (B), p2_m03r (C) | Emerald | ~20 | to do |
 | R3 | p2_m01r (A), p2_m04r (D) | Emerald | ~20 | to do |
 | R4 | e14_m02 (D) | Emerald | ~11 | to do |
