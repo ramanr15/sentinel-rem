@@ -43,8 +43,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from sentinel_rem.monitor import ExactChangeDetector  # noqa: E402
 
-P, T, TAUS, SIMS, ETA = 0.03, 18, (6, 12), 1500, 0.05
-LAMS = np.array([1.0, 0.9, 0.7, 0.4])
+P, T, TAUS, ETA = 0.03, 18, (6, 12), 0.05
+SIMS = int(__import__('os').environ.get('SIMS', 1500))
+import os
+LAMS = np.array([float(x) for x in os.environ.get("LAMS", "1.0,0.9,0.7,0.4").split(",")])
 
 
 def loc(k, m):
@@ -66,17 +68,18 @@ def run(p, m, rng):
     m0 = 2 * m
     d = ExactChangeDetector(n=1, alpha_run=0.024, reset_mode="fresh", channels=24)
     k0 = rng.binomial(m0, P); d.seed(loc(k0, m0))
-    a = np.full(4, 0.5 + k0, dtype=float); b = np.full(4, 0.5 + m0 - k0, dtype=float)
-    pre = np.zeros(4); old = np.zeros(4)
-    w = np.full(4, 0.25); loss, S, alarms = 0.0, 1, []
-    sp, so = np.zeros(4), np.zeros(4)
+    L = len(LAMS)
+    a = np.full(L, 0.5 + k0, dtype=float); b = np.full(L, 0.5 + m0 - k0, dtype=float)
+    pre = np.zeros(L); old = np.zeros(L)
+    w = np.full(L, 1 / L); loss, S, alarms = 0.0, 1, []
+    sp, so = np.zeros(L), np.zeros(L)
     for t in range(1, T + 1):
         if t in TAUS:                              # everything in the segment so far is pre-change
             pre = a + b
         k = rng.binomial(m, p[t])
         a = 0.5 + LAMS * (a - 0.5); b = 0.5 + LAMS * (b - 0.5); pre *= LAMS; old *= LAMS   # decay towards the prior, as ReadoutPosterior.decay
         lp = betaln(a + k, b + m - k) - betaln(a, b)
-        w = w * np.exp(lp - lp.max()); w = (1 - ETA) * w / w.sum() + ETA / 4
+        w = w * np.exp(lp - lp.max()); w = (1 - ETA) * w / w.sum() + ETA / len(LAMS)
         a += k; b += m - k
         N = a + b
         sp += (pre / N) ** 2; so += (old / N) ** 2
@@ -85,7 +88,7 @@ def run(p, m, rng):
             alarms.append(t)
             if t < T:
                 S += 1
-            a[:] = 0.5 + 0.5 * k; b[:] = 0.5 + 0.5 * (m - k); w[:] = 0.25
+            a[:] = 0.5 + 0.5 * k; b[:] = 0.5 + 0.5 * (m - k); w[:] = 1 / len(LAMS)
             pre[:] = 0.0; old[:] = 0.5 * m
     B = []
     for tau in TAUS:
@@ -135,4 +138,5 @@ for kind in ("up-down", "up-up"):
                          "loss": float(L.mean()), "bound": bound, "ratio": bound / L.mean(),
                          "holds": bool(L.mean() <= bound), "E_S": float(S.mean())})
             print(rows[-1], flush=True)
-pd.DataFrame(rows).to_csv(ROOT / "results" / "production_bound_check.csv", index=False)
+out = os.environ.get("OUT", "production_bound_check.csv")
+pd.DataFrame(rows).to_csv(ROOT / "results" / out, index=False)

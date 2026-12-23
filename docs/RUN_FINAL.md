@@ -18,6 +18,25 @@ Done: R1 (e10_s01r, e10_s02r, Garnet, 22 Dec). Remaining: 12 sessions, about 133
 | R6 | e16_m03 | Emerald D | ~10 | E16 |
 | | **Total** | | **~133** | reruns and e14_m02 ~51, live runs ~42, E16 ~40 |
 
+
+## Today, 23 Dec 2026: order from the provider snapshots
+
+Snapshots (planning only; the guard re-checks the live set at submission):
+Garnet set d46ea140 at 02:55 UTC, block E readout error 0.034 (limit 0.04); QB11 and QB16 have
+P(0|1) of 0.094 and 0.070, so block E is a good place to look for natural drift.
+Emerald set 023d35ff at 05:14 UTC: A 0.019, B 0.016, C 0.015, D 0.029; all four blocks have
+readout data again (A and D had none since 19 Dec). D includes QB40 with P(0|1) = 0.10.
+
+1. Commit and push update 69 first (E16 must be in the repository before any E16 session).
+2. Emerald, while A and D are usable: p2_m01r (A), p2_m04r (D), then p2_m02r (B), p2_m03r (C),
+   then e14_m02 (D, as planned; the move after 24 Dec is not needed if D is usable).
+3. Garnet: start e13_live_a (4 h, one job every 20 min). Do not run other Garnet sessions while
+   it runs; run e16_g01 before or after it.
+4. Emerald E16: e16_m01 (B), e16_m02 (C), e16_m03 (D).
+Each Emerald session needs its own check_hw2_day.py output showing the block usable.
+About 107 credits if all of it runs today; stop at any point and continue on the next day in
+the same order.
+
 ## Every new cmd window
 
 ```
