@@ -1,0 +1,7 @@
+configuration,plugin_tuned_logthreshold,plugin_false_alarm_rate,certified_logthreshold,certified_false_alarm_rate
+A (reference),8.586,0.024,6.215,0.0
+54 qubits,8.586,0.196,8.412,0.0
+48 batches,8.586,0.045,6.215,0.0
+100 shots,8.586,0.012,6.215,0.0
+1600 shots,8.586,0.011,6.215,0.0
+rates 0.05 to 0.15,8.586,0.011,6.215,0.0
