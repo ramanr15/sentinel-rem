@@ -30,6 +30,16 @@
   "verified": false
  },
  {
+  "run": "emerald_p2_m02r",
+  "calibration_set": [
+   "023d35ff"
+  ],
+  "block": "B",
+  "passing_check_under_this_set": true,
+  "new_set_rule_ok": true,
+  "verified": true
+ },
+ {
   "run": "emerald_p2_m03",
   "calibration_set": [
    "c4624b70"
