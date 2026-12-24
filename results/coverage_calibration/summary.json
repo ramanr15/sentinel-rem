@@ -1,0 +1,60 @@
+{
+ "coverage": {
+  "bell": 0.9319,
+  "product": 0.902
+ },
+ "coverage_by_batch": {
+  "bell | after alarm": [
+   0.93,
+   1209
+  ],
+  "bell | alarm batch": [
+   0.947,
+   208
+  ],
+  "bell | before alarm": [
+   0.923,
+   52
+  ],
+  "product | after alarm": [
+   0.904,
+   2678
+  ],
+  "product | alarm batch": [
+   0.908,
+   468
+  ],
+  "product | before alarm": [
+   0.838,
+   130
+  ]
+ },
+ "coverage_by_weight": {
+  "bell | weight 1": 0.916,
+  "bell | weight 2": 0.946,
+  "product | weight 1": 0.879,
+  "product | weight 2": 0.922
+ },
+ "cross_device_calibration": {
+  "product: tune garnet, evaluate emerald": {
+   "kappa": 1.37,
+   "raw_coverage": 0.9289,
+   "calibrated_coverage": 0.9889
+  },
+  "product: tune emerald, evaluate garnet": {
+   "kappa": 1.09,
+   "raw_coverage": 0.8783,
+   "calibrated_coverage": 0.9047
+  },
+  "bell: tune garnet, evaluate emerald": {
+   "kappa": 1.156,
+   "raw_coverage": 0.94,
+   "calibrated_coverage": 0.97
+  },
+  "bell: tune emerald, evaluate garnet": {
+   "kappa": 1.059,
+   "raw_coverage": 0.9231,
+   "calibrated_coverage": 0.9302
+  }
+ }
+}

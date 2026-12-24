@@ -1,0 +1,87 @@
+{
+ "per_policy_mean": {
+  "sentinel": 0.0685,
+  "window4_alarm": 0.0685,
+  "window6_alarm": 0.0686,
+  "window3_alarm": 0.0686,
+  "window2_alarm": 0.0686,
+  "changepoint_oracle": 0.0686,
+  "window8_alarm": 0.0686,
+  "sentinel_certified": 0.0688,
+  "forget0.3": 0.069,
+  "window1": 0.0693,
+  "window1_alarm": 0.0693,
+  "sentinel_noreset": 0.0694,
+  "sentinel_pair": 0.0695,
+  "window2": 0.0696,
+  "forget0.5": 0.0699,
+  "forget0.6": 0.0708,
+  "window3": 0.0713,
+  "forget0.7": 0.0722,
+  "window4": 0.0724,
+  "forget0.8": 0.0744,
+  "window6": 0.075,
+  "forget0.9": 0.0774,
+  "window8": 0.0776,
+  "periodic4": 0.0787,
+  "forget0.95": 0.0792,
+  "static": 0.0948,
+  "trex": 0.098,
+  "unmitigated": 0.1006
+ },
+ "window": {
+  "cross_device_choice": {
+   "garnet": "window1",
+   "emerald": "window1"
+  },
+  "cross_device_mean_err": 0.0693,
+  "certified_better_in": 10,
+  "mean_diff": 0.00049,
+  "two_sided_p": 0.1903,
+  "hindsight_best": "window1",
+  "hindsight_mean_err": 0.0693
+ },
+ "forget": {
+  "cross_device_choice": {
+   "garnet": "forget0.3",
+   "emerald": "forget0.3"
+  },
+  "cross_device_mean_err": 0.069,
+  "certified_better_in": 11,
+  "mean_diff": 0.00027,
+  "two_sided_p": 0.34,
+  "hindsight_best": "forget0.3",
+  "hindsight_mean_err": 0.069
+ },
+ "window_alarm": {
+  "cross_device_choice": {
+   "garnet": "window2_alarm",
+   "emerald": "window4_alarm"
+  },
+  "cross_device_mean_err": 0.0687,
+  "certified_better_in": 9,
+  "mean_diff": -5e-05,
+  "two_sided_p": 0.8824,
+  "hindsight_best": "window4_alarm",
+  "hindsight_mean_err": 0.0685
+ },
+ "changepoint_oracle": {
+  "mean_err": 0.0686,
+  "certified_better_in": 9,
+  "mean_diff": -0.00019,
+  "two_sided_p": 0.8935
+ },
+ "sentinel_noreset": {
+  "mean_err": 0.0694,
+  "certified_better_in": 11,
+  "mean_diff": 0.00066,
+  "two_sided_p": 0.0804
+ },
+ "static": {
+  "mean_err": 0.0948,
+  "certified_better_in": 16,
+  "mean_diff": 0.02602,
+  "two_sided_p": 0.0
+ },
+ "certified_mean_err": 0.0688
+}

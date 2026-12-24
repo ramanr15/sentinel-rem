@@ -1,0 +1,12 @@
+{
+ "pairs": 41,
+ "hours_median": 23.9,
+ "stale_static_mean": 0.0629,
+ "certified_mean": 0.0592,
+ "fresh_static_mean": 0.0587,
+ "certified_better_than_stale": "28 of 41",
+ "mean_gain": 0.0037,
+ "signflip_p_one_sided": 2.6702880859375e-05,
+ "certified_minus_fresh_mean": 0.0005,
+ "sessions_with_certified_alarm": 13
+}

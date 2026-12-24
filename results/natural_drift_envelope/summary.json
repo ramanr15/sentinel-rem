@@ -1,0 +1,104 @@
+{
+ "sessions": 79,
+ "session_pairs": 1025,
+ "P(0|1) all": {
+  "qubit_pairs": 6150,
+  "median_abs": 0.0061,
+  "p90_abs": 0.0252,
+  "max_abs": 0.2166,
+  "frac_ge_0.02": 0.136,
+  "frac_ge_0.04": 0.055,
+  "frac_ge_0.08": 0.01,
+  "frac_significant_z3": 0.358
+ },
+ "P(0|1) same_calibration_set": {
+  "qubit_pairs": 1242,
+  "median_abs": 0.0034,
+  "p90_abs": 0.0087,
+  "max_abs": 0.2139,
+  "frac_ge_0.02": 0.006,
+  "frac_ge_0.04": 0.001,
+  "frac_ge_0.08": 0.001,
+  "frac_significant_z3": 0.092
+ },
+ "P(0|1) different_calibration_set": {
+  "qubit_pairs": 4908,
+  "median_abs": 0.0075,
+  "p90_abs": 0.0287,
+  "max_abs": 0.2166,
+  "frac_ge_0.02": 0.169,
+  "frac_ge_0.04": 0.069,
+  "frac_ge_0.08": 0.013,
+  "frac_significant_z3": 0.426
+ },
+ "P(0|1) within_6h": {
+  "qubit_pairs": 1422,
+  "median_abs": 0.0033,
+  "p90_abs": 0.0086,
+  "max_abs": 0.2139,
+  "frac_ge_0.02": 0.005,
+  "frac_ge_0.04": 0.001,
+  "frac_ge_0.08": 0.001,
+  "frac_significant_z3": 0.084
+ },
+ "P(0|1) over_24h": {
+  "qubit_pairs": 4368,
+  "median_abs": 0.0079,
+  "p90_abs": 0.0307,
+  "max_abs": 0.2166,
+  "frac_ge_0.02": 0.184,
+  "frac_ge_0.04": 0.074,
+  "frac_ge_0.08": 0.014,
+  "frac_significant_z3": 0.444
+ },
+ "P(1|0) all": {
+  "qubit_pairs": 6150,
+  "median_abs": 0.0061,
+  "p90_abs": 0.0227,
+  "max_abs": 0.1067,
+  "frac_ge_0.02": 0.121,
+  "frac_ge_0.04": 0.073,
+  "frac_ge_0.08": 0.011,
+  "frac_significant_z3": 0.416
+ },
+ "P(1|0) same_calibration_set": {
+  "qubit_pairs": 1242,
+  "median_abs": 0.0037,
+  "p90_abs": 0.0112,
+  "max_abs": 0.0336,
+  "frac_ge_0.02": 0.011,
+  "frac_ge_0.04": 0.0,
+  "frac_ge_0.08": 0.0,
+  "frac_significant_z3": 0.176
+ },
+ "P(1|0) different_calibration_set": {
+  "qubit_pairs": 4908,
+  "median_abs": 0.007,
+  "p90_abs": 0.0312,
+  "max_abs": 0.1067,
+  "frac_ge_0.02": 0.148,
+  "frac_ge_0.04": 0.092,
+  "frac_ge_0.08": 0.014,
+  "frac_significant_z3": 0.476
+ },
+ "P(1|0) within_6h": {
+  "qubit_pairs": 1422,
+  "median_abs": 0.0038,
+  "p90_abs": 0.0114,
+  "max_abs": 0.0336,
+  "frac_ge_0.02": 0.012,
+  "frac_ge_0.04": 0.0,
+  "frac_ge_0.08": 0.0,
+  "frac_significant_z3": 0.184
+ },
+ "P(1|0) over_24h": {
+  "qubit_pairs": 4368,
+  "median_abs": 0.0073,
+  "p90_abs": 0.041,
+  "max_abs": 0.1067,
+  "frac_ge_0.02": 0.164,
+  "frac_ge_0.04": 0.102,
+  "frac_ge_0.08": 0.015,
+  "frac_significant_z3": 0.492
+ }
+}

@@ -36,6 +36,39 @@ shows any difference.
   `runs/<session>/injection_sealed.json`, read only by the analysis scripts.
 * Provider calibration-set identifiers for every job: `runs/<session>/calibration_ids.json`.
 
+## 3b. Programme 3 and E16 audits
+- `python scripts/analyze_e14_final.py` runs the frozen `analyze_hw3.py qaoa` with e14_m02b in
+  place of e14_m02 (DEVIATIONS_HW3 section 2) and writes `results/e14_qaoa/` (6 of 6, p = 1/64).
+- `python scripts/audit_e16_days.py` applies the day-check rule of the frozen
+  `audit_submission_checks.py` to the E16 sessions and writes `results/submission_audit_e16.json`.
+- `python -m pytest tests/test_identities.py` checks the identities the proofs rely on.
+- `python scripts/operating_states.py` gives each monitored session's statistical state
+  (CERTIFIED / DEGRADED / OUT-OF-RANGE) and model state (MODEL-ADEQUATE / MODEL-INSUFFICIENT /
+  INSUFFICIENT-EVIDENCE), from `results/assumption_monitor.csv` and the calibration blocks.
+- `python scripts/scaling_heterogeneous.py` monitors whole 20- and 54-qubit devices in simulation
+  at measured per-qubit rates. Without the provider's exports it samples from
+  `results/scaling_heterogeneous/rate_quantiles.json`; the committed `results.csv` was made with
+  the exports (`--garnet FILE --emerald FILE`).
+
+- `python scripts/analyze_e16.py --runs runs/garnet_e16_g01 runs/garnet_e16_g02 runs/emerald_e16_m01
+  runs/emerald_e16_m02b runs/emerald_e16_m03b --config configs/e16_g01.json --out results/e16` is the
+  frozen E16 analysis, run once on 24 Dec 2026 (L1 0/5; L2 5/5, p = 1/32).
+  `python scripts/e16_change_footprint.py` is the post hoc check that the one-qubit delay changed
+  every qubit of the block.
+- `python scripts/oracle_baselines.py` replays a change-point oracle and cross-device-tuned
+  windows, forgetting and window+alarm on the 16 prospective sessions (post hoc).
+
+- `python scripts/natural_drift_envelope.py` measures natural drift between the calibration blocks
+  of sessions on the same block; `python scripts/carried_calibration.py` replays each session's
+  pre-change batches with the previous session's calibration block (post hoc).
+- `python scripts/cause_gated_e8.py` replays the cause-gated controller (src/sentinel_rem/cause.py)
+  on the E8 sessions; `python scripts/cause_null_check.py` checks its false attributions.
+- `python scripts/weighted_thresholds.py --garnet FILE --emerald FILE` simulates a variance-weighted
+  false-alarm budget at the provider's measured rates (exports not distributed).
+
+- `python scripts/coverage_calibration.py` locates the interval shortfall (by batch, weight and
+  model state) and calibrates widths across devices (post hoc).
+
 ## 4. Simulations
 Each simulation script states its seed and output file in its header; for example
 `python scripts/method_comparison.py`, `scripts/robustness_matrix.py`,

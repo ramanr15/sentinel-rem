@@ -1,0 +1,16 @@
+{
+ "primary_new_sessions": {
+  "favouring": "6 of 6",
+  "signflip_p": 0.015625,
+  "mean_difference": 0.28665070760488987,
+  "mean_relative_reduction": 0.6755107008045617
+ },
+ "secondary_all_eight": {
+  "favouring": "8 of 8",
+  "signflip_p": 0.00390625
+ },
+ "by_device": {
+  "garnet": "6 of 6",
+  "emerald": "2 of 2"
+ }
+}

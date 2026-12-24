@@ -1,0 +1,34 @@
+{
+ "L1 identification": {
+  "identified": 0,
+  "n": 5,
+  "ci95": [
+   0.0,
+   0.5218237501049814
+  ],
+  "p_vs_one_in_six": 1.0
+ },
+ "L2 static minus local": {
+  "wins": 5,
+  "n": 5,
+  "mean": 0.10585371572103582,
+  "p": 0.03125
+ },
+ "L3 block minus local": {
+  "mean": -0.0002367053130866048,
+  "min": -0.0007774682776888059,
+  "max": 0.0003111402675172875
+ },
+ "L4": {
+  "sentinel_certified": {
+   "sessions_with_early_alarm": 0,
+   "mean_delay": 0.0,
+   "missed": 0
+  },
+  "sentinel_certified_local": {
+   "sessions_with_early_alarm": 0,
+   "mean_delay": 0.0,
+   "missed": 0
+  }
+ }
+}

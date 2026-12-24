@@ -1,6 +1,9 @@
 session,device,date_utc,calibration_set,programme,role,status,reason,analyses
 emerald_e14_m01,emerald,2026-12-17,a3348199,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,not yet analysed (waits for e14_m02)
+emerald_e14_m02b,emerald,2026-12-24,09e67ddd,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,QAOA analysis (replaces e14_m02; DEVIATIONS_HW3 section 2)
 emerald_e16_m01,emerald,2026-12-23,023d35ff,E16 channel-local restarts,"prospective, primary for E16",valid,,"E16 analysis, run once on all five sessions"
+emerald_e16_m02b,emerald,2026-12-24,09e67ddd,E16 channel-local restarts,"prospective, primary for E16",valid,,"E16 analysis, run once on all five sessions"
+emerald_e16_m03b,emerald,2026-12-24,09e67ddd,E16 channel-local restarts,"prospective, primary for E16",valid,,"E16 analysis, run once on all five sessions"
 emerald_em_s01,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
 emerald_em_s02,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
 emerald_em_s03,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
@@ -79,6 +82,3 @@ emerald_em_s04 (first attempt),emerald,,,certified prospective,primary,aborted,c
 emerald_p2_m01r,emerald,,,second period,primary,pending,rerun pending (block A not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
 emerald_p2_m03r,emerald,,,second period,primary,pending,rerun pending (block C not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
 emerald_p2_m04r,emerald,,,second period,primary,pending,rerun pending (block D not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
-emerald_e14_m02b,emerald,,,E14 QAOA (programme 3),"prospective, secondary",pending,pending; e14_m02 moved to block B,will enter on completion
-emerald_e16_m02b,emerald,,,E16 channel-local restarts,"prospective, primary for E16",pending,pending; moved to block B,will enter on completion
-emerald_e16_m03b,emerald,,,E16 channel-local restarts,"prospective, primary for E16",pending,pending; moved to block B,will enter on completion

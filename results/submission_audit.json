@@ -10,6 +10,16 @@
   "verified": true
  },
  {
+  "run": "emerald_e14_m02b",
+  "calibration_set": [
+   "09e67ddd"
+  ],
+  "block": "B",
+  "passing_check_under_this_set": true,
+  "new_set_rule_ok": true,
+  "verified": true
+ },
+ {
   "run": "emerald_p2_m01",
   "calibration_set": [
    "16766f7d"

@@ -1,0 +1,47 @@
+[
+ {
+  "run": "emerald_e16_m01",
+  "calibration_set": [
+   "023d35ff"
+  ],
+  "block": "B",
+  "records": 13,
+  "verified": true
+ },
+ {
+  "run": "emerald_e16_m02b",
+  "calibration_set": [
+   "09e67ddd"
+  ],
+  "block": "B",
+  "records": 13,
+  "verified": true
+ },
+ {
+  "run": "emerald_e16_m03b",
+  "calibration_set": [
+   "09e67ddd"
+  ],
+  "block": "B",
+  "records": 13,
+  "verified": true
+ },
+ {
+  "run": "garnet_e16_g01",
+  "calibration_set": [
+   "d46ea140"
+  ],
+  "block": "E",
+  "records": 13,
+  "verified": true
+ },
+ {
+  "run": "garnet_e16_g02",
+  "calibration_set": [
+   "092df1e6"
+  ],
+  "block": "E",
+  "records": 13,
+  "verified": true
+ }
+]

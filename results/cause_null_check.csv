@@ -1,0 +1,5 @@
+scenario,false_attribution_rate,bound
+constant readout,0.0,0.01
+P(1|0) step 0.015 -> 0.04,0.0,0.01
+"constant, larger prep error",0.0,0.01
+"P(1|0) step, larger prep error",0.0,0.01

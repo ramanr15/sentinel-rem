@@ -1,0 +1,5 @@
+run,true_cause,tau,first_cause_alarm,estimated_onset,state_at_end,first_state_after_signal,static,certified,gated
+garnet_e8_s01,readout,5,,,READOUT,UNRESOLVED,0.1121,0.0664,0.073
+garnet_e8_s02,preparation,6,7.0,6.0,PREPARATION,PREPARATION,0.0559,0.0781,0.0614
+garnet_e8_s03,readout,6,,,READOUT,UNRESOLVED,0.0906,0.0744,0.0766
+garnet_e8_s04,preparation,8,8.0,8.0,PREPARATION,PREPARATION,0.0579,0.0727,0.0587

@@ -1,0 +1,6 @@
+run,device,tau,qubit,product_static,product_sentinel_certified,product_sentinel_certified_local,alarms_sentinel_certified,early_sentinel_certified,delay_sentinel_certified,alarms_sentinel_certified_local,early_sentinel_certified_local,delay_sentinel_certified_local,first_local_alarm_qubits,identified
+garnet_e16_g01,garnet,8,3,0.16983998242213239,0.07576887635617546,0.07611956752512837,[8],False,0,[8],False,0,"[0, 1, 2, 3, 4, 5]",False
+garnet_e16_g02,garnet,5,2,0.26300384151992917,0.1060543194113811,0.10574317914386382,[5],False,0,[5],False,0,"[0, 1, 2, 3, 4, 5]",False
+emerald_e16_m01,emerald,7,0,0.22374023155726855,0.10316576338002376,0.10394323165771256,[7],False,0,[7],False,0,"[0, 1, 2, 3, 4, 5]",False
+emerald_e16_m02b,emerald,6,2,0.1264031335037627,0.07482227619965606,0.07511541941067561,[6],False,0,[6],False,0,"[0, 1, 2, 3, 4, 5]",False
+emerald_e16_m03b,emerald,5,0,0.17711497749582544,0.06983882598106975,0.0699121901563588,[5],False,0,[5],False,0,"[0, 1, 2, 3, 4, 5]",False
