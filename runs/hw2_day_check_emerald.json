@@ -598,5 +598,65 @@
     "usable": false
    }
   }
+ },
+ {
+  "time": "2026-12-24 17:55:12",
+  "device": "emerald",
+  "calibration_set": "09e67ddd-485b-4b7d-af15-6eed9560ebaf",
+  "same_as_earlier": false,
+  "blocks": {
+   "A (p2_m01)": {
+    "layout": [
+     40,
+     46,
+     50,
+     41,
+     47,
+     51
+    ],
+    "candidate": false,
+    "readout_err_mean": null,
+    "usable": false
+   },
+   "B (p2_m02)": {
+    "layout": [
+     11,
+     19,
+     27,
+     12,
+     20,
+     28
+    ],
+    "candidate": true,
+    "readout_err_mean": 0.012729259968440857,
+    "usable": true
+   },
+   "C (p2_m03)": {
+    "layout": [
+     8,
+     9,
+     10,
+     16,
+     17,
+     18
+    ],
+    "candidate": false,
+    "readout_err_mean": null,
+    "usable": false
+   },
+   "D (p2_m04)": {
+    "layout": [
+     23,
+     31,
+     39,
+     24,
+     32,
+     40
+    ],
+    "candidate": false,
+    "readout_err_mean": null,
+    "usable": false
+   }
+  }
  }
 ]
