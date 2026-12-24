@@ -1,5 +1,6 @@
 session,device,date_utc,calibration_set,programme,role,status,reason,analyses
 emerald_e14_m01,emerald,2026-12-17,a3348199,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,not yet analysed (waits for e14_m02)
+emerald_e16_m01,emerald,2026-12-23,023d35ff,E16 channel-local restarts,"prospective, primary for E16",valid,,"E16 analysis, run once on all five sessions"
 emerald_em_s01,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
 emerald_em_s02,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
 emerald_em_s03,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
@@ -9,7 +10,8 @@ emerald_em_s06,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,
 emerald_em_s07,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
 emerald_em_s08,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
 emerald_p2_m01,emerald,2026-12-16,16766f7d,second period,primary,excluded (A3),"device readout swap, rates up to 0.995; frozen test reported; rerun pending as p2_m01r",period-2 test; clustered; hierarchical
-emerald_p2_m02,emerald,2026-12-13,b578d9a8,second period,primary,pending replacement,no day check on record; ran under earlier calibration set; rerun p2_m02r,period-2 test; clustered; hierarchical
+emerald_p2_m02,emerald,2026-12-13,b578d9a8,second period,primary,replaced,no day check on record; ran under earlier calibration set; replaced by p2_m02r (day check verified),period-2 test; clustered; hierarchical
+emerald_p2_m02r,emerald,2026-12-23,023d35ff,second period,primary,valid,day check verified,period-2 test with reruns (after the cut-off); clustered; hierarchical
 emerald_p2_m03,emerald,2026-12-13,c4624b70,second period,primary,pending replacement,no day check on record; rerun p2_m03r,period-2 test; clustered; hierarchical
 emerald_p2_m04,emerald,2026-12-13,c4624b70,second period,primary,pending replacement,no day check on record; rerun p2_m04r,period-2 test; clustered; hierarchical
 garnet_e10_s01,garnet,2026-12-12,a013d180,E10-E12 other changes,exploratory,replaced,no day check on record; replaced by e10_s01r,other-changes table
@@ -23,6 +25,8 @@ garnet_e11_s03,garnet,2026-12-13,07812df3,E10-E12 other changes,exploratory,vali
 garnet_e12_s01,garnet,2026-12-13,07812df3,E10-E12 other changes,exploratory,valid,day check verified,other-changes table
 garnet_e12_s02,garnet,2026-12-13,07812df3,E10-E12 other changes,exploratory,valid,day check verified,other-changes table
 garnet_e12_s03,garnet,2026-12-13,07812df3,E10-E12 other changes,exploratory,valid,day check verified,other-changes table
+garnet_e13_live_a,garnet,,d46ea140,E13 natural drift,primary for natural drift,valid,,E13 descriptive analysis (N1 to N3)
+garnet_e13_live_b,garnet,,092df1e6,E13 natural drift,primary for natural drift,valid,,E13 descriptive analysis (N1 to N3)
 garnet_e14_g01,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,not yet analysed (waits for e14_m02)
 garnet_e14_g02,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,not yet analysed (waits for e14_m02)
 garnet_e14_g03,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,not yet analysed (waits for e14_m02)
@@ -30,6 +34,8 @@ garnet_e14_g04,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, s
 garnet_e15_s01,garnet,2026-12-19,35704f93,E15 mid-circuit,exploratory,valid,day check verified,E15 analysis
 garnet_e15_s02,garnet,2026-12-19,35704f93,E15 mid-circuit,exploratory,valid,day check verified,E15 analysis
 garnet_e15_s03,garnet,2026-12-19,35704f93,E15 mid-circuit,exploratory,valid,day check verified,E15 analysis
+garnet_e16_g01,garnet,2026-12-23,d46ea140,E16 channel-local restarts,"prospective, primary for E16",valid,,"E16 analysis, run once on all five sessions"
+garnet_e16_g02,garnet,2026-12-24,092df1e6,E16 channel-local restarts,"prospective, primary for E16",valid,,"E16 analysis, run once on all five sessions"
 garnet_e1_s01,garnet,2026-12-06,not retrievable,E1 pre-registered,historical comparator,valid,,E1 sign-flip; replay (secondary)
 garnet_e1_s02,garnet,2026-12-06,not retrievable,E1 pre-registered,historical comparator,valid,,E1 sign-flip; replay (secondary)
 garnet_e1_s03,garnet,2026-12-06,not retrievable,E1 pre-registered,historical comparator,valid,,E1 sign-flip; replay (secondary)
@@ -70,10 +76,9 @@ garnet_s4,garnet,2026-12-05,not retrievable,development,development,valid,,none 
 garnet_s5,garnet,2026-12-06,not retrievable,development,development,valid,,none (shaped the protocol)
 garnet_s6,garnet,2026-12-06,not retrievable,development,development,valid,,none (shaped the protocol)
 emerald_em_s04 (first attempt),emerald,,,certified prospective,primary,aborted,credits ran out after the calibration job; set aside unanalysed and rerun whole,none
-emerald_p2_m01r,emerald,,,second period,primary,pending,rerun pending (block A not usable),will enter on completion
-emerald_p2_m02r,emerald,,,second period,primary,pending,rerun pending,will enter on completion
-emerald_p2_m03r,emerald,,,second period,primary,pending,rerun pending,will enter on completion
-emerald_p2_m04r,emerald,,,second period,primary,pending,rerun pending (block D not usable),will enter on completion
-emerald_e14_m02,emerald,,,E14 QAOA (programme 3),"prospective, secondary",pending,pending; moves to best block after 24 Dec,will enter on completion
-garnet_e13_live_a,garnet,,,E13 natural drift,primary for natural drift,pending,not yet run,will enter on completion
-garnet_e13_live_b,garnet,,,E13 natural drift,primary for natural drift,pending,not yet run,will enter on completion
+emerald_p2_m01r,emerald,,,second period,primary,pending,rerun pending (block A not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
+emerald_p2_m03r,emerald,,,second period,primary,pending,rerun pending (block C not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
+emerald_p2_m04r,emerald,,,second period,primary,pending,rerun pending (block D not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
+emerald_e14_m02b,emerald,,,E14 QAOA (programme 3),"prospective, secondary",pending,pending; e14_m02 moved to block B,will enter on completion
+emerald_e16_m02b,emerald,,,E16 channel-local restarts,"prospective, primary for E16",pending,pending; moved to block B,will enter on completion
+emerald_e16_m03b,emerald,,,E16 channel-local restarts,"prospective, primary for E16",pending,pending; moved to block B,will enter on completion

@@ -33,10 +33,14 @@ RULES = [  # (pattern, programme, role, analyses)
     (r"garnet_e1[0-2]_s0[1-3]r?$", "E10-E12 other changes", "exploratory", "other-changes table"),
     (r"garnet_e14_g0[1-4]$|emerald_e14_m0[12]$", "E14 QAOA (programme 3)", "prospective, secondary", "not yet analysed (waits for e14_m02)"),
     (r"garnet_e15_s0[1-3]$", "E15 mid-circuit", "exploratory", "E15 analysis"),
+    (r"emerald_p2_m0[1-4]r$", "second period", "primary", "period-2 test with reruns (after the cut-off); clustered; hierarchical"),
+    (r"emerald_e14_m02b$", "E14 QAOA (programme 3)", "prospective, secondary", "QAOA analysis (replaces e14_m02; DEVIATIONS_HW3 section 2)"),
+    (r"garnet_e13_live_[ab]$", "E13 natural drift", "primary for natural drift", "E13 descriptive analysis (N1 to N3)"),
+    (r"garnet_e16_g0[12]$|emerald_e16_m0[1-3]b?$", "E16 channel-local restarts", "prospective, primary for E16", "E16 analysis, run once on all five sessions"),
 ]
 STATUS = {
     "emerald_p2_m01": ("excluded (A3)", "device readout swap, rates up to 0.995; frozen test reported; rerun pending as p2_m01r"),
-    "emerald_p2_m02": ("pending replacement", "no day check on record; ran under earlier calibration set; rerun p2_m02r"),
+    "emerald_p2_m02": ("replaced", "no day check on record; ran under earlier calibration set; replaced by p2_m02r (day check verified)"),
     "emerald_p2_m03": ("pending replacement", "no day check on record; rerun p2_m03r"),
     "emerald_p2_m04": ("pending replacement", "no day check on record; rerun p2_m04r"),
     "garnet_e10_s01": ("replaced", "no day check on record; replaced by e10_s01r"),
@@ -44,13 +48,12 @@ STATUS = {
     "garnet_e10_s01r": ("valid (replacement)", "audited rerun, guard passed"),
     "garnet_e10_s02r": ("valid (replacement)", "audited rerun, guard passed"),
 }
-PENDING = [("emerald_p2_m01r", "second period", "primary", "rerun pending (block A not usable)"),
-           ("emerald_p2_m02r", "second period", "primary", "rerun pending"),
-           ("emerald_p2_m03r", "second period", "primary", "rerun pending"),
-           ("emerald_p2_m04r", "second period", "primary", "rerun pending (block D not usable)"),
-           ("emerald_e14_m02", "E14 QAOA (programme 3)", "prospective, secondary", "pending; moves to best block after 24 Dec"),
-           ("garnet_e13_live_a", "E13 natural drift", "primary for natural drift", "not yet run"),
-           ("garnet_e13_live_b", "E13 natural drift", "primary for natural drift", "not yet run")]
+PENDING = [("emerald_p2_m01r", "second period", "primary", "rerun pending (block A not usable 23-24 Dec; cut-off 31 Dec)"),
+           ("emerald_p2_m03r", "second period", "primary", "rerun pending (block C not usable 23-24 Dec; cut-off 31 Dec)"),
+           ("emerald_p2_m04r", "second period", "primary", "rerun pending (block D not usable 23-24 Dec; cut-off 31 Dec)"),
+           ("emerald_e14_m02b", "E14 QAOA (programme 3)", "prospective, secondary", "pending; e14_m02 moved to block B"),
+           ("emerald_e16_m02b", "E16 channel-local restarts", "prospective, primary for E16", "pending; moved to block B"),
+           ("emerald_e16_m03b", "E16 channel-local restarts", "prospective, primary for E16", "pending; moved to block B")]
 
 rows = []
 for d in sorted((ROOT / "runs").iterdir()):
@@ -70,7 +73,10 @@ for d in sorted((ROOT / "runs").iterdir()):
 rows.append({"session": "emerald_em_s04 (first attempt)", "device": "emerald", "date_utc": "", "calibration_set": "",
              "programme": "certified prospective", "role": "primary", "status": "aborted",
              "reason": "credits ran out after the calibration job; set aside unanalysed and rerun whole", "analyses": "none"})
+done = {r["session"] for r in rows}
 for s, prog, role, why in PENDING:
+    if s in done:
+        continue
     rows.append({"session": s, "device": s.split("_")[0], "date_utc": "", "calibration_set": "", "programme": prog,
                  "role": role, "status": "pending", "reason": why, "analyses": "will enter on completion"})
 df = pd.DataFrame(rows)

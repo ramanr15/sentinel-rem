@@ -36,6 +36,14 @@ acc = pd.read_csv(ROOT / "results/session_accounting.csv").set_index("session")
 a = pd.read_csv(ROOT / "results/certified_prospective/sessions.csv").assign(period=1)
 b = pd.read_csv(ROOT / "results/certified_period2/sessions.csv").assign(period=2)
 b = b[b.run != "emerald_p2_m01"]
+# reruns that have completed replace their originals (per-session rows computed exactly as in
+# period 2: scripts/analyze_certified.py with configs/e1_s09.json); the frozen period-2 test with
+# reruns is run only after the 31 Dec cut-off
+rr = ROOT / "results/certified_reruns_interim/sessions.csv"
+if rr.exists():
+    r = pd.read_csv(rr).assign(period=2)
+    b = b[~b.run.isin([x[:-1] for x in r.run])]
+    b = pd.concat([b, r], ignore_index=True)
 s = pd.concat([a, b], ignore_index=True)
 s["d"] = s.product_static - s.product_sentinel_certified
 s["date"] = [acc.loc[r, "date_utc"] for r in s.run]
@@ -59,8 +67,8 @@ def eprocess(d):
 
 
 out = {"clip_c": C, "order": "chronological (date, then session name)"}
-sets = {"first period (16)": s[s.period == 1], "all valid (23)": s,
-        "audited (20)": s[~s.run.isin(UNAUDITED)]}
+sets = {"first period": s[s.period == 1], "all valid": s,
+        "audited": s[~s.run.isin(UNAUDITED)]}
 for name, df in sets.items():
     p = eprocess(df.d.values)
     cs = df.groupby("calset", sort=False).d.mean()

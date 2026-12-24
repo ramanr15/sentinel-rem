@@ -1,7 +1,7 @@
 {
  "clip_c": 0.1,
  "order": "chronological (date, then session name)",
- "first period (16)": {
+ "first period": {
   "sessions": 16,
   "e_value": 5.754599660592791,
   "p_anytime": 0.17377403450807355,
@@ -28,11 +28,11 @@
   "e_value_calset": 1.1337917670578666,
   "p_anytime_calset": 0.881996173419878
  },
- "all valid (23)": {
+ "all valid": {
   "sessions": 23,
-  "e_value": 20.90816099354444,
-  "p_anytime": 0.047828214079122404,
-  "max_e": 20.90816099354444,
+  "e_value": 15.954208654321937,
+  "p_anytime": 0.06267938583899012,
+  "max_e": 15.954208654321937,
   "path": [
    1.14,
    1.213,
@@ -50,23 +50,23 @@
    4.542,
    5.258,
    5.755,
-   8.632,
-   9.873,
-   11.821,
-   14.811,
-   15.678,
-   20.112,
-   20.908
+   6.582,
+   7.881,
+   9.874,
+   10.452,
+   13.408,
+   13.939,
+   15.954
   ],
-  "calibration_sets": 4,
-  "e_value_calset": 1.5748056752566002,
-  "p_anytime_calset": 0.6349989815962906
+  "calibration_sets": 5,
+  "e_value_calset": 1.759775278537684,
+  "p_anytime_calset": 0.5682543744056727
  },
- "audited (20)": {
-  "sessions": 20,
-  "e_value": 10.178186511439911,
-  "p_anytime": 0.09824932947298975,
-  "max_e": 10.178186511439911,
+ "audited": {
+  "sessions": 21,
+  "e_value": 11.64987045318728,
+  "p_anytime": 0.08583786437954859,
+  "max_e": 11.64987045318728,
   "path": [
    1.14,
    1.213,
@@ -87,10 +87,11 @@
    7.21,
    7.632,
    9.791,
-   10.178
+   10.178,
+   11.65
   ],
-  "calibration_sets": 3,
-  "e_value_calset": 1.3134570412949376,
-  "p_anytime_calset": 0.7613496053240537
+  "calibration_sets": 4,
+  "e_value_calset": 1.5033723698926356,
+  "p_anytime_calset": 0.6651711977860919
  }
 }
