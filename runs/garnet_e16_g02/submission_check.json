@@ -1,0 +1,20 @@
+{
+ "time": "2026-12-24 10:13:07",
+ "config": "e16_g02.json",
+ "device": "garnet",
+ "calibration_set": "092df1e6-353e-47ee-bec8-700b0bde5bd5",
+ "layout": [
+  5,
+  10,
+  15,
+  6,
+  11,
+  16
+ ],
+ "candidate": true,
+ "readout_err_mean": 0.028950563826701563,
+ "block_usable": true,
+ "second_period_session": false,
+ "calibration_set_new": true,
+ "submitted": true
+}
