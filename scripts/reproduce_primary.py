@@ -31,6 +31,10 @@ STEPS = [
     ("Session accounting (Supplementary Table S1)", ["scripts/session_accounting.py"]),
     ("Assumption checks D1-D3 on every analysed session", ["scripts/assumption_monitor.py"]),
     ("Operational cost per session", ["scripts/operational_cost.py"]),
+    ("Dependence sensitivity: estimands and intra-block correlation", ["scripts/dependence_sensitivity.py"]),
+    ("Device-day clusters and leave-one-device-day-out", ["scripts/device_day_clusters.py"]),
+    ("Campaign e-process (anytime-valid evidence)", ["scripts/campaign_eprocess.py"]),
+    ("Configuration audit: which detector produced each controller result", ["scripts/audit_configurations.py"]),
 ]
 
 if __name__ == "__main__":

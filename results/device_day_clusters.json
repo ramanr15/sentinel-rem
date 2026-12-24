@@ -1,0 +1,64 @@
+{
+ "first period": {
+  "sessions": 16,
+  "mean": 0.026,
+  "per_device": {
+   "emerald": 0.017,
+   "garnet": 0.0351
+  },
+  "device_days": {
+   "emerald:2026-12-12": {
+    "mean": 0.017,
+    "sessions": 8
+   },
+   "garnet:2026-12-08": {
+    "mean": 0.0351,
+    "sessions": 8
+   }
+  },
+  "device_days_favouring": "2 of 2",
+  "signflip_p_device_days": 0.25,
+  "leave_one_device_day_out": {
+   "emerald:2026-12-12": 0.0351,
+   "garnet:2026-12-08": 0.017
+  },
+  "leave_one_out_min": 0.017,
+  "leave_one_out_max": 0.0351
+ },
+ "audited": {
+  "sessions": 21,
+  "mean": 0.0272,
+  "per_device": {
+   "emerald": 0.0183,
+   "garnet": 0.034
+  },
+  "device_days": {
+   "emerald:2026-12-12": {
+    "mean": 0.017,
+    "sessions": 8
+   },
+   "emerald:2026-12-23": {
+    "mean": 0.0289,
+    "sessions": 1
+   },
+   "garnet:2026-12-08": {
+    "mean": 0.0351,
+    "sessions": 8
+   },
+   "garnet:2026-12-13": {
+    "mean": 0.0317,
+    "sessions": 4
+   }
+  },
+  "device_days_favouring": "4 of 4",
+  "signflip_p_device_days": 0.0625,
+  "leave_one_device_day_out": {
+   "emerald:2026-12-12": 0.0336,
+   "emerald:2026-12-23": 0.0272,
+   "garnet:2026-12-08": 0.0224,
+   "garnet:2026-12-13": 0.0262
+  },
+  "leave_one_out_min": 0.0224,
+  "leave_one_out_max": 0.0336
+ }
+}

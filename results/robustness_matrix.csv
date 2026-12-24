@@ -1,0 +1,14 @@
+scenario,class,sessions,alarm_fraction
+iid,covered by proof,2000,0.0
+het_within,covered by proof (A2'),2000,0.0
+overdisp_1.3,"outside, measured",2000,0.0
+overdisp_1.8,"outside, measured",2000,0.0005
+overdisp_3.0,"outside, measured",2000,0.026
+ar1_0.5_0.005,"outside, measured",2000,0.0
+ar1_0.9_0.005,"outside, measured",2000,0.0
+ar1_0.9_0.01,"outside, measured",2000,0.0095
+ar1_0.9_0.02,"outside, measured",2000,0.2705
+leak_const,covered by proof,2000,0.0
+leak_growing,"a change, not a fault",2000,0.1945
+recal_step,"a change, not a fault",2000,0.006
+cross_channel_corr,covered by proof (union bound),2000,0.0

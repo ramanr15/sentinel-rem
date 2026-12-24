@@ -1,0 +1,25 @@
+config,used_by,arm,detector,restart,split_channels,alpha_run,alpha_SR,carries_guarantee
+e1_s09,"certified replication, second period, reruns, hierarchy, e-process",sentinel_noreset,sr,alarm_batch,False,,0.002,False
+e1_s09,"certified replication, second period, reruns, hierarchy, e-process",sentinel,sr,alarm_batch,False,,0.002,False
+e1_s09,"certified replication, second period, reruns, hierarchy, e-process",sentinel_pair,sr,alarm_batch,False,,0.002,False
+e1_s09,"certified replication, second period, reruns, hierarchy, e-process",sentinel_certified,exact,fresh,True,0.024,,True
+e1_s01,E1 pre-registered (S-PRE as run),sentinel_noreset,sr,alarm_batch,False,,0.002,False
+e1_s01,E1 pre-registered (S-PRE as run),sentinel,sr,alarm_batch,False,,0.002,False
+e1_s01,E1 pre-registered (S-PRE as run),sentinel_pair,sr,alarm_batch,False,,0.002,False
+e1_s01,E1 pre-registered (S-PRE as run),sentinel_certified,exact,fresh,True,0.024,,True
+e13_live_a,E13 natural drift,sentinel_noreset,sr,alarm_batch,False,,0.002,False
+e13_live_a,E13 natural drift,sentinel,sr,alarm_batch,False,,0.002,False
+e13_live_a,E13 natural drift,sentinel_pair,sr,alarm_batch,False,,0.002,False
+e13_live_a,E13 natural drift,sentinel_certified,exact,fresh,True,0.024,,True
+e13_live_b,E13 natural drift,sentinel_noreset,sr,alarm_batch,False,,0.002,False
+e13_live_b,E13 natural drift,sentinel,sr,alarm_batch,False,,0.002,False
+e13_live_b,E13 natural drift,sentinel_pair,sr,alarm_batch,False,,0.002,False
+e13_live_b,E13 natural drift,sentinel_certified,exact,fresh,True,0.024,,True
+e14_g01,E14 QAOA,sentinel_noreset,sr,alarm_batch,False,,0.002,False
+e14_g01,E14 QAOA,sentinel,sr,alarm_batch,False,,0.002,False
+e14_g01,E14 QAOA,sentinel_pair,sr,alarm_batch,False,,0.002,False
+e14_g01,E14 QAOA,sentinel_certified,exact,fresh,True,0.024,,True
+e16_g01,E16 (block-restart arm),sentinel_noreset,sr,alarm_batch,False,,0.002,False
+e16_g01,E16 (block-restart arm),sentinel,sr,alarm_batch,False,,0.002,False
+e16_g01,E16 (block-restart arm),sentinel_pair,sr,alarm_batch,False,,0.002,False
+e16_g01,E16 (block-restart arm),sentinel_certified,exact,fresh,True,0.024,,True
