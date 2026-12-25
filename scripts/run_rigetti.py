@@ -2,6 +2,7 @@
 
     python scripts/run_rigetti.py cost                       # tasks and dollars, offline
     python scripts/run_rigetti.py dry                        # everything on a simulated device
+    python scripts/run_rigetti.py tidy                       # moves provider exports out of old records
     python scripts/run_rigetti.py topology --topology FILE   # free: writes the coupled pairs to FILE
     python scripts/run_rigetti.py first  --topology FILE     # ONE small paid task: format and bit order
     python scripts/run_rigetti.py pilot1 --topology FILE     # readout of all qubits, twice
@@ -23,6 +24,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -85,6 +87,53 @@ class Simulated:
         return {"job_id": "sim", "status": "Completed", "output": self.dev.run(qc, phys, shots)}
 
 
+def verbatim(qasm):
+    """Wrap the native gates in a Braket verbatim box, which forbids remapping and rewriting.
+
+    The device's capabilities (first task) say that rewiring cannot be disabled by option but that
+    verbatim boxes on physical qubits are supported. Measured qubits without a gate get a virtual
+    rz(0), so every qubit of the program is named inside the box.
+    """
+    L = qasm.strip().split("\n")
+    head, gates, meas = L[:3], [x for x in L[3:] if " = measure " not in x], [x for x in L[3:] if " = measure " in x]
+    used = {q for g in gates for q in re.findall(r"\$\d+", g)}
+    idle = [q for m in meas for q in re.findall(r"\$\d+", m) if q not in used]
+    gates = [g.replace("1.570796326795", "pi/2").replace("3.141592653590", "pi") if g.startswith("rx") else g for g in gates]
+    head = [h for h in head if not h.startswith("include")]     # Braket knows the native gates itself
+    return "\n".join(head + ["#pragma braket verbatim", "box {"] + [f"rz(0.0) {q};" for q in idle] + gates + ["}"] + meas) + "\n"
+
+
+def strip_calibration(raw):
+    """Move the provider's calibration export out of the task record.
+
+    The export goes to runs/provider_rigetti/ (ignored by git), once per distinct snapshot; the task
+    keeps only its time stamp, a hash and the median readout error.
+    """
+    cal = raw.pop("calibration", None)
+    if not cal:
+        return raw
+    txt = json.dumps(cal, sort_keys=True)
+    h = hashlib.sha256(txt.encode()).hexdigest()
+    info = {"sha256": h}
+    try:
+        info["updated_at"] = cal["snapshot"]["captured_at"]
+        info["median_readout_error"] = float(np.median([1 - v for v in provider_fidelity(cal).values()]))
+        d = ROOT / "runs" / "provider_rigetti"
+        d.mkdir(parents=True, exist_ok=True)
+        f = d / f"{h[:16]}.json"
+        if not f.exists():
+            f.write_text(txt)
+    except Exception as e:  # never lose a paid result over the optional export
+        info["error"] = repr(e)
+    raw["calibration_info"] = info
+    return raw
+
+
+def provider_fidelity(cal):
+    return {int(k.lstrip("$")): float(v["readout"]["fidelity"]["value"]) for k, v in cal["qubits"].items()
+            if (v.get("readout") or {}).get("fidelity")}
+
+
 def find_counts(o, n):
     """The bitstring counts map inside the provider's JSON, wherever it is nested."""
     if isinstance(o, dict):
@@ -141,16 +190,19 @@ def execute(tasks, phys, dev, out, msb_first):
     counts, stamps = [], []
     for i, (t, lab, qc, sh) in enumerate(tasks):
         f = out / f"task{i:03d}.json"
-        q = None if isinstance(dev, Simulated) else to_qasm(qc, phys)
+        q = None if isinstance(dev, Simulated) else verbatim(to_qasm(qc, phys))
         h = hashlib.sha256((q or "sim").encode()).hexdigest()
         if f.exists():
             d = json.loads(f.read_text())
+            if "calibration" in d["raw"]:       # record made before exports were kept apart
+                d["raw"] = strip_calibration(d["raw"])
+                f.write_text(json.dumps(d, default=str))
             if d["sha256"] != h:
                 sys.exit(f"{f.name} was made by a different circuit; do not mix sessions.")
         else:
             a = time.time()
             raw = dev.run_circuit(qc, phys, sh) if q is None else dev.run(q, sh, f"sentinel-{out.name}-{i:03d}")
-            d = {"i": i, "t": t, "sha256": h, "shots": sh, "start": a, "end": time.time(), "raw": raw}
+            d = {"i": i, "t": t, "sha256": h, "shots": sh, "start": a, "end": time.time(), "raw": strip_calibration(raw)}
             tmp = f.with_suffix(".tmp")
             tmp.write_text(json.dumps(d, default=str))
             tmp.replace(f)
@@ -196,9 +248,19 @@ def first(dev, edges, out, r, yes):
     print("Bit order recorded. Gate 0 passed: physical-qubit programs are accepted.")
 
 
+def usable_qubits(edges):
+    """Connected qubits whose number is below the count of working qubits.
+
+    The platform compares (highest qubit number + 1) with the number of working qubits, so with one
+    dead qubit any program naming the last qubit is refused ("Used 108 qubits ... count of 107").
+    """
+    qs = sorted({q for e in edges for q in e})
+    return [q for q in qs if q < len(qs)]
+
+
 def pilot1(dev, edges, out, r, msb, yes):
     """All zeros and all ones on every qubit, twice, to rank qubits and test fixed placement."""
-    qs = sorted({q for e in edges for q in e})
+    qs = usable_qubits(edges)
     n = len(qs)
     tasks = [(k, lab, pattern(n, [v] * n), PILOT_SHOTS) for k, (lab, v) in
              enumerate([("zeros", 0), ("ones", 1), ("zeros", 0), ("ones", 1)])]
@@ -212,6 +274,19 @@ def pilot1(dev, edges, out, r, msb, yes):
     ok = rho >= 0.8
     res = {"qubits": qs, "e01": e01.tolist(), "e10": e10.tolist(), "repeat_correlation": rho, "gate1_passed": ok,
            "median_error": float(np.median((e01 + e10) / 2))}
+    try:   # descriptive: do the named qubits show the errors the provider lists for them?
+        info = json.loads((out / "task000.json").read_text())["raw"]["calibration_info"]
+        F = provider_fidelity(json.loads((ROOT / "runs" / "provider_rigetti" / f"{info['sha256'][:16]}.json").read_text()))
+        k = [i for i, q in enumerate(qs) if q in F]
+        m, v = np.log(((e01 + e10) / 2)[k] + .002), np.log(1 - np.array([F[qs[i]] for i in k]) + .002)
+        res["provider_correlation"] = float(np.corrcoef(m, v)[0, 1])
+        r0 = np.random.default_rng(0)
+        res["provider_correlation_if_shuffled_95pct"] = float(np.quantile(
+            [np.corrcoef(m, r0.permutation(v))[0, 1] for _ in range(2000)], .95))
+        print(f"correlation with the provider's own list {res['provider_correlation']:.3f} "
+              f"(chance level {res['provider_correlation_if_shuffled_95pct']:.3f})")
+    except (KeyError, OSError):
+        pass
     (out / "readout.json").write_text(json.dumps(res, indent=1))
     print(f"median readout error {res['median_error']:.3f}; repeat correlation {rho:.3f} (needs 0.8)")
     print("GATE 1 PASSED: the same qubits answer each time." if ok else
@@ -278,7 +353,7 @@ def session(cfg, dev, edges, lays, root, msb, yes, simulated=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["cost", "dry", "topology", "first", "pilot1", "select", "pilot2", "session"])
+    ap.add_argument("cmd", choices=["cost", "dry", "tidy", "topology", "first", "pilot1", "select", "pilot2", "session"])
     ap.add_argument("--config", default=str(ROOT / "configs" / "r1_s01.json"))
     ap.add_argument("--topology")
     a = ap.parse_args()
@@ -303,6 +378,14 @@ def main():
         for k in (1, 2):
             session(json.loads((ROOT / "configs" / f"r1_s0{k}.json").read_text()), dev, g.edges, lays, root, True, True, True)
         print("dry run written to", root)
+        return
+    if a.cmd == "tidy":
+        for f in (ROOT / "runs").glob("rigetti_*/task*.json"):
+            d = json.loads(f.read_text())
+            if "calibration" in d["raw"]:
+                d["raw"] = strip_calibration(d["raw"])
+                f.write_text(json.dumps(d, default=str))
+                print("moved the provider export out of", f.relative_to(ROOT))
         return
     if not a.topology:
         sys.exit("--topology is needed")

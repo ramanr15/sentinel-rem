@@ -1,0 +1,8 @@
+{
+ "error_shift_rotated_blocks": 0.06755555555555555,
+ "error_shift_other_blocks": 5.55555555555584e-05,
+ "planned_shift": 0.08,
+ "bell_zz_median": 0.694,
+ "gate2_passed": true,
+ "gate3_passed": true
+}

@@ -90,3 +90,21 @@ def test_output_parser():
     assert rr.ordered({"01": 0.75, "11": 0.25}, 4, False) == {"10": 3, "11": 1}
     with pytest.raises(RuntimeError):
         rr.ordered({"01": 3}, 200, True)
+
+
+def test_verbatim_program_names_every_qubit_inside_the_box():
+    import run_rigetti as rr
+    d = block_design(CFG["design"], SESS[0][0], DEV.edges, 5, True)
+    for lab in ("sent:0", "sent:2", "prod:0", "bell"):
+        v = rr.verbatim(to_qasm(joint_circuit([d], lab, [lab == "bell"], 0.5), d.layout))
+        box = v[v.index("box {"):v.index("}")]
+        assert {f"${q}" for q in d.layout} == set(re.findall(r"\$\d+", box)) and v.count("measure") == 6
+        assert all(x in ("pi", "pi/2") for x in re.findall(r"rx\(([^)]+)\)", v))
+
+
+def test_last_qubit_is_left_out_when_one_is_dead():
+    import run_rigetti as rr
+    e = [x for x in DEV.edges if 8 not in x]
+    q = rr.usable_qubits(e)
+    assert len(q) == 106 and 107 not in q and 8 not in q
+    assert len(rr.usable_qubits(DEV.edges)) == 108
