@@ -1,0 +1,23 @@
+{
+ "docs/PLAN_NATURAL.md": "1d9a698b5ccd788bb7a3b7898174e8746cd8da19c68232450b52e544c8ecb1a9",
+ "scripts/natural_common.py": "30e24108246566b62fc62a1acfcbdbcadbb0fdc3cfd4bd9479024db961fc76fd",
+ "scripts/run_natural.py": "2c4d1113c783febb52b0e1d90e0ab48f61ebacd2102e8ae0cd4ca5a35b30ac12",
+ "scripts/analyze_natural.py": "81f9ba21b868b7853b21529356b73ab759ef23c2daf73a4285990b677b23d4bb",
+ "scripts/warning_baselines.py": "9f06c45e2237abf3c8a4028422906801e0aedc11a4b7417225f2b4da106de154",
+ "scripts/review_replays.py": "6d9aabb456a2b9f8d3bf6f5707be3495ce5a12ca43abbcea06e6af3506a4d6c7",
+ "scripts/fetch_calibration_ids.py": "c6fcfce774295c85fcd25983c65dd0fc45d705a2a98661a5bd83855d89f25679",
+ "scripts/check_hw2_day.py": "e9e8112b55ef499de3aa06f0f07d0f8f4e50d352ddb448e77bebc6d6e43aa401",
+ "scripts/pick_layout.py": "6b9cf03393d463ae2c666cced25ea58fe3965f226c215645e58e4662d1c754c1",
+ "configs/na_g01.json": "815998c0586c366f5c705832c597dd22cd03f6e478acfcb411de06e4dcd36a66",
+ "configs/na_g02.json": "22ca6dd52bffc6fb881b8d29ed024eabeac6c45b72c9ed1a0e77eb5b81a999d8",
+ "configs/na_g03.json": "6e7c2d02c25ed78e12edfa33c3cc44bc650d2e2d1ce9d53a2a7c1a703ae24a29",
+ "configs/na_g04.json": "10d85a1823e82b37284af229ff4096dd5f76c7f453d8be3fd9304cf92a6b1d95",
+ "configs/na_g05.json": "ae913126eb831ce1cf724a946a8be6b591ff201604759962a77b91d913bf12ac",
+ "configs/na_g06.json": "11f385805d7f9c9bcdf52df3cf6beafe1809dd23ca54597a1208ee7449c2731c",
+ "configs/na_g07.json": "528c6f6e3b6beb478b55877522887af3700433700a872fd3d2a5c417f8633d86",
+ "configs/na_g08.json": "3221c68bfa0cf797e9f5ad1910182333696cfea2619ee0f412df69c8e5c3edc1",
+ "configs/na_m01.json": "5c71fc817fdd49c890da6b1498851c3ae1900f57f4492241135a7fcbe1a850ae",
+ "configs/na_m02.json": "13e2390cd4af42f0ec433615fc59f0e1620ff13a1a83505c410f41adb61e8a37",
+ "configs/na_m03.json": "8f2e37916747b5910d061cc6772624aa333aafd5614a3b4beda88452f86b6186",
+ "configs/na_m04.json": "071af143f031c66eef1079eedef4d1b8fe20ff99be3f568e1d565b9d51d8113a"
+}
