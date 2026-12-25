@@ -16,3 +16,5 @@ hashed file or the analysis.
    the device qubit count of 107"). Qubit 8 is disconnected and the platform counts up to the highest
    number named, so qubit 107, a corner of the lattice, is left out of pilot 1 and hence of every
    block. Nothing was measured by the refused task.
+5. The two R1 sessions were never run: each task was charged one credit instead of the listed price.
+   docs/PLAN_R1_SHORT.md replaces them.

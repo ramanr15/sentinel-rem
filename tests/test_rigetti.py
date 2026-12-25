@@ -108,3 +108,14 @@ def test_last_qubit_is_left_out_when_one_is_dead():
     q = rr.usable_qubits(e)
     assert len(q) == 106 and 107 not in q and 8 not in q
     assert len(rr.usable_qubits(DEV.edges)) == 108
+
+
+def test_short_session_fits_the_credits():
+    import run_r1_short as rs
+    cfg = rs.config()
+    blocks = choose_blocks(DEV.edges, ERR, per_session=9, sessions=1, tries=100)[0]
+    ds, tasks = rs.build(cfg, DEV.edges, blocks)
+    assert len(tasks) == 16 and max(t[-1] for t in tasks) * 0.000255 + 0.18 < 2.0
+    from sentinel_rem.acquisition import hidden_change_batch
+    taus = [hidden_change_batch(d) for d in ds]
+    assert taus.count(None) == 2 and set(taus) == {None, 2}
