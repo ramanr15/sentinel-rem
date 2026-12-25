@@ -1,0 +1,7 @@
+{
+ "docs/PLAN_R1.md": "c49f58cce12684a4a756e3e8abc236c871c64629bc0db945192683cffac8d969",
+ "src/sentinel_rem/rigetti.py": "700a7b8fb6335f8f6a7621aacfe9f16ca6cec2c0ee79979d364d169c86295628",
+ "scripts/analyze_r1.py": "e0d5750adc8f613a492268e28ce2f5798c4be042e0c7a6a90db849de305237b2",
+ "configs/r1_s01.json": "b2553b4f65bbf8de2463aba3bf868905eed8ce1317129396bf76af422454735a",
+ "configs/r1_s02.json": "45bb61035f4ece1682ec0f094cf700f9a54bdc47a704b6d9c80d9d1830b0f4e3"
+}

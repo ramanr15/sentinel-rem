@@ -83,3 +83,10 @@ The provider's full calibration exports (per-qubit metrics of whole devices) are
 repository because their redistribution terms are the provider's; derived block scores are in
 `results/calibration_snapshot_*`. No access token or credential is stored anywhere in the
 repository.
+
+## R1 (Rigetti, second provider)
+
+    python -m pytest tests/test_rigetti.py
+    python scripts/power_rigetti.py --p 0.04 0.06 0.08 --campaigns 20
+    python scripts/run_rigetti.py dry
+    python scripts/analyze_r1.py        # after both sessions

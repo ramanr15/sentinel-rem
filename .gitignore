@@ -36,3 +36,4 @@ paper/
 !runs/emerald_*/
 !runs/aborted/
 docs/PAPER_UPDATES_AFTER_HARDWARE.md
+!runs/rigetti_*/
