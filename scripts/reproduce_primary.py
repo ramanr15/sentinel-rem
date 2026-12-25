@@ -1,6 +1,6 @@
 """Regenerate every primary result of the article from the raw counts in runs/ (review request).
 
-One command, in a clean environment set up from requirements-lock.txt:
+One command, in a clean environment set up from requirements-analysis-lock.txt:
 
     python scripts/verify_freeze.py        # the frozen code is unchanged
     python scripts/reproduce_primary.py    # rebuild the primary results
@@ -8,7 +8,7 @@ One command, in a clean environment set up from requirements-lock.txt:
 
 Each step names the article table it feeds. Steps run in order and stop at the first failure.
 Simulation studies are not repeated here (they take hours); each has its own script, listed in
-Supplementary Section S8, with a fixed seed.
+Supplementary Section S9, with a fixed seed.
 """
 import subprocess
 import sys

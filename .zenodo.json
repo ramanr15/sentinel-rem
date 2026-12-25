@@ -1,12 +1,27 @@
 {
-  "title": "SENTINEL-REM: drift-aware readout error mitigation with sequential calibration control (code and IQM Garnet data)",
+  "title": "SENTINEL-REM: code and data for \"Anytime-valid detection of stale readout calibration on cloud quantum processors\"",
   "upload_type": "software",
-  "description": "Code, configurations, raw hardware counts, job identifiers, layout rankings and sealed change batches for the paper 'SENTINEL: drift-aware readout error mitigation with sequential calibration control'. Hardware data from IQM Garnet, 5 to 8 December 2026: six development sessions, the eight-session pre-registered replication E1, three exploratory one-qubit sessions E2, an eight-hour live run, and the Garnet sessions of a prospective certified replication (collected; analysed only when the IQM Emerald sessions are in). Includes simulation configurations, analysis scripts, frozen analysis plans with file hashes, and job and calibration-set identifiers.",
+  "description": "Code, configurations, raw hardware counts, job identifiers, change batches, frozen analysis plans with file hashes, and results for the paper 'Anytime-valid detection of stale readout calibration on cloud quantum processors'. Hardware data from IQM Garnet and IQM Emerald, 5 to 24 December 2026 (every session attempted is listed in results/session_accounting.csv), and one incomplete session on Rigetti Cepheus-1-108Q, 25 December 2026. Provider calibration exports are not included.",
   "creators": [
-    {"name": "H, Rama Krishna Prasadh", "affiliation": "BMS Institute of Technology and Management"},
-    {"name": "R, Raman", "affiliation": "BMS Institute of Technology and Management"}
+    {
+      "name": "H, Rama Krishna Prasadh",
+      "affiliation": "BMS Institute of Technology and Management"
+    },
+    {
+      "name": "R, Raman",
+      "affiliation": "BMS Institute of Technology and Management"
+    }
   ],
   "license": "MIT",
-  "keywords": ["quantum computing", "readout error mitigation", "drift detection", "e-values", "IQM Garnet", "Qiskit"],
-  "access_right": "open"
+  "keywords": [
+    "quantum computing",
+    "readout error mitigation",
+    "drift detection",
+    "e-values",
+    "IQM Garnet",
+    "IQM Emerald",
+    "Qiskit"
+  ],
+  "access_right": "open",
+  "version": "2.1.0"
 }
