@@ -1,5 +1,5 @@
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
-\caption{Every hardware session attempted, and three planned sessions that were moved before submission: date of first submission (UTC), provider calibration set, programme and role, status, and the reason for any exclusion or replacement (\texttt{scripts/session\_accounting.py}; full table with the analyses using each session in \texttt{results/session\_accounting.csv})}\label{tab:accounting}\\
+\caption{Every IQM session attempted, and three planned sessions that were moved before submission: date of first submission (UTC), provider calibration set, programme and role, status, and the reason for any exclusion or replacement (\texttt{scripts/session\_accounting.py}; full table with the analyses using each session in \texttt{results/session\_accounting.csv})}\label{tab:accounting}\\
 \toprule Session & Date & Cal.\ set & Programme / role & Status & Reason\\ \midrule \endfirsthead
 \toprule Session & Date & Cal.\ set & Programme / role & Status & Reason\\ \midrule \endhead
 garnet\_s1 & 12-05 & not retrievable & development / development & valid & \\
@@ -84,6 +84,7 @@ emerald\_e16\_m02b & 12-24 & 09e67ddd & E16 channel-local restarts / prospective
 emerald\_e16\_m03b & 12-24 & 09e67ddd & E16 channel-local restarts / prospective, primary for E16 & valid & \\
 garnet\_e13\_live\_b & 12-24 & 092df1e6 & E13 natural drift / primary for natural drift & valid & \\
 garnet\_e16\_g02 & 12-24 & 092df1e6 & E16 channel-local restarts / prospective, primary for E16 & valid & \\
+garnet\_na\_g01 & 12-25 & 7e0a2ceb & natural drift, 12 sessions (PLAN\_NATURAL) / prospective, primary for natural drift & valid & checks before submission passed; no endpoint computed before the last session\\
 emerald\_e14\_m02 &  &  & E14 QAOA (programme 3) / prospective, secondary & never submitted & planned on Emerald D, which had no readout data on 23 and 24 Dec; run as e14\_m02b on Emerald B (docs/DEVIATIONS\_HW3.md)\\
 emerald\_e16\_m02 &  &  & E16 channel-local restarts / prospective, primary for E16 & never submitted & planned on Emerald C, not usable on 23 and 24 Dec; run as e16\_m02b on Emerald B (docs/DEVIATIONS\_E16.md)\\
 emerald\_e16\_m03 &  &  & E16 channel-local restarts / prospective, primary for E16 & never submitted & planned on Emerald D, not usable on 23 and 24 Dec; run as e16\_m03b on Emerald B (docs/DEVIATIONS\_E16.md)\\

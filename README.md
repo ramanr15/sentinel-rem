@@ -30,7 +30,7 @@ The last command rebuilds every primary table from the counts in `runs/` in abou
 
 ## Hardware sessions
 `results/session_accounting.csv` lists every IQM session attempted, with its programme, calibration set, status
-and the reason for any exclusion or replacement (natural-drift sessions are added when that programme ends).
+and the reason for any exclusion or replacement.
 
 * **IQM Garnet and Emerald**: development sessions, two confirmatory periods, and later programmes
   (`PLAN_CERTIFIED`, `PLAN_HW2`, `PLAN_HW3`, `PLAN_E16`, `PLAN_RERUNS`).

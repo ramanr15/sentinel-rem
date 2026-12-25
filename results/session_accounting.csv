@@ -71,6 +71,7 @@ garnet_e8_s04,garnet,2026-12-13,07812df3,E8 preparation check,"prospective, seco
 garnet_e9_s01,garnet,2026-12-13,07812df3,E9 QAOA,"prospective, secondary",valid,day check verified,QAOA table
 garnet_e9_s02,garnet,2026-12-13,07812df3,E9 QAOA,"prospective, secondary",valid,day check verified,QAOA table
 garnet_live1,garnet,2026-12-08,71340e4b,live run,operational,valid,,live-run description
+garnet_na_g01,garnet,2026-12-25,7e0a2ceb,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
 garnet_p2_g01,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical
 garnet_p2_g02,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical
 garnet_p2_g03,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical

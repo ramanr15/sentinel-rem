@@ -39,6 +39,7 @@ RULES = [  # (pattern, programme, role, analyses)
     (r"emerald_p2_m0[1-4]r$", "second period", "primary", "period-2 test with reruns (after the cut-off); clustered; hierarchical"),
     (r"emerald_e14_m02b$", "E14 QAOA (programme 3)", "prospective, secondary", "QAOA analysis (replaces e14_m02; DEVIATIONS_HW3 section 2)"),
     (r"garnet_e13_live_[ab]$", "E13 natural drift", "primary for natural drift", "E13 descriptive analysis (N1 to N3)"),
+    (r"garnet_na_g0[1-8]$|emerald_na_m0[1-4]$", "natural drift, 12 sessions (PLAN_NATURAL)", "prospective, primary for natural drift", "scripts/analyze_natural.py, run once after the last session"),
     (r"garnet_e16_g0[12]$|emerald_e16_m0[1-3]b?$", "E16 channel-local restarts", "prospective, primary for E16", "E16 analysis, run once on all five sessions"),
 ]
 STATUS = {
@@ -72,6 +73,8 @@ for d in sorted((ROOT / "runs").iterdir()):
     date = dt.datetime.fromtimestamp(min(j["submitted"] for j in jobs), dt.timezone.utc).strftime("%Y-%m-%d") if jobs else LIVE.get(d.name, "")
     cal = sorted({v[:8] for v in json.loads((d / "calibration_ids.json").read_text()).values() if v}) if (d / "calibration_ids.json").exists() else []
     st, why = STATUS.get(d.name, ("valid", ""))
+    if "_na_" in d.name and st == "valid":
+        why = "checks before submission passed; no endpoint computed before the last session"
     if d.name in audit and st == "valid":
         why = "day check verified" if audit[d.name]["verified"] else "day check not on record"
     rows.append({"session": d.name, "device": d.name.split("_")[0], "date_utc": date, "calibration_set": " ".join(cal) or ("not recorded" if (d / "counts.json").exists() else "not retrievable"),
@@ -94,7 +97,7 @@ df.to_csv(ROOT / "results" / "session_accounting.csv", index=False)
 esc = lambda s: str(s).replace("_", r"\_").replace("&", r"\&").replace(">", "$>$")
 R = r">{\raggedright\arraybackslash}"
 lines = [r"\begin{longtable}{@{}" + "".join(R + f"p{{{w}\\textwidth}}" for w in (0.17, 0.06, 0.09, 0.2, 0.12, 0.29)) + "@{}}",
-         r"\caption{Every hardware session attempted, and three planned sessions that were moved before submission: date of first submission (UTC), provider calibration set, programme and role, status, and the reason for any exclusion or replacement (\texttt{scripts/session\_accounting.py}; full table with the analyses using each session in \texttt{results/session\_accounting.csv})}\label{tab:accounting}\\",
+         r"\caption{Every IQM session attempted, and three planned sessions that were moved before submission: date of first submission (UTC), provider calibration set, programme and role, status, and the reason for any exclusion or replacement (\texttt{scripts/session\_accounting.py}; full table with the analyses using each session in \texttt{results/session\_accounting.csv})}\label{tab:accounting}\\",
          r"\toprule Session & Date & Cal.\ set & Programme / role & Status & Reason\\ \midrule \endfirsthead",
          r"\toprule Session & Date & Cal.\ set & Programme / role & Status & Reason\\ \midrule \endhead"]
 for r in sorted(rows, key=lambda r: (r["date_utc"] or "9999", r["session"])):

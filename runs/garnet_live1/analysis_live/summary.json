@@ -1,0 +1,66 @@
+{
+ "timing": {
+  "turnaround_s": [
+   34.245463609695435,
+   1909.475287437439
+  ],
+  "controller_ms_median": 4.200699999273638,
+  "mitigation_ms_median": 33.32629999931669,
+  "return_to_action_s_max": 0.17776775360107422,
+  "action_to_next_submit_s_min": 4.033192873001099,
+  "next_batch_used_updated_calibration": true,
+  "certified_alarms_online": [
+   23
+  ],
+  "plugin_alarms_online": [
+   19
+  ]
+ },
+ "batches": 24,
+ "hours": 8.001145492460992,
+ "turnaround_s_median": 34.245463609695435,
+ "provider_recalibrations_at_batches": [],
+ "alarms": {
+  "sentinel": [
+   19
+  ],
+  "sentinel_exact": [
+   21
+  ],
+  "sentinel_certified": [
+   23
+  ]
+ },
+ "alarms_within_one_batch_of_recalibration": {
+  "sentinel": [],
+  "sentinel_exact": [],
+  "sentinel_certified": []
+ },
+ "alarms_not_near_recalibration_per_hour": {
+  "sentinel": 0.12498210424272888,
+  "sentinel_exact": 0.12498210424272888,
+  "sentinel_certified": 0.12498210424272888
+ },
+ "e1_range": [
+  0.03125,
+  0.050416666666666665
+ ],
+ "error_trend_vs_hours": {
+  "static": {
+   "slope_per_hour": 0.00027361187427161777,
+   "p": 0.7583942453347762
+  },
+  "sentinel": {
+   "slope_per_hour": -9.866750952423171e-05,
+   "p": 0.9151406721215902
+  }
+ },
+ "mean_error": {
+  "static": 0.0693985327067874,
+  "sentinel": 0.0694934284250185,
+  "window3_alarm": 0.06950507201283007,
+  "window3": 0.06962705241754354
+ },
+ "static_minus_sentinel_mean": -9.489571823111341e-05,
+ "batches_sentinel_better": 13
+}
