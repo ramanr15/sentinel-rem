@@ -1,0 +1,95 @@
+{
+ "tasks_done": 13,
+ "tasks_planned": 16,
+ "calibration_snapshots": [
+  "2026-12-25T06:02:03+00:00"
+ ],
+ "minutes": 13.0,
+ "blocks_changed": 7,
+ "blocks_sham": 2,
+ "alarms_before_change": 4,
+ "alarms_batch2_changed": 4,
+ "alarms_batch2_sham": 1,
+ "max_log_stat_no_change": 410.2163662147759,
+ "min_log_stat_changed": -Infinity,
+ "threshold": 6.907755278982137,
+ "error_shift_changed": [
+  0.0787989417989418,
+  0.06555555555555556,
+  0.09677777777777778
+ ],
+ "error_shift_sham": [
+  0.009888888888888892,
+  -0.029370370370370366
+ ],
+ "mean_readout_error": 0.058066872427983536,
+ "batch1": {
+  "bell_sentinel_certified": 0.1287744027741969,
+  "bell_static": 0.12122804648903937,
+  "bell_unmitigated": 0.13615954415954415,
+  "product_sentinel_certified": 0.14079888966647014,
+  "product_static": 0.13568977794064835,
+  "product_unmitigated": 0.1450240738379539
+ },
+ "held_out_batch1_all": {
+  "unmitigated": 0.29119088319088315,
+  "static": 0.19881405814562908,
+  "sentinel_certified": 0.199961798772116
+ },
+ "held_out_batch2_changed": {
+  "unmitigated": 0.4606739926739927,
+  "static": 0.3895045526160407,
+  "sentinel_certified": 0.19328760629192754
+ },
+ "held_out_batch2_sham": {
+  "unmitigated": 0.2888717948717948,
+  "static": 0.1706241049963481,
+  "sentinel_certified": 0.1642010108610098
+ },
+ "held_out_blocks_favouring": "7 of 7",
+ "held_out_difference": [
+  0.1962169463241132,
+  0.07454814326934689,
+  0.27675798565587745
+ ],
+ "neighbour_dependence": {
+  "P10_neighbours_0_median": 0.025,
+  "P10_neighbours_1_median": 0.06941666666666667,
+  "P10_neighbours_1_max": 0.8078333333333333,
+  "P10_neighbours_0_max": 0.08283333333333333,
+  "P01_neighbours_1_median": 0.043,
+  "P01_neighbours_0_median": 0.04658333333333333,
+  "qubits": 54,
+  "qubits_P10_effect_over_0.02": 32,
+  "qubits_P10_effect_over_0.10": 18,
+  "blocks_with_P10_effect_over_0.10": 7,
+  "channels_z_over_4_before_change": 7,
+  "of_channels": 216,
+  "of_which_checkerboard": 7,
+  "dispersion_uniform_sentinels": 1.6622933649335976,
+  "dispersion_checkerboard": 17.287191167922586,
+  "largest_abs_z_uniform": 3.9421989577351715,
+  "blocks_with_big_z": [
+   2,
+   3,
+   4,
+   5,
+   8
+  ],
+  "blocks_alarmed_before": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "changed_alarmed_batch2_of_those_quiet_before": "4 of 4",
+  "model_state_P01_rule_of_the_paper": {
+   "MODEL-INSUFFICIENT": 4,
+   "INSUFFICIENT-EVIDENCE": 4,
+   "MODEL-ADEQUATE": 1
+  },
+  "model_state_same_rule_on_P10": {
+   "MODEL-INSUFFICIENT": 9
+  }
+ }
+}

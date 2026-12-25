@@ -18,3 +18,6 @@ hashed file or the analysis.
    block. Nothing was measured by the refused task.
 5. The two R1 sessions were never run: each task was charged one credit instead of the listed price.
    docs/PLAN_R1_SHORT.md replaces them.
+6. The R1-short session of 25 December 2026 stopped after 13 of 16 tasks (insufficient credits). As its
+   plan requires it is reported as incomplete and not tested. `scripts/analyze_r1_partial.py`,
+   written after the session stopped, describes what was obtained; every number in it is exploratory.

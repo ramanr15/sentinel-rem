@@ -90,3 +90,7 @@ repository.
     python scripts/power_rigetti.py --p 0.04 0.06 0.08 --campaigns 20
     python scripts/run_rigetti.py dry
     python scripts/analyze_r1.py        # after both sessions
+
+## R1-short (incomplete Rigetti session)
+
+    python scripts/analyze_r1_partial.py    # results/rigetti_r1_partial, exploratory
