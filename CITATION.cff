@@ -11,7 +11,7 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-05"
 license: MIT
-repository-code: "https://github.com/RamaOp/sentinel-rem"
+repository-code: "https://github.com/ramanr15/sentinel-rem"
 keywords:
   - quantum computing
   - readout error mitigation

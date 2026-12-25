@@ -1,5 +1,5 @@
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
-\caption{Every hardware session attempted: date of first submission (UTC), provider calibration set, programme and role, status, and the reason for any exclusion or replacement (\texttt{scripts/session\_accounting.py}; full table with the analyses using each session in \texttt{results/session\_accounting.csv})}\label{tab:accounting}\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\caption{Every hardware session attempted, and three planned sessions that were moved before submission: date of first submission (UTC), provider calibration set, programme and role, status, and the reason for any exclusion or replacement (\texttt{scripts/session\_accounting.py}; full table with the analyses using each session in \texttt{results/session\_accounting.csv})}\label{tab:accounting}\\
 \toprule Session & Date & Cal.\ set & Programme / role & Status & Reason\\ \midrule \endfirsthead
 \toprule Session & Date & Cal.\ set & Programme / role & Status & Reason\\ \midrule \endhead
 garnet\_s1 & 12-05 & not retrievable & development / development & valid & \\
@@ -19,6 +19,9 @@ garnet\_e2\_s02 & 12-06 & not retrievable & E2 one-qubit change / exploratory & 
 garnet\_e2\_s03 & 12-06 & not retrievable & E2 one-qubit change / exploratory & valid & \\
 garnet\_s5 & 12-06 & not retrievable & development / development & valid & \\
 garnet\_s6 & 12-06 & not retrievable & development / development & valid & \\
+garnet\_corrmit1 & 12-08 & not recorded & correlated readout / exploratory & valid & \\
+garnet\_corrmit2 & 12-08 & not recorded & correlated readout / exploratory & valid & \\
+garnet\_coupling1 & 12-08 & not recorded & correlated readout / exploratory & valid & \\
 garnet\_e1\_s09 & 12-08 & 71340e4b & certified prospective / primary & valid & \\
 garnet\_e1\_s10 & 12-08 & 71340e4b & certified prospective / primary & valid & \\
 garnet\_e1\_s11 & 12-08 & 71340e4b & certified prospective / primary & valid & \\
@@ -27,6 +30,7 @@ garnet\_e1\_s13 & 12-08 & 71340e4b & certified prospective / primary & valid & \
 garnet\_e1\_s14 & 12-08 & 71340e4b & certified prospective / primary & valid & \\
 garnet\_e1\_s15 & 12-08 & 71340e4b & certified prospective / primary & valid & \\
 garnet\_e1\_s16 & 12-08 & 71340e4b & certified prospective / primary & valid & \\
+garnet\_live1 & 12-08 & 71340e4b & live run / operational & valid & \\
 garnet\_e7\_s01 & 12-09 & eb2ec373 & E7 deeper circuits / exploratory & valid & \\
 garnet\_e7\_s02 & 12-09 & eb2ec373 & E7 deeper circuits / exploratory & valid & \\
 garnet\_e7\_s03 & 12-09 & eb2ec373 & E7 deeper circuits / exploratory & valid & \\
@@ -60,7 +64,7 @@ garnet\_p2\_g01 & 12-13 & 07812df3 & second period / primary & valid & day check
 garnet\_p2\_g02 & 12-13 & 07812df3 & second period / primary & valid & day check verified\\
 garnet\_p2\_g03 & 12-13 & 07812df3 & second period / primary & valid & day check verified\\
 garnet\_p2\_g04 & 12-13 & 07812df3 & second period / primary & valid & day check verified\\
-emerald\_p2\_m01 & 12-16 & 16766f7d & second period / primary & excluded (A3) & device readout swap, rates up to 0.995; frozen test reported; rerun pending as p2\_m01r\\
+emerald\_p2\_m01 & 12-16 & 16766f7d & second period / primary & excluded (rate $>$ 0.5) & device readout swap, rates up to 0.995; frozen test reported; rerun pending as p2\_m01r\\
 garnet\_e14\_g01 & 12-16 & 8cdf6551 & E14 QAOA (programme 3) / prospective, secondary & valid & day check verified\\
 garnet\_e14\_g02 & 12-16 & 8cdf6551 & E14 QAOA (programme 3) / prospective, secondary & valid & day check verified\\
 garnet\_e14\_g03 & 12-16 & 8cdf6551 & E14 QAOA (programme 3) / prospective, secondary & valid & day check verified\\
@@ -73,17 +77,19 @@ garnet\_e10\_s01r & 12-22 & a28552f3 & E10-E12 other changes / exploratory & val
 garnet\_e10\_s02r & 12-22 & a28552f3 & E10-E12 other changes / exploratory & valid (replacement) & audited rerun, guard passed\\
 emerald\_e16\_m01 & 12-23 & 023d35ff & E16 channel-local restarts / prospective, primary for E16 & valid & \\
 emerald\_p2\_m02r & 12-23 & 023d35ff & second period / primary & valid & day check verified\\
+garnet\_e13\_live\_a & 12-23 & d46ea140 & E13 natural drift / primary for natural drift & valid & \\
 garnet\_e16\_g01 & 12-23 & d46ea140 & E16 channel-local restarts / prospective, primary for E16 & valid & \\
 emerald\_e14\_m02b & 12-24 & 09e67ddd & E14 QAOA (programme 3) / prospective, secondary & valid & day check verified\\
 emerald\_e16\_m02b & 12-24 & 09e67ddd & E16 channel-local restarts / prospective, primary for E16 & valid & \\
 emerald\_e16\_m03b & 12-24 & 09e67ddd & E16 channel-local restarts / prospective, primary for E16 & valid & \\
+garnet\_e13\_live\_b & 12-24 & 092df1e6 & E13 natural drift / primary for natural drift & valid & \\
 garnet\_e16\_g02 & 12-24 & 092df1e6 & E16 channel-local restarts / prospective, primary for E16 & valid & \\
+emerald\_e14\_m02 &  &  & E14 QAOA (programme 3) / prospective, secondary & never submitted & planned on Emerald D, which had no readout data on 23 and 24 Dec; run as e14\_m02b on Emerald B (docs/DEVIATIONS\_HW3.md)\\
+emerald\_e16\_m02 &  &  & E16 channel-local restarts / prospective, primary for E16 & never submitted & planned on Emerald C, not usable on 23 and 24 Dec; run as e16\_m02b on Emerald B (docs/DEVIATIONS\_E16.md)\\
+emerald\_e16\_m03 &  &  & E16 channel-local restarts / prospective, primary for E16 & never submitted & planned on Emerald D, not usable on 23 and 24 Dec; run as e16\_m03b on Emerald B (docs/DEVIATIONS\_E16.md)\\
 emerald\_em\_s04 (first attempt) &  &  & certified prospective / primary & aborted & credits ran out after the calibration job; set aside unanalysed and rerun whole\\
 emerald\_p2\_m01r &  &  & second period / primary & pending & rerun pending (block A not usable 23-24 Dec; cut-off 31 Dec)\\
 emerald\_p2\_m03r &  &  & second period / primary & pending & rerun pending (block C not usable 23-24 Dec; cut-off 31 Dec)\\
 emerald\_p2\_m04r &  &  & second period / primary & pending & rerun pending (block D not usable 23-24 Dec; cut-off 31 Dec)\\
-garnet\_e13\_live\_a &  & d46ea140 & E13 natural drift / primary for natural drift & valid & \\
-garnet\_e13\_live\_b &  & 092df1e6 & E13 natural drift / primary for natural drift & valid & \\
-garnet\_live1 &  & 71340e4b & live run / operational & valid & \\
 \bottomrule
 \end{longtable}

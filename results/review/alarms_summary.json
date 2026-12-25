@@ -1,0 +1,13 @@
+{
+ "sessions": 75,
+ "split: early": [
+  "garnet_e8_s03"
+ ],
+ "split: missed": [
+  "garnet_e8_s03"
+ ],
+ "split: change batch, confirmatory": 12,
+ "pooled: early": [],
+ "pooled: missed": [],
+ "pooled: change batch, confirmatory": 16
+}

@@ -1,0 +1,148 @@
+{
+ "as first analysed": {
+  "pairs": 41,
+  "pairs_using_replaced_session": 23,
+  "calibration_sets": 12,
+  "means": {
+   "carried": 0.0629,
+   "fresh": 0.0587,
+   "certified": 0.0592,
+   "pooled": 0.0592,
+   "bank_no_alarm": 0.0595,
+   "recal_after_alarm_split": 0.0605,
+   "recal_if_first_batch_split": 0.0608,
+   "recal_after_alarm_pooled": 0.0606,
+   "recal_if_first_batch_pooled": 0.0608,
+   "excess": 0.0042
+  },
+  "certified_better_pairs": 28,
+  "certified_better_calsets": 12,
+  "split: alarm in first batch": 9,
+  "split: alarm": {
+   "pairs": 13,
+   "calsets": 8,
+   "excess": 0.011,
+   "ci95_pairs": [
+    0.0051,
+    0.0195
+   ],
+   "ci95_calset_bootstrap": [
+    0.0051,
+    0.0213
+   ]
+  },
+  "split: no alarm": {
+   "pairs": 28,
+   "calsets": 7,
+   "excess": 0.0011,
+   "ci95_pairs": [
+    0.0002,
+    0.0023
+   ],
+   "ci95_calset_bootstrap": [
+    0.0003,
+    0.0034
+   ]
+  },
+  "pooled: alarm in first batch": 9,
+  "pooled: alarm": {
+   "pairs": 14,
+   "calsets": 8,
+   "excess": 0.0101,
+   "ci95_pairs": [
+    0.0044,
+    0.0182
+   ],
+   "ci95_calset_bootstrap": [
+    0.0044,
+    0.02
+   ]
+  },
+  "pooled: no alarm": {
+   "pairs": 27,
+   "calsets": 8,
+   "excess": 0.0011,
+   "ci95_pairs": [
+    0.0003,
+    0.0024
+   ],
+   "ci95_calset_bootstrap": [
+    0.0004,
+    0.0047
+   ]
+  }
+ },
+ "audited sessions only": {
+  "pairs": 37,
+  "pairs_using_replaced_session": 0,
+  "calibration_sets": 10,
+  "means": {
+   "carried": 0.0642,
+   "fresh": 0.0595,
+   "certified": 0.0601,
+   "pooled": 0.0601,
+   "bank_no_alarm": 0.0604,
+   "recal_after_alarm_split": 0.0616,
+   "recal_if_first_batch_split": 0.0619,
+   "recal_after_alarm_pooled": 0.0617,
+   "recal_if_first_batch_pooled": 0.0619,
+   "excess": 0.0047
+  },
+  "certified_better_pairs": 29,
+  "certified_better_calsets": 10,
+  "split: alarm in first batch": 8,
+  "split: alarm": {
+   "pairs": 12,
+   "calsets": 7,
+   "excess": 0.0116,
+   "ci95_pairs": [
+    0.0053,
+    0.0207
+   ],
+   "ci95_calset_bootstrap": [
+    0.0052,
+    0.0232
+   ]
+  },
+  "split: no alarm": {
+   "pairs": 25,
+   "calsets": 5,
+   "excess": 0.0014,
+   "ci95_pairs": [
+    0.0005,
+    0.0027
+   ],
+   "ci95_calset_bootstrap": [
+    0.0,
+    0.0038
+   ]
+  },
+  "pooled: alarm in first batch": 8,
+  "pooled: alarm": {
+   "pairs": 13,
+   "calsets": 7,
+   "excess": 0.0106,
+   "ci95_pairs": [
+    0.0046,
+    0.0192
+   ],
+   "ci95_calset_bootstrap": [
+    0.0045,
+    0.0213
+   ]
+  },
+  "pooled: no alarm": {
+   "pairs": 24,
+   "calsets": 6,
+   "excess": 0.0015,
+   "ci95_pairs": [
+    0.0006,
+    0.0029
+   ],
+   "ci95_calset_bootstrap": [
+    0.0003,
+    0.006
+   ]
+  }
+ }
+}

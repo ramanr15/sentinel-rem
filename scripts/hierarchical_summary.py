@@ -58,16 +58,31 @@ def block_level(df):
 
 
 def mixed(df, group):
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        f = smf.mixedlm("d ~ 1", df, groups=df[group]).fit(reml=True)
-    est, se = float(f.fe_params["Intercept"]), float(f.bse_fe["Intercept"])
-    k = df[group].nunique()
+    """Random-intercept model by REML, profiled over the ratio r = between/within variance.
+
+    statsmodels' MixedLM was used here before. With the block as the group the between-block variance
+    is zero (a singular fit), and its standard error is then unreliable (0.0113 instead of 0.0048); the
+    script silenced the warning. The profile below has no such failure and reports the singular case."""
+    y = df.d.values
+    g = [y[(df[group] == u).values] for u in sorted(df[group].unique())]
+    N, k = len(y), len(g)
+
+    def fit(r):
+        w = np.array([len(x) / (1 + r * len(x)) for x in g]); m = np.array([x.mean() for x in g])
+        mu = (w * m).sum() / w.sum()
+        ss = sum(((x - x.mean()) ** 2).sum() for x in g) + (w * (m - mu) ** 2).sum()
+        s2 = ss / (N - 1)
+        ll = -0.5 * ((N - 1) * np.log(s2) + sum(np.log(1 + r * len(x)) for x in g) + np.log(w.sum()))
+        return ll, mu, np.sqrt(s2 / w.sum()), s2
+
+    grid = np.concatenate([[0.0], np.logspace(-6, 3, 4000)])
+    r = grid[int(np.argmax([fit(x)[0] for x in grid]))]
+    _, est, se, s2 = fit(r)
     q = stats.t.ppf(0.975, k - 1)  # conservative: t with (units - 1) degrees of freedom
-    return {"group": group, "units": int(k), "mean_effect": round(est, 4), "se": round(se, 4),
-            "ci95_t_units_minus_1": [round(est - q * se, 4), round(est + q * se, 4)],
-            "between_unit_sd": round(float(np.sqrt(max(f.cov_re.iloc[0, 0], 0.0))), 4),
-            "within_unit_sd": round(float(np.sqrt(f.scale)), 4)}
+    return {"group": group, "units": int(k), "mean_effect": round(float(est), 4), "se": round(float(se), 4),
+            "ci95_t_units_minus_1": [round(float(est - q * se), 4), round(float(est + q * se), 4)],
+            "between_unit_sd": round(float(np.sqrt(r * s2)), 4), "within_unit_sd": round(float(np.sqrt(s2)), 4),
+            "singular": bool(r == 0)}
 
 
 def nested(df):
@@ -95,10 +110,10 @@ def analyse(df):
     return out
 
 
-res = {"all 23 sessions": analyse(s), "audited 20 sessions": analyse(s[~s.run.isin(UNAUDITED)]),
+res = {"first period, 16 sessions": analyse(s[s.period == 1]), "all 23 sessions": analyse(s), "audited 20 sessions": analyse(s[~s.run.isin(UNAUDITED)]),
        "note": "post hoc; block is the primary unit; the audited subset leaves out emerald_p2_m02-m04 until their reruns are in"}
 (ROOT / "results" / "hierarchical_summary.json").write_text(json.dumps(res, indent=1) + "\n")
-for k in ("all 23 sessions", "audited 20 sessions"):
+for k in ("first period, 16 sessions", "all 23 sessions", "audited 20 sessions"):
     r = res[k]
     print(k, r["block_level"], r["mixed_block"], r["mixed_calset"], r["nested_device_calset_block"], sep="\n  ")
     lo = r["leave_one_out"]

@@ -1,0 +1,12 @@
+controller,mean,worst
+window,1.588,2.292
+fixed forgetting,1.367,1.897
+window + plug-in alarm,1.18,1.51
+sentinel_noreset,1.178,1.613
+sentinel,1.056,1.129
+certified_split,1.122,1.377
+certified_pooled,1.077,1.175
+window3,1.497,1.994
+forget0.8,1.714,3.253
+window3_alarm,1.29,1.88
+forget0.3,1.454,2.389

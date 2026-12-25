@@ -1,5 +1,5 @@
 session,device,date_utc,calibration_set,programme,role,status,reason,analyses
-emerald_e14_m01,emerald,2026-12-17,a3348199,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,not yet analysed (waits for e14_m02)
+emerald_e14_m01,emerald,2026-12-17,a3348199,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,QAOA analysis (scripts/analyze_e14_final.py)
 emerald_e14_m02b,emerald,2026-12-24,09e67ddd,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,QAOA analysis (replaces e14_m02; DEVIATIONS_HW3 section 2)
 emerald_e16_m01,emerald,2026-12-23,023d35ff,E16 channel-local restarts,"prospective, primary for E16",valid,,"E16 analysis, run once on all five sessions"
 emerald_e16_m02b,emerald,2026-12-24,09e67ddd,E16 channel-local restarts,"prospective, primary for E16",valid,,"E16 analysis, run once on all five sessions"
@@ -12,11 +12,14 @@ emerald_em_s05,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,
 emerald_em_s06,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
 emerald_em_s07,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
 emerald_em_s08,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
-emerald_p2_m01,emerald,2026-12-16,16766f7d,second period,primary,excluded (A3),"device readout swap, rates up to 0.995; frozen test reported; rerun pending as p2_m01r",period-2 test; clustered; hierarchical
+emerald_p2_m01,emerald,2026-12-16,16766f7d,second period,primary,excluded (rate > 0.5),"device readout swap, rates up to 0.995; frozen test reported; rerun pending as p2_m01r",period-2 test; clustered; hierarchical
 emerald_p2_m02,emerald,2026-12-13,b578d9a8,second period,primary,replaced,no day check on record; ran under earlier calibration set; replaced by p2_m02r (day check verified),period-2 test; clustered; hierarchical
 emerald_p2_m02r,emerald,2026-12-23,023d35ff,second period,primary,valid,day check verified,period-2 test with reruns (after the cut-off); clustered; hierarchical
 emerald_p2_m03,emerald,2026-12-13,c4624b70,second period,primary,pending replacement,no day check on record; rerun p2_m03r,period-2 test; clustered; hierarchical
 emerald_p2_m04,emerald,2026-12-13,c4624b70,second period,primary,pending replacement,no day check on record; rerun p2_m04r,period-2 test; clustered; hierarchical
+garnet_corrmit1,garnet,2026-12-08,not recorded,correlated readout,exploratory,valid,,coupling and pair-model rounds
+garnet_corrmit2,garnet,2026-12-08,not recorded,correlated readout,exploratory,valid,,coupling and pair-model rounds
+garnet_coupling1,garnet,2026-12-08,not recorded,correlated readout,exploratory,valid,,coupling and pair-model rounds
 garnet_e10_s01,garnet,2026-12-12,a013d180,E10-E12 other changes,exploratory,replaced,no day check on record; replaced by e10_s01r,other-changes table
 garnet_e10_s01r,garnet,2026-12-22,a28552f3,E10-E12 other changes,exploratory,valid (replacement),"audited rerun, guard passed",other-changes table
 garnet_e10_s02,garnet,2026-12-12,a013d180,E10-E12 other changes,exploratory,replaced,no day check on record; replaced by e10_s02r,other-changes table
@@ -28,12 +31,12 @@ garnet_e11_s03,garnet,2026-12-13,07812df3,E10-E12 other changes,exploratory,vali
 garnet_e12_s01,garnet,2026-12-13,07812df3,E10-E12 other changes,exploratory,valid,day check verified,other-changes table
 garnet_e12_s02,garnet,2026-12-13,07812df3,E10-E12 other changes,exploratory,valid,day check verified,other-changes table
 garnet_e12_s03,garnet,2026-12-13,07812df3,E10-E12 other changes,exploratory,valid,day check verified,other-changes table
-garnet_e13_live_a,garnet,,d46ea140,E13 natural drift,primary for natural drift,valid,,E13 descriptive analysis (N1 to N3)
-garnet_e13_live_b,garnet,,092df1e6,E13 natural drift,primary for natural drift,valid,,E13 descriptive analysis (N1 to N3)
-garnet_e14_g01,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,not yet analysed (waits for e14_m02)
-garnet_e14_g02,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,not yet analysed (waits for e14_m02)
-garnet_e14_g03,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,not yet analysed (waits for e14_m02)
-garnet_e14_g04,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,not yet analysed (waits for e14_m02)
+garnet_e13_live_a,garnet,2026-12-23,d46ea140,E13 natural drift,primary for natural drift,valid,,E13 descriptive analysis (N1 to N3)
+garnet_e13_live_b,garnet,2026-12-24,092df1e6,E13 natural drift,primary for natural drift,valid,,E13 descriptive analysis (N1 to N3)
+garnet_e14_g01,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,QAOA analysis (scripts/analyze_e14_final.py)
+garnet_e14_g02,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,QAOA analysis (scripts/analyze_e14_final.py)
+garnet_e14_g03,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,QAOA analysis (scripts/analyze_e14_final.py)
+garnet_e14_g04,garnet,2026-12-16,8cdf6551,E14 QAOA (programme 3),"prospective, secondary",valid,day check verified,QAOA analysis (scripts/analyze_e14_final.py)
 garnet_e15_s01,garnet,2026-12-19,35704f93,E15 mid-circuit,exploratory,valid,day check verified,E15 analysis
 garnet_e15_s02,garnet,2026-12-19,35704f93,E15 mid-circuit,exploratory,valid,day check verified,E15 analysis
 garnet_e15_s03,garnet,2026-12-19,35704f93,E15 mid-circuit,exploratory,valid,day check verified,E15 analysis
@@ -67,7 +70,7 @@ garnet_e8_s03,garnet,2026-12-13,07812df3,E8 preparation check,"prospective, seco
 garnet_e8_s04,garnet,2026-12-13,07812df3,E8 preparation check,"prospective, secondary",valid,day check verified,E8 table; false-alarm count
 garnet_e9_s01,garnet,2026-12-13,07812df3,E9 QAOA,"prospective, secondary",valid,day check verified,QAOA table
 garnet_e9_s02,garnet,2026-12-13,07812df3,E9 QAOA,"prospective, secondary",valid,day check verified,QAOA table
-garnet_live1,garnet,,71340e4b,live run,operational,valid,,live-run description
+garnet_live1,garnet,2026-12-08,71340e4b,live run,operational,valid,,live-run description
 garnet_p2_g01,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical
 garnet_p2_g02,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical
 garnet_p2_g03,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical
@@ -82,3 +85,6 @@ emerald_em_s04 (first attempt),emerald,,,certified prospective,primary,aborted,c
 emerald_p2_m01r,emerald,,,second period,primary,pending,rerun pending (block A not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
 emerald_p2_m03r,emerald,,,second period,primary,pending,rerun pending (block C not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
 emerald_p2_m04r,emerald,,,second period,primary,pending,rerun pending (block D not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
+emerald_e14_m02,emerald,,,E14 QAOA (programme 3),"prospective, secondary",never submitted,"planned on Emerald D, which had no readout data on 23 and 24 Dec; run as e14_m02b on Emerald B (docs/DEVIATIONS_HW3.md)",none
+emerald_e16_m02,emerald,,,E16 channel-local restarts,"prospective, primary for E16",never submitted,"planned on Emerald C, not usable on 23 and 24 Dec; run as e16_m02b on Emerald B (docs/DEVIATIONS_E16.md)",none
+emerald_e16_m03,emerald,,,E16 channel-local restarts,"prospective, primary for E16",never submitted,"planned on Emerald D, not usable on 23 and 24 Dec; run as e16_m03b on Emerald B (docs/DEVIATIONS_E16.md)",none

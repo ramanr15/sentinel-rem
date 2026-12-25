@@ -40,7 +40,8 @@ def main():
         tau = json.loads((run / "injection_sealed.json").read_text())["change_batch"]
         al = det[(det.alarm == True) & (det.t >= tau)].t  # noqa: E712
         ta = int(al.min()) if len(al) else None
-        p = df[(df.t >= tau) & df.kind.isin(["product", "bell"])].copy()
+        # sessions with a TREX arm return TREX rows whatever only_policies says: keep the certified arm only
+        p = df[(df.t >= tau) & df.kind.isin(["product", "bell"]) & (df.policy == "sentinel_certified")].copy()
         p["run"], p["device"], p["tau"], p["alarm_batch"] = r, r.split("_")[0], tau, ta
         rows.append(p)
         print(r, flush=True)

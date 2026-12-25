@@ -1,0 +1,150 @@
+{
+ "all": {
+  "certified": {
+   "flagged": 13,
+   "excess_flagged": 0.011,
+   "excess_not": 0.0011,
+   "worst_missed": 0.0144,
+   "error_if_recalibrated": 0.0605,
+   "difference": 0.01,
+   "ci95": [
+    0.0036,
+    0.0204
+   ],
+   "leave_one_set_out": [
+    0.0064,
+    0.0113
+   ],
+   "largest_pair": 0.0537,
+   "flagged_mean_without_it": 0.0075
+  },
+  "pooled": {
+   "flagged": 14,
+   "excess_flagged": 0.0101,
+   "excess_not": 0.0011,
+   "worst_missed": 0.0144,
+   "error_if_recalibrated": 0.0606,
+   "difference": 0.009,
+   "ci95": [
+    0.0021,
+    0.0194
+   ],
+   "leave_one_set_out": [
+    0.0056,
+    0.0111
+   ],
+   "largest_pair": 0.0537,
+   "flagged_mean_without_it": 0.0068
+  },
+  "plugin": {
+   "flagged": 17,
+   "excess_flagged": 0.0093,
+   "excess_not": 0.0006,
+   "worst_missed": 0.0035,
+   "error_if_recalibrated": 0.06,
+   "difference": 0.0088,
+   "ci95": [
+    0.0037,
+    0.0177
+   ],
+   "leave_one_set_out": [
+    0.006,
+    0.0096
+   ],
+   "largest_pair": 0.0537,
+   "flagged_mean_without_it": 0.0066
+  },
+  "fisher": {
+   "flagged": 20,
+   "excess_flagged": 0.0079,
+   "excess_not": 0.0007,
+   "worst_missed": 0.0035,
+   "error_if_recalibrated": 0.0598,
+   "difference": 0.0072,
+   "ci95": [
+    0.0026,
+    0.0153
+   ],
+   "leave_one_set_out": [
+    0.0048,
+    0.009
+   ],
+   "largest_pair": 0.0537,
+   "flagged_mean_without_it": 0.0055
+  }
+ },
+ "audited": {
+  "certified": {
+   "flagged": 12,
+   "excess_flagged": 0.0116,
+   "excess_not": 0.0014,
+   "worst_missed": 0.0144,
+   "error_if_recalibrated": 0.0616,
+   "difference": 0.0102,
+   "ci95": [
+    0.0036,
+    0.0221
+   ],
+   "leave_one_set_out": [
+    0.0064,
+    0.0119
+   ],
+   "largest_pair": 0.0537,
+   "flagged_mean_without_it": 0.0078
+  },
+  "pooled": {
+   "flagged": 13,
+   "excess_flagged": 0.0106,
+   "excess_not": 0.0015,
+   "worst_missed": 0.0144,
+   "error_if_recalibrated": 0.0617,
+   "difference": 0.0091,
+   "ci95": [
+    0.0011,
+    0.0211
+   ],
+   "leave_one_set_out": [
+    0.0055,
+    0.0117
+   ],
+   "largest_pair": 0.0537,
+   "flagged_mean_without_it": 0.007
+  },
+  "plugin": {
+   "flagged": 20,
+   "excess_flagged": 0.0078,
+   "excess_not": 0.0011,
+   "worst_missed": 0.0039,
+   "error_if_recalibrated": 0.061,
+   "difference": 0.0067,
+   "ci95": [
+    0.0016,
+    0.0167
+   ],
+   "leave_one_set_out": [
+    0.0042,
+    0.0104
+   ],
+   "largest_pair": 0.0537,
+   "flagged_mean_without_it": 0.0053
+  },
+  "fisher": {
+   "flagged": 16,
+   "excess_flagged": 0.0096,
+   "excess_not": 0.0009,
+   "worst_missed": 0.0039,
+   "error_if_recalibrated": 0.0608,
+   "difference": 0.0087,
+   "ci95": [
+    0.0037,
+    0.0188
+   ],
+   "leave_one_set_out": [
+    0.0058,
+    0.0103
+   ],
+   "largest_pair": 0.0537,
+   "flagged_mean_without_it": 0.0067
+  }
+ }
+}

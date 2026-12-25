@@ -1,7 +1,7 @@
 {
  "coverage": {
   "bell": 0.9319,
-  "product": 0.902
+  "product": 0.918
  },
  "coverage_by_batch": {
   "bell | after alarm": [
@@ -17,34 +17,34 @@
    52
   ],
   "product | after alarm": [
-   0.904,
-   2678
+   0.921,
+   2418
   ],
   "product | alarm batch": [
-   0.908,
-   468
+   0.918,
+   416
   ],
   "product | before alarm": [
-   0.838,
-   130
+   0.856,
+   104
   ]
  },
  "coverage_by_weight": {
   "bell | weight 1": 0.916,
   "bell | weight 2": 0.946,
-  "product | weight 1": 0.879,
-  "product | weight 2": 0.922
+  "product | weight 1": 0.906,
+  "product | weight 2": 0.928
  },
  "cross_device_calibration": {
   "product: tune garnet, evaluate emerald": {
-   "kappa": 1.37,
+   "kappa": 1.16,
    "raw_coverage": 0.9289,
-   "calibrated_coverage": 0.9889
+   "calibrated_coverage": 0.9628
   },
   "product: tune emerald, evaluate garnet": {
    "kappa": 1.09,
-   "raw_coverage": 0.8783,
-   "calibrated_coverage": 0.9047
+   "raw_coverage": 0.906,
+   "calibrated_coverage": 0.9352
   },
   "bell: tune garnet, evaluate emerald": {
    "kappa": 1.156,

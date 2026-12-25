@@ -1,4 +1,159 @@
 {
+ "first period, 16 sessions": {
+  "block_level": {
+   "sessions": 16,
+   "blocks": 5,
+   "favouring": 5,
+   "signflip_p": 0.03125,
+   "mean_difference": 0.0206,
+   "t95": [
+    0.0089,
+    0.0323
+   ],
+   "mean_relative_reduction": 0.223
+  },
+  "mixed_block": {
+   "group": "blk",
+   "units": 5,
+   "mean_effect": 0.0222,
+   "se": 0.0051,
+   "ci95_t_units_minus_1": [
+    0.0081,
+    0.0363
+   ],
+   "between_unit_sd": 0.0084,
+   "within_unit_sd": 0.0123,
+   "singular": false
+  },
+  "mixed_calset": {
+   "group": "calset",
+   "units": 2,
+   "mean_effect": 0.026,
+   "se": 0.0091,
+   "ci95_t_units_minus_1": [
+    -0.0892,
+    0.1412
+   ],
+   "between_unit_sd": 0.0121,
+   "within_unit_sd": 0.0118,
+   "singular": false
+  },
+  "nested_device_calset_block": {
+   "model": "device / calibration set / block",
+   "mean_effect": 0.026,
+   "se": 0.0077,
+   "ci95_t_1df": [
+    -0.0718,
+    0.1238
+   ],
+   "vc_sd": {
+    "blk": 0.0008,
+    "calset": 0.0111
+   },
+   "residual_sd": 0.0119
+  },
+  "leave_one_out": {
+   "without device emerald": {
+    "sessions": 8,
+    "blocks": 1,
+    "favouring": 1,
+    "signflip_p": 0.5,
+    "mean_difference": 0.0351,
+    "t95": [
+     NaN,
+     NaN
+    ]
+   },
+   "without device garnet": {
+    "sessions": 8,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.017,
+    "t95": [
+     0.0081,
+     0.0258
+    ]
+   },
+   "without block A": {
+    "sessions": 14,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0218,
+    "t95": [
+     0.0051,
+     0.0384
+    ]
+   },
+   "without block B": {
+    "sessions": 14,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.021,
+    "t95": [
+     0.0038,
+     0.0383
+    ]
+   },
+   "without block C": {
+    "sessions": 14,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0199,
+    "t95": [
+     0.0028,
+     0.037
+    ]
+   },
+   "without block D": {
+    "sessions": 14,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0232,
+    "t95": [
+     0.0097,
+     0.0367
+    ]
+   },
+   "without block E": {
+    "sessions": 8,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.017,
+    "t95": [
+     0.0081,
+     0.0258
+    ]
+   },
+   "without calibration set emerald:b578d9a8": {
+    "sessions": 8,
+    "blocks": 1,
+    "favouring": 1,
+    "signflip_p": 0.5,
+    "mean_difference": 0.0351,
+    "t95": [
+     NaN,
+     NaN
+    ]
+   },
+   "without calibration set garnet:71340e4b": {
+    "sessions": 8,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.017,
+    "t95": [
+     0.0081,
+     0.0258
+    ]
+   }
+  }
+ },
  "all 23 sessions": {
   "block_level": {
    "sessions": 23,
@@ -15,26 +170,28 @@
   "mixed_block": {
    "group": "blk",
    "units": 5,
-   "mean_effect": 0.0312,
-   "se": 0.0113,
+   "mean_effect": 0.0313,
+   "se": 0.0048,
    "ci95_t_units_minus_1": [
-    -0.0002,
-    0.0626
+    0.018,
+    0.0446
    ],
-   "between_unit_sd": 0.0014,
-   "within_unit_sd": 0.023
+   "between_unit_sd": 0.0,
+   "within_unit_sd": 0.023,
+   "singular": true
   },
   "mixed_calset": {
    "group": "calset",
    "units": 4,
    "mean_effect": 0.0313,
-   "se": 0.0047,
+   "se": 0.0048,
    "ci95_t_units_minus_1": [
-    0.0163,
-    0.0462
+    0.016,
+    0.0465
    ],
-   "between_unit_sd": 0.0003,
-   "within_unit_sd": 0.023
+   "between_unit_sd": 0.0,
+   "within_unit_sd": 0.023,
+   "singular": true
   },
   "nested_device_calset_block": {
    "model": "device / calibration set / block",
@@ -191,13 +348,14 @@
    "group": "blk",
    "units": 5,
    "mean_effect": 0.0231,
-   "se": 0.0058,
+   "se": 0.0053,
    "ci95_t_units_minus_1": [
-    0.007,
-    0.0391
+    0.0084,
+    0.0377
    ],
    "between_unit_sd": 0.0077,
-   "within_unit_sd": 0.0152
+   "within_unit_sd": 0.0152,
+   "singular": false
   },
   "mixed_calset": {
    "group": "calset",
@@ -206,10 +364,11 @@
    "se": 0.0059,
    "ci95_t_units_minus_1": [
     0.0021,
-    0.0532
+    0.0531
    ],
    "between_unit_sd": 0.0083,
-   "within_unit_sd": 0.0151
+   "within_unit_sd": 0.0151,
+   "singular": false
   },
   "nested_device_calset_block": {
    "model": "device / calibration set / block",

@@ -1,0 +1,50 @@
+{
+ "14%": {
+  "static": 0.0948,
+  "sentinel_certified": 0.0748,
+  "sentinel_certified_pooled": 0.0757,
+  "wins_of_16_mean_over_draws": 14.95,
+  "wins_range": [
+   14,
+   16
+  ],
+  "missed_split": 10.55,
+  "missed_pooled": 4.9
+ },
+ "25%": {
+  "static": 0.0948,
+  "sentinel_certified": 0.0717,
+  "sentinel_certified_pooled": 0.0715,
+  "wins_of_16_mean_over_draws": 15.15,
+  "wins_range": [
+   14,
+   16
+  ],
+  "missed_split": 4.25,
+  "missed_pooled": 0.8
+ },
+ "40%": {
+  "static": 0.0949,
+  "sentinel_certified": 0.0699,
+  "sentinel_certified_pooled": 0.0696,
+  "wins_of_16_mean_over_draws": 15.05,
+  "wins_range": [
+   14,
+   16
+  ],
+  "missed_split": 0.05,
+  "missed_pooled": 0.0
+ },
+ "57%": {
+  "static": 0.0948,
+  "sentinel_certified": 0.0688,
+  "sentinel_certified_pooled": 0.0684,
+  "wins_of_16_mean_over_draws": 16.0,
+  "wins_range": [
+   16,
+   16
+  ],
+  "missed_split": 0.0,
+  "missed_pooled": 0.0
+ }
+}
