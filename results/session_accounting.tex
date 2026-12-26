@@ -46,7 +46,7 @@ garnet\_e10\_s01 & 12-12 & a013d180 & E10-E12 other changes / exploratory & repl
 garnet\_e10\_s02 & 12-12 & a013d180 & E10-E12 other changes / exploratory & replaced & no day check on record; replaced by e10\_s02r\\
 emerald\_p2\_m02 & 12-13 & b578d9a8 & second period / primary & replaced & no day check on record; ran under earlier calibration set; replaced by p2\_m02r (day check verified)\\
 emerald\_p2\_m03 & 12-13 & c4624b70 & second period / primary & pending replacement & no day check on record; rerun p2\_m03r\\
-emerald\_p2\_m04 & 12-13 & c4624b70 & second period / primary & pending replacement & no day check on record; rerun p2\_m04r\\
+emerald\_p2\_m04 & 12-13 & c4624b70 & second period / primary & pending replacement & no day check on record; rerun as p2\_m04r\\
 garnet\_e10\_s03 & 12-13 & 07812df3 & E10-E12 other changes / exploratory & valid & day check verified\\
 garnet\_e11\_s01 & 12-13 & 07812df3 & E10-E12 other changes / exploratory & valid & day check verified\\
 garnet\_e11\_s02 & 12-13 & 07812df3 & E10-E12 other changes / exploratory & valid & day check verified\\
@@ -64,7 +64,7 @@ garnet\_p2\_g01 & 12-13 & 07812df3 & second period / primary & valid & day check
 garnet\_p2\_g02 & 12-13 & 07812df3 & second period / primary & valid & day check verified\\
 garnet\_p2\_g03 & 12-13 & 07812df3 & second period / primary & valid & day check verified\\
 garnet\_p2\_g04 & 12-13 & 07812df3 & second period / primary & valid & day check verified\\
-emerald\_p2\_m01 & 12-16 & 16766f7d & second period / primary & excluded (rate $>$ 0.5) & device readout swap, rates up to 0.995; frozen test reported; rerun pending as p2\_m01r\\
+emerald\_p2\_m01 & 12-16 & 16766f7d & second period / primary & excluded (rate $>$ 0.5) & device readout swap, rates up to 0.995; frozen test reported; rerun as p2\_m01r\\
 garnet\_e14\_g01 & 12-16 & 8cdf6551 & E14 QAOA (programme 3) / prospective, secondary & valid & day check verified\\
 garnet\_e14\_g02 & 12-16 & 8cdf6551 & E14 QAOA (programme 3) / prospective, secondary & valid & day check verified\\
 garnet\_e14\_g03 & 12-16 & 8cdf6551 & E14 QAOA (programme 3) / prospective, secondary & valid & day check verified\\
@@ -84,13 +84,15 @@ emerald\_e16\_m02b & 12-24 & 09e67ddd & E16 channel-local restarts / prospective
 emerald\_e16\_m03b & 12-24 & 09e67ddd & E16 channel-local restarts / prospective, primary for E16 & valid & \\
 garnet\_e13\_live\_b & 12-24 & 092df1e6 & E13 natural drift / primary for natural drift & valid & \\
 garnet\_e16\_g02 & 12-24 & 092df1e6 & E16 channel-local restarts / prospective, primary for E16 & valid & \\
+emerald\_p2\_m01r & 12-25 & 868ebd6a & second period / primary & run, not yet analysed & rerun of p2\_m01; checks before submission passed; analysis after the 31 Dec cut-off\\
+emerald\_p2\_m04r & 12-25 & 868ebd6a & second period / primary & run, not yet analysed & rerun of p2\_m04; checks before submission passed; analysis after the 31 Dec cut-off\\
 garnet\_na\_g01 & 12-25 & 7e0a2ceb & natural drift, 12 sessions (PLAN\_NATURAL) / prospective, primary for natural drift & valid & checks before submission passed; no endpoint computed before the last session\\
+emerald\_na\_m01 & 12-26 & 7733fe8f & natural drift, 12 sessions (PLAN\_NATURAL) / prospective, primary for natural drift & valid & checks before submission passed; no endpoint computed before the last session\\
+garnet\_na\_g02 & 12-26 & 3fe71d48 & natural drift, 12 sessions (PLAN\_NATURAL) / prospective, primary for natural drift & valid & checks before submission passed; no endpoint computed before the last session\\
 emerald\_e14\_m02 &  &  & E14 QAOA (programme 3) / prospective, secondary & never submitted & planned on Emerald D, which had no readout data on 23 and 24 Dec; run as e14\_m02b on Emerald B (docs/DEVIATIONS\_HW3.md)\\
 emerald\_e16\_m02 &  &  & E16 channel-local restarts / prospective, primary for E16 & never submitted & planned on Emerald C, not usable on 23 and 24 Dec; run as e16\_m02b on Emerald B (docs/DEVIATIONS\_E16.md)\\
 emerald\_e16\_m03 &  &  & E16 channel-local restarts / prospective, primary for E16 & never submitted & planned on Emerald D, not usable on 23 and 24 Dec; run as e16\_m03b on Emerald B (docs/DEVIATIONS\_E16.md)\\
 emerald\_em\_s04 (first attempt) &  &  & certified prospective / primary & aborted & credits ran out after the calibration job; set aside unanalysed and rerun whole\\
-emerald\_p2\_m01r &  &  & second period / primary & pending & rerun pending (block A not usable 23-24 Dec; cut-off 31 Dec)\\
-emerald\_p2\_m03r &  &  & second period / primary & pending & rerun pending (block C not usable 23-24 Dec; cut-off 31 Dec)\\
-emerald\_p2\_m04r &  &  & second period / primary & pending & rerun pending (block D not usable 23-24 Dec; cut-off 31 Dec)\\
+emerald\_p2\_m03r &  &  & second period / primary & pending & rerun pending (block C not usable on any day checked, 23 to 26 Dec; cut-off 31 Dec)\\
 \bottomrule
 \end{longtable}

@@ -1,5 +1,8 @@
 # Reproducing the paper from the archived data
 
+**Until 1 January 2027, do not run section 2 on the full `runs/` folder: it would analyse two reruns before
+their cut-off (`docs/PLAN_RERUNS.md`).**
+
 Everything below runs on a laptop without quantum hardware or an IQM token: every hardware
 result is recomputed from the raw counts in `runs/`.
 
@@ -73,6 +76,10 @@ shows any difference.
 Each simulation script states its seed and output file in its header; for example
 `python scripts/method_comparison.py`, `scripts/robustness_matrix.py`,
 `scripts/delay_bound_check.py`, `scripts/production_bound_check.py`.
+Row-level outputs over about 100 KB are not stored; the summaries next to them are. Rerun the script
+to rebuild the rows (`memory_study.py`, `memory_bank_variants.py`, `integrated_error.py`,
+`natural_drift_envelope.py`, `coverage_calibration.py`, `certified_coverage_breakdown.py`,
+`power_hardware.py`). `memory_holdout.py` needs the rows of `memory_study.py`.
 
 ## 5. Frozen plans
 `python scripts/verify_freeze_e16.py` checks every frozen plan, config and analysis script
@@ -80,8 +87,7 @@ against its recorded hash (programmes 2 and 3, reruns, E16).
 
 ## 6. Not distributed
 The provider's full calibration exports (per-qubit metrics of whole devices) are not in the
-repository because their redistribution terms are the provider's; derived block scores are in
-`results/calibration_snapshot_*`. No access token or credential is stored anywhere in the
+repository because their redistribution terms are the provider's. No access token or credential is stored anywhere in the
 repository.
 
 ## R1 (Rigetti, second provider)

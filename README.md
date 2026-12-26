@@ -43,7 +43,9 @@ and the reason for any exclusion or replacement.
 * Statement numbers in the code and plans follow an earlier draft of the article; the supplement gives the
   correspondence.
 * Per-session records of the simulation studies are not stored. Each script regenerates them from a fixed
-  seed. The tag `v2.1.0` keeps the repository as it was before superseded outputs were removed.
+  seed. The tag `v2.1.0` keeps the files removed since: row-level
+  simulation outputs, superseded replays and the command sheets of finished programmes (`docs/RUN_*.md`)
+  that some plans mention.
 * New hardware sessions need an IQM Resonance account. The token is read from the environment and is never
   stored in a file (`docs/HARDWARE_GUIDE.md`).
 

@@ -12,11 +12,14 @@ emerald_em_s05,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,
 emerald_em_s06,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
 emerald_em_s07,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
 emerald_em_s08,emerald,2026-12-12,b578d9a8,certified prospective,primary,valid,,certified replication; clustered; hierarchical
-emerald_p2_m01,emerald,2026-12-16,16766f7d,second period,primary,excluded (rate > 0.5),"device readout swap, rates up to 0.995; frozen test reported; rerun pending as p2_m01r",period-2 test; clustered; hierarchical
+emerald_na_m01,emerald,2026-12-26,7733fe8f,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
+emerald_p2_m01,emerald,2026-12-16,16766f7d,second period,primary,excluded (rate > 0.5),"device readout swap, rates up to 0.995; frozen test reported; rerun as p2_m01r",period-2 test; clustered; hierarchical
+emerald_p2_m01r,emerald,2026-12-25,868ebd6a,second period,primary,"run, not yet analysed",rerun of p2_m01; checks before submission passed; analysis after the 31 Dec cut-off,period-2 test with reruns (after the cut-off); clustered; hierarchical
 emerald_p2_m02,emerald,2026-12-13,b578d9a8,second period,primary,replaced,no day check on record; ran under earlier calibration set; replaced by p2_m02r (day check verified),period-2 test; clustered; hierarchical
 emerald_p2_m02r,emerald,2026-12-23,023d35ff,second period,primary,valid,day check verified,period-2 test with reruns (after the cut-off); clustered; hierarchical
 emerald_p2_m03,emerald,2026-12-13,c4624b70,second period,primary,pending replacement,no day check on record; rerun p2_m03r,period-2 test; clustered; hierarchical
-emerald_p2_m04,emerald,2026-12-13,c4624b70,second period,primary,pending replacement,no day check on record; rerun p2_m04r,period-2 test; clustered; hierarchical
+emerald_p2_m04,emerald,2026-12-13,c4624b70,second period,primary,pending replacement,no day check on record; rerun as p2_m04r,period-2 test; clustered; hierarchical
+emerald_p2_m04r,emerald,2026-12-25,868ebd6a,second period,primary,"run, not yet analysed",rerun of p2_m04; checks before submission passed; analysis after the 31 Dec cut-off,period-2 test with reruns (after the cut-off); clustered; hierarchical
 garnet_corrmit1,garnet,2026-12-08,not recorded,correlated readout,exploratory,valid,,coupling and pair-model rounds
 garnet_corrmit2,garnet,2026-12-08,not recorded,correlated readout,exploratory,valid,,coupling and pair-model rounds
 garnet_coupling1,garnet,2026-12-08,not recorded,correlated readout,exploratory,valid,,coupling and pair-model rounds
@@ -72,6 +75,7 @@ garnet_e9_s01,garnet,2026-12-13,07812df3,E9 QAOA,"prospective, secondary",valid,
 garnet_e9_s02,garnet,2026-12-13,07812df3,E9 QAOA,"prospective, secondary",valid,day check verified,QAOA table
 garnet_live1,garnet,2026-12-08,71340e4b,live run,operational,valid,,live-run description
 garnet_na_g01,garnet,2026-12-25,7e0a2ceb,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
+garnet_na_g02,garnet,2026-12-26,3fe71d48,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
 garnet_p2_g01,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical
 garnet_p2_g02,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical
 garnet_p2_g03,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical
@@ -83,9 +87,7 @@ garnet_s4,garnet,2026-12-05,not retrievable,development,development,valid,,none 
 garnet_s5,garnet,2026-12-06,not retrievable,development,development,valid,,none (shaped the protocol)
 garnet_s6,garnet,2026-12-06,not retrievable,development,development,valid,,none (shaped the protocol)
 emerald_em_s04 (first attempt),emerald,,,certified prospective,primary,aborted,credits ran out after the calibration job; set aside unanalysed and rerun whole,none
-emerald_p2_m01r,emerald,,,second period,primary,pending,rerun pending (block A not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
-emerald_p2_m03r,emerald,,,second period,primary,pending,rerun pending (block C not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
-emerald_p2_m04r,emerald,,,second period,primary,pending,rerun pending (block D not usable 23-24 Dec; cut-off 31 Dec),will enter on completion
+emerald_p2_m03r,emerald,,,second period,primary,pending,"rerun pending (block C not usable on any day checked, 23 to 26 Dec; cut-off 31 Dec)",will enter on completion
 emerald_e14_m02,emerald,,,E14 QAOA (programme 3),"prospective, secondary",never submitted,"planned on Emerald D, which had no readout data on 23 and 24 Dec; run as e14_m02b on Emerald B (docs/DEVIATIONS_HW3.md)",none
 emerald_e16_m02,emerald,,,E16 channel-local restarts,"prospective, primary for E16",never submitted,"planned on Emerald C, not usable on 23 and 24 Dec; run as e16_m02b on Emerald B (docs/DEVIATIONS_E16.md)",none
 emerald_e16_m03,emerald,,,E16 channel-local restarts,"prospective, primary for E16",never submitted,"planned on Emerald D, not usable on 23 and 24 Dec; run as e16_m03b on Emerald B (docs/DEVIATIONS_E16.md)",none
