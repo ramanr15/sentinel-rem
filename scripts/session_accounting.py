@@ -45,16 +45,17 @@ RULES = [  # (pattern, programme, role, analyses)
 STATUS = {
     "emerald_p2_m01": ("excluded (rate > 0.5)", "device readout swap, rates up to 0.995; frozen test reported; rerun as p2_m01r"),
     "emerald_p2_m02": ("replaced", "no day check on record; ran under earlier calibration set; replaced by p2_m02r (day check verified)"),
-    "emerald_p2_m03": ("pending replacement", "no day check on record; rerun p2_m03r"),
+    "emerald_p2_m03": ("pending replacement", "no day check on record; rerun as p2_m03r"),
     "emerald_p2_m04": ("pending replacement", "no day check on record; rerun as p2_m04r"),
     "emerald_p2_m01r": ("run, not yet analysed", "rerun of p2_m01; checks before submission passed; analysis after the 31 Dec cut-off"),
     "emerald_p2_m04r": ("run, not yet analysed", "rerun of p2_m04; checks before submission passed; analysis after the 31 Dec cut-off"),
+    "emerald_p2_m03r": ("run, not yet analysed", "rerun of p2_m03; checks before submission passed; analysis after the 31 Dec cut-off"),
     "garnet_e10_s01": ("replaced", "no day check on record; replaced by e10_s01r"),
     "garnet_e10_s02": ("replaced", "no day check on record; replaced by e10_s02r"),
     "garnet_e10_s01r": ("valid (replacement)", "audited rerun, guard passed"),
     "garnet_e10_s02r": ("valid (replacement)", "audited rerun, guard passed"),
 }
-PENDING = [("emerald_p2_m03r", "second period", "primary", "rerun pending (block C not usable on any day checked, 23 to 26 Dec; cut-off 31 Dec)")]
+PENDING = []
 MOVED = [("emerald_e14_m02", "E14 QAOA (programme 3)", "prospective, secondary", "planned on Emerald D, which had no readout data on 23 and 24 Dec; run as e14_m02b on Emerald B (docs/DEVIATIONS_HW3.md)"),
          ("emerald_e16_m02", "E16 channel-local restarts", "prospective, primary for E16", "planned on Emerald C, not usable on 23 and 24 Dec; run as e16_m02b on Emerald B (docs/DEVIATIONS_E16.md)"),
          ("emerald_e16_m03", "E16 channel-local restarts", "prospective, primary for E16", "planned on Emerald D, not usable on 23 and 24 Dec; run as e16_m03b on Emerald B (docs/DEVIATIONS_E16.md)")]

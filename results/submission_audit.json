@@ -30,6 +30,16 @@
   "verified": false
  },
  {
+  "run": "emerald_p2_m01r",
+  "calibration_set": [
+   "868ebd6a"
+  ],
+  "block": "A",
+  "passing_check_under_this_set": true,
+  "new_set_rule_ok": true,
+  "verified": true
+ },
+ {
   "run": "emerald_p2_m02",
   "calibration_set": [
    "b578d9a8"
@@ -60,6 +70,16 @@
   "verified": false
  },
  {
+  "run": "emerald_p2_m03r",
+  "calibration_set": [
+   "8e6e1934"
+  ],
+  "block": "C",
+  "passing_check_under_this_set": true,
+  "new_set_rule_ok": true,
+  "verified": true
+ },
+ {
   "run": "emerald_p2_m04",
   "calibration_set": [
    "c4624b70"
@@ -68,6 +88,16 @@
   "passing_check_under_this_set": false,
   "new_set_rule_ok": true,
   "verified": false
+ },
+ {
+  "run": "emerald_p2_m04r",
+  "calibration_set": [
+   "868ebd6a"
+  ],
+  "block": "D",
+  "passing_check_under_this_set": true,
+  "new_set_rule_ok": true,
+  "verified": true
  },
  {
   "run": "garnet_e10_s01",
