@@ -1,0 +1,49 @@
+n,rule,delta,share,sessions
+6,pooled certified,0.0,0.0,2000
+6,"pooled certified, shrinking (first segment)",0.0,0.0,2000
+6,"repeated Fisher, calibration block, 1% per batch",0.0,0.127,2000
+6,"repeated Fisher, all earlier counts, 1% per batch",0.0,0.165,2000
+6,"repeated Fisher, calibration block, 2.4% per session",0.0,0.016,2000
+6,"repeated Fisher, all earlier counts, 2.4% per session",0.0,0.015,2000
+6,pooled certified,0.02,0.0375,2000
+6,"pooled certified, shrinking (first segment)",0.02,0.0305,2000
+6,"repeated Fisher, calibration block, 1% per batch",0.02,0.263,1909
+6,"repeated Fisher, all earlier counts, 1% per batch",0.02,0.3443,1891
+6,"repeated Fisher, calibration block, 2.4% per session",0.02,0.077,1987
+6,"repeated Fisher, all earlier counts, 2.4% per session",0.02,0.1139,1984
+6,pooled certified,0.04,0.941,2000
+6,"pooled certified, shrinking (first segment)",0.04,0.9285,2000
+6,"repeated Fisher, calibration block, 1% per batch",0.04,0.8675,1887
+6,"repeated Fisher, all earlier counts, 1% per batch",0.04,0.9634,1886
+6,"repeated Fisher, calibration block, 2.4% per session",0.04,0.6021,1988
+6,"repeated Fisher, all earlier counts, 2.4% per session",0.04,0.7878,1989
+6,pooled certified,0.08,1.0,2000
+6,"pooled certified, shrinking (first segment)",0.08,1.0,2000
+6,"repeated Fisher, calibration block, 1% per batch",0.08,1.0,1912
+6,"repeated Fisher, all earlier counts, 1% per batch",0.08,1.0,1872
+6,"repeated Fisher, calibration block, 2.4% per session",0.08,1.0,1997
+6,"repeated Fisher, all earlier counts, 2.4% per session",0.08,1.0,1994
+54,pooled certified,0.0,0.0,1000
+54,"pooled certified, shrinking (first segment)",0.0,0.0,1000
+54,"repeated Fisher, calibration block, 1% per batch",0.0,0.138,1000
+54,"repeated Fisher, all earlier counts, 1% per batch",0.0,0.166,1000
+54,"repeated Fisher, calibration block, 2.4% per session",0.0,0.014,1000
+54,"repeated Fisher, all earlier counts, 2.4% per session",0.0,0.011,1000
+54,pooled certified,0.02,0.017,1000
+54,"pooled certified, shrinking (first segment)",0.02,0.012,1000
+54,"repeated Fisher, calibration block, 1% per batch",0.02,0.1084,941
+54,"repeated Fisher, all earlier counts, 1% per batch",0.02,0.1304,943
+54,"repeated Fisher, calibration block, 2.4% per session",0.02,0.0211,994
+54,"repeated Fisher, all earlier counts, 2.4% per session",0.02,0.0252,993
+54,pooled certified,0.04,0.881,1000
+54,"pooled certified, shrinking (first segment)",0.04,0.865,1000
+54,"repeated Fisher, calibration block, 1% per batch",0.04,0.6347,958
+54,"repeated Fisher, all earlier counts, 1% per batch",0.04,0.8081,959
+54,"repeated Fisher, calibration block, 2.4% per session",0.04,0.3729,995
+54,"repeated Fisher, all earlier counts, 2.4% per session",0.04,0.5136,993
+54,pooled certified,0.08,1.0,1000
+54,"pooled certified, shrinking (first segment)",0.08,1.0,1000
+54,"repeated Fisher, calibration block, 1% per batch",0.08,1.0,943
+54,"repeated Fisher, all earlier counts, 1% per batch",0.08,1.0,950
+54,"repeated Fisher, calibration block, 2.4% per session",0.08,0.999,991
+54,"repeated Fisher, all earlier counts, 2.4% per session",0.08,1.0,989

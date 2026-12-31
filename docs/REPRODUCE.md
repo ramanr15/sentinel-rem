@@ -76,6 +76,8 @@ shows any difference.
 Each simulation script states its seed and output file in its header; for example
 `python scripts/method_comparison.py`, `scripts/robustness_matrix.py`,
 `scripts/delay_bound_check.py`, `scripts/production_bound_check.py`.
+`python scripts/repeated_test_baseline.py` compares the pooled certified test with Fisher's exact test repeated
+after every batch (post hoc; about seven minutes; `results/review/repeated_test_baseline.csv`).
 Row-level outputs over about 100 KB are not stored; the summaries next to them are. Rerun the script
 to rebuild the rows (`memory_study.py`, `memory_bank_variants.py`, `integrated_error.py`,
 `natural_drift_envelope.py`, `coverage_calibration.py`, `certified_coverage_breakdown.py`,
