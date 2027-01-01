@@ -23,6 +23,7 @@ STEPS = [
       "--out", "results/certified_prospective"]),
     ("Second-period frozen test (evidence hierarchy, second row)", ["scripts/analyze_hw2.py", "period2", "--runs",
       *[f"runs/garnet_p2_g0{k}" for k in range(1, 5)], *[f"runs/emerald_p2_m0{k}" for k in range(1, 5)]]),
+    ("Second period with the four reruns (planned after the miss)", ["scripts/analyze_reruns.py", "period2"]),
     ("Clustered summary by block, calibration set and device", ["scripts/clustered_summary.py"]),
     ("Hierarchical, leave-one-out and audited-subset analyses", ["scripts/hierarchical_summary.py"]),
     ("Strongest conventional design replayed on the same counts", ["scripts/strong_baseline_replay.py"]),

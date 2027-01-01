@@ -13,10 +13,13 @@ emerald_em_s06,5,[5],False,0.0,[5],False,0
 emerald_em_s07,6,[6],False,0.0,[6],False,0
 emerald_em_s08,6,[6],False,0.0,[6],False,0
 emerald_p2_m01,5,[5],False,0.0,[5],False,0
+emerald_p2_m01r,5,[5],False,0.0,[5],False,0
 emerald_p2_m02,8,[8],False,0.0,[8],False,0
 emerald_p2_m02r,8,[8],False,0.0,[8],False,0
 emerald_p2_m03,5,[5],False,0.0,[5],False,0
+emerald_p2_m03r,5,[5],False,0.0,[5],False,0
 emerald_p2_m04,6,[6],False,0.0,[6],False,0
+emerald_p2_m04r,6,[6],False,0.0,[6],False,0
 garnet_e10_s01,6,[7],False,1.0,[6],False,0
 garnet_e10_s01r,6,[7],False,1.0,[6],False,0
 garnet_e10_s02,8,[8],False,0.0,[8],False,0

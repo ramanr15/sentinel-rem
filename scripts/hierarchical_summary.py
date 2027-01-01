@@ -8,7 +8,9 @@ Reports
   2. leave-one-unit-out: drop each device, each block and each calibration set in turn and
      recompute the block-level result;
   3. the audited subset: the same analyses without the three second-period Emerald sessions
-     whose day check is not on record (docs/PLAN_RERUNS.md), until their reruns replace them.
+     whose day check is not on record (docs/PLAN_RERUNS.md);
+  4. the audited set: the first period and the second period with its four reruns
+     (results/certified_period2_reruns), 24 sessions.
 
     python scripts/hierarchical_summary.py
 Output: results/hierarchical_summary.json
@@ -32,7 +34,9 @@ UNAUDITED = {"emerald_p2_m02", "emerald_p2_m03", "emerald_p2_m04"}
 a = pd.read_csv(ROOT / "results/certified_prospective/sessions.csv").assign(period=1)
 b = pd.read_csv(ROOT / "results/certified_period2/sessions.csv").assign(period=2)
 b = b[b.run != "emerald_p2_m01"]
-s = pd.concat([a, b], ignore_index=True)
+b["with_reruns"] = False
+r_ = pd.read_csv(ROOT / "results/certified_period2_reruns/sessions.csv").assign(period=2, with_reruns=True)
+s = pd.concat([a.assign(with_reruns=False), b, r_], ignore_index=True)
 s["d"] = s.product_static - s.product_sentinel_certified
 s["rel"] = s.d / s.product_static
 lay = lambda r: tuple(sorted(json.loads((ROOT / "configs" / (r.split("_", 1)[1] + ".json")).read_text())["hardware"]["layout"]))
@@ -110,10 +114,12 @@ def analyse(df):
     return out
 
 
-res = {"first period, 16 sessions": analyse(s[s.period == 1]), "all 23 sessions": analyse(s), "audited 20 sessions": analyse(s[~s.run.isin(UNAUDITED)]),
-       "note": "post hoc; block is the primary unit; the audited subset leaves out emerald_p2_m02-m04 until their reruns are in"}
+o = s[~s.with_reruns]
+res = {"first period, 16 sessions": analyse(s[s.period == 1]), "all 23 sessions": analyse(o), "audited 20 sessions": analyse(o[~o.run.isin(UNAUDITED)]),
+       "with reruns, 24 audited sessions": analyse(s[(s.period == 1) | s.with_reruns]),
+       "note": "post hoc; block is the unit; 23 and 20: original second-period sessions; 24: the four Emerald originals replaced by their reruns"}
 (ROOT / "results" / "hierarchical_summary.json").write_text(json.dumps(res, indent=1) + "\n")
-for k in ("first period, 16 sessions", "all 23 sessions", "audited 20 sessions"):
+for k in list(res)[:4]:
     r = res[k]
     print(k, r["block_level"], r["mixed_block"], r["mixed_calset"], r["nested_device_calset_block"], sep="\n  ")
     lo = r["leave_one_out"]

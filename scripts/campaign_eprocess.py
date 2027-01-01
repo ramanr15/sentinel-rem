@@ -16,8 +16,8 @@ to add, rerun or stop sessions, provided no session is excluded because of its o
 The same construction at the level of provider calibration sets (unit means, in order of first
 use) weakens the independence assumption.
 
-Outputs the running e-value for: the first period (16), all valid sessions (23) and the audited
-sessions (20), at session level and calibration-set level.
+Outputs the running e-value for: the first period (16), all valid original sessions (23) and the audited
+sessions with the four reruns in place of their originals (24), at session level and calibration-set level.
 
     python scripts/campaign_eprocess.py
 Output: results/campaign_eprocess.json
@@ -30,21 +30,13 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 C = 0.1
-UNAUDITED = {"emerald_p2_m02", "emerald_p2_m03", "emerald_p2_m04"}
 
 acc = pd.read_csv(ROOT / "results/session_accounting.csv").set_index("session")
 a = pd.read_csv(ROOT / "results/certified_prospective/sessions.csv").assign(period=1)
 b = pd.read_csv(ROOT / "results/certified_period2/sessions.csv").assign(period=2)
 b = b[b.run != "emerald_p2_m01"]
-# reruns that have completed replace their originals (per-session rows computed exactly as in
-# period 2: scripts/analyze_certified.py with configs/e1_s09.json); the frozen period-2 test with
-# reruns is run only after the 31 Dec cut-off
-rr = ROOT / "results/certified_reruns_interim/sessions.csv"
-if rr.exists():
-    r = pd.read_csv(rr).assign(period=2)
-    b = b[~b.run.isin([x[:-1] for x in r.run])]
-    b = pd.concat([b, r], ignore_index=True)
-s = pd.concat([a, b], ignore_index=True)
+r = pd.read_csv(ROOT / "results/certified_period2_reruns/sessions.csv").assign(period=2)
+s = pd.concat([a.assign(group="first"), b.assign(group="original"), r.assign(group="reruns")], ignore_index=True)
 s["d"] = s.product_static - s.product_sentinel_certified
 s["date"] = [acc.loc[r, "date_utc"] for r in s.run]
 s["calset"] = [acc.loc[r, "device"] + ":" + str(acc.loc[r, "calibration_set"]) for r in s.run]
@@ -67,8 +59,8 @@ def eprocess(d):
 
 
 out = {"clip_c": C, "order": "chronological (date, then session name)"}
-sets = {"first period": s[s.period == 1], "all valid": s,
-        "audited": s[~s.run.isin(UNAUDITED)]}
+sets = {"first period": s[s.period == 1], "all valid originals": s[s.group != "reruns"],
+        "audited, with reruns": s[s.group != "original"]}
 for name, df in sets.items():
     p = eprocess(df.d.values)
     cs = df.groupby("calset", sort=False).d.mean()

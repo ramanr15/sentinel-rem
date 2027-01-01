@@ -16,14 +16,14 @@ emerald_na_m01,emerald,2026-12-26,7733fe8f,"natural drift, 12 sessions (PLAN_NAT
 emerald_na_m02,emerald,2026-12-27,119ad8d4,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
 emerald_na_m03,emerald,2026-12-28,e24cc962,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
 emerald_na_m04,emerald,2026-12-30,8e6e1934,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
-emerald_p2_m01,emerald,2026-12-16,16766f7d,second period,primary,excluded (rate > 0.5),"device readout swap, rates up to 0.995; frozen test reported; rerun as p2_m01r",period-2 test; clustered; hierarchical
-emerald_p2_m01r,emerald,2026-12-25,868ebd6a,second period,primary,"run, not yet analysed",rerun of p2_m01; checks before submission passed; analysis after the 31 Dec cut-off,period-2 test with reruns (after the cut-off); clustered; hierarchical
+emerald_p2_m01,emerald,2026-12-16,16766f7d,second period,primary,excluded (rate > 0.5),"device readout swap, rates up to 0.995; frozen test reported; replaced by p2_m01r (day check verified)",period-2 test; clustered; hierarchical
+emerald_p2_m01r,emerald,2026-12-25,868ebd6a,second period,primary,valid (replacement),rerun of p2_m01; day check verified,period-2 test with reruns; clustered; hierarchical
 emerald_p2_m02,emerald,2026-12-13,b578d9a8,second period,primary,replaced,no day check on record; ran under earlier calibration set; replaced by p2_m02r (day check verified),period-2 test; clustered; hierarchical
-emerald_p2_m02r,emerald,2026-12-23,023d35ff,second period,primary,valid,day check verified,period-2 test with reruns (after the cut-off); clustered; hierarchical
-emerald_p2_m03,emerald,2026-12-13,c4624b70,second period,primary,pending replacement,no day check on record; rerun as p2_m03r,period-2 test; clustered; hierarchical
-emerald_p2_m03r,emerald,2026-12-30,8e6e1934,second period,primary,"run, not yet analysed",rerun of p2_m03; checks before submission passed; analysis after the 31 Dec cut-off,period-2 test with reruns (after the cut-off); clustered; hierarchical
-emerald_p2_m04,emerald,2026-12-13,c4624b70,second period,primary,pending replacement,no day check on record; rerun as p2_m04r,period-2 test; clustered; hierarchical
-emerald_p2_m04r,emerald,2026-12-25,868ebd6a,second period,primary,"run, not yet analysed",rerun of p2_m04; checks before submission passed; analysis after the 31 Dec cut-off,period-2 test with reruns (after the cut-off); clustered; hierarchical
+emerald_p2_m02r,emerald,2026-12-23,023d35ff,second period,primary,valid,day check verified,period-2 test with reruns; clustered; hierarchical
+emerald_p2_m03,emerald,2026-12-13,c4624b70,second period,primary,replaced,no day check on record; replaced by p2_m03r (day check verified),period-2 test; clustered; hierarchical
+emerald_p2_m03r,emerald,2026-12-30,8e6e1934,second period,primary,valid (replacement),rerun of p2_m03; day check verified,period-2 test with reruns; clustered; hierarchical
+emerald_p2_m04,emerald,2026-12-13,c4624b70,second period,primary,replaced,no day check on record; replaced by p2_m04r (day check verified),period-2 test; clustered; hierarchical
+emerald_p2_m04r,emerald,2026-12-25,868ebd6a,second period,primary,valid (replacement),rerun of p2_m04; day check verified,period-2 test with reruns; clustered; hierarchical
 garnet_corrmit1,garnet,2026-12-08,not recorded,correlated readout,exploratory,valid,,coupling and pair-model rounds
 garnet_corrmit2,garnet,2026-12-08,not recorded,correlated readout,exploratory,valid,,coupling and pair-model rounds
 garnet_coupling1,garnet,2026-12-08,not recorded,correlated readout,exploratory,valid,,coupling and pair-model rounds
@@ -83,6 +83,7 @@ garnet_na_g02,garnet,2026-12-26,3fe71d48,"natural drift, 12 sessions (PLAN_NATUR
 garnet_na_g03,garnet,2026-12-27,59627174,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
 garnet_na_g04,garnet,2026-12-28,029f43ff,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
 garnet_na_g05,garnet,2026-12-30,58e92c06,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
+garnet_na_g06,garnet,2027-01-01,5bbfe784,"natural drift, 12 sessions (PLAN_NATURAL)","prospective, primary for natural drift",valid,checks before submission passed; no endpoint computed before the last session,"scripts/analyze_natural.py, run once after the last session"
 garnet_p2_g01,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical
 garnet_p2_g02,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical
 garnet_p2_g03,garnet,2026-12-13,07812df3,second period,primary,valid,day check verified,period-2 test; clustered; hierarchical

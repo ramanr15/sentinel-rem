@@ -76,6 +76,8 @@ shows any difference.
 Each simulation script states its seed and output file in its header; for example
 `python scripts/method_comparison.py`, `scripts/robustness_matrix.py`,
 `scripts/delay_bound_check.py`, `scripts/production_bound_check.py`.
+`python scripts/analyze_reruns.py period2` is the second period with its four reruns (run once, on 1 January 2027;
+`results/certified_period2_reruns`); `hierarchical_summary.py` and `campaign_eprocess.py` read that folder.
 `python scripts/repeated_test_baseline.py` compares the pooled certified test with Fisher's exact test repeated
 after every batch (post hoc; about seven minutes; `results/review/repeated_test_baseline.csv`).
 Row-level outputs over about 100 KB are not stored; the summaries next to them are. Rerun the script

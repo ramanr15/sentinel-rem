@@ -497,5 +497,204 @@
    }
   }
  },
- "note": "post hoc; block is the primary unit; the audited subset leaves out emerald_p2_m02-m04 until their reruns are in"
+ "with reruns, 24 audited sessions": {
+  "block_level": {
+   "sessions": 24,
+   "blocks": 5,
+   "favouring": 5,
+   "signflip_p": 0.03125,
+   "mean_difference": 0.0204,
+   "t95": [
+    0.0098,
+    0.031
+   ],
+   "mean_relative_reduction": 0.214
+  },
+  "mixed_block": {
+   "group": "blk",
+   "units": 5,
+   "mean_effect": 0.0222,
+   "se": 0.0048,
+   "ci95_t_units_minus_1": [
+    0.0089,
+    0.0354
+   ],
+   "between_unit_sd": 0.0075,
+   "within_unit_sd": 0.0149,
+   "singular": false
+  },
+  "mixed_calset": {
+   "group": "calset",
+   "units": 6,
+   "mean_effect": 0.0247,
+   "se": 0.0046,
+   "ci95_t_units_minus_1": [
+    0.0129,
+    0.0364
+   ],
+   "between_unit_sd": 0.0071,
+   "within_unit_sd": 0.0152,
+   "singular": false
+  },
+  "nested_device_calset_block": {
+   "model": "device / calibration set / block",
+   "mean_effect": 0.0223,
+   "se": 0.004,
+   "ci95_t_1df": [
+    -0.0282,
+    0.0727
+   ],
+   "vc_sd": {
+    "blk": 0.0073,
+    "calset": 0.0016
+   },
+   "residual_sd": 0.0149
+  },
+  "leave_one_out": {
+   "without device emerald": {
+    "sessions": 12,
+    "blocks": 1,
+    "favouring": 1,
+    "signflip_p": 0.5,
+    "mean_difference": 0.034,
+    "t95": [
+     NaN,
+     NaN
+    ]
+   },
+   "without device garnet": {
+    "sessions": 12,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.017,
+    "t95": [
+     0.0098,
+     0.0242
+    ]
+   },
+   "without block A": {
+    "sessions": 21,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0227,
+    "t95": [
+     0.0103,
+     0.0352
+    ]
+   },
+   "without block B": {
+    "sessions": 21,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.02,
+    "t95": [
+     0.0044,
+     0.0355
+    ]
+   },
+   "without block C": {
+    "sessions": 21,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0211,
+    "t95": [
+     0.0056,
+     0.0365
+    ]
+   },
+   "without block D": {
+    "sessions": 21,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.0212,
+    "t95": [
+     0.006,
+     0.0365
+    ]
+   },
+   "without block E": {
+    "sessions": 12,
+    "blocks": 4,
+    "favouring": 4,
+    "signflip_p": 0.0625,
+    "mean_difference": 0.017,
+    "t95": [
+     0.0098,
+     0.0242
+    ]
+   },
+   "without calibration set emerald:023d35ff": {
+    "sessions": 23,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.0197,
+    "t95": [
+     0.0092,
+     0.0303
+    ]
+   },
+   "without calibration set emerald:868ebd6a": {
+    "sessions": 22,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.0199,
+    "t95": [
+     0.0088,
+     0.0311
+    ]
+   },
+   "without calibration set emerald:8e6e1934": {
+    "sessions": 23,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.0215,
+    "t95": [
+     0.011,
+     0.032
+    ]
+   },
+   "without calibration set emerald:b578d9a8": {
+    "sessions": 16,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.0205,
+    "t95": [
+     0.0018,
+     0.0392
+    ]
+   },
+   "without calibration set garnet:07812df3": {
+    "sessions": 20,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.0206,
+    "t95": [
+     0.0095,
+     0.0318
+    ]
+   },
+   "without calibration set garnet:71340e4b": {
+    "sessions": 16,
+    "blocks": 5,
+    "favouring": 5,
+    "signflip_p": 0.03125,
+    "mean_difference": 0.02,
+    "t95": [
+     0.0105,
+     0.0294
+    ]
+   }
+  }
+ },
+ "note": "post hoc; block is the unit; 23 and 20: original second-period sessions; 24: the four Emerald originals replaced by their reruns"
 }
